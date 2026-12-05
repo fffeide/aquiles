@@ -1054,16 +1054,16 @@ var TOP = [];
       else{
         var payload={message:v};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        var data=await res.json();
+        var data=await res.json().catch(function(){return {}});
         if(res.status===429){assistantCount=4;result={reply:'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
         else if(res.ok&&data.reply){assistantCount=4-(Number(data.remaining)||0);result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
-        else throw new Error('Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');
+        else throw new Error(data.error||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');
       }
       stopThinking();
       await assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
 
     }catch(error){
-      result={reply:'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.',ids:[],act:'none'};
+      result={reply:String(error&&error.message||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.').slice(0,240),ids:[],act:'none'};
       stopThinking();
       await assistantSay(result.reply,null,null);
     }finally{
