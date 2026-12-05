@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 · Dirección con link a Maps en todos lados
+
+- La dirección (portada, Visitanos y pie) es un link a Google Maps con subrayado de puntitos en cualquier equipo, no solo en iPhone. El iPhone ya no agrega su propio link encima (`format-detection`).
+- El teléfono en los datos para Google y en el aviso de error de la carta pasa al WhatsApp 11 6446-4100 (el 11 3430-0731 ya no se usaba en la web).
+
 ## 2026-12-05 · Carta reordenada
 
 - Sin sección "Guarniciones": las papas fritas pasan a Entradas › Papas y el resto (papas al natural y a la crema, puré, ensalada de verdes, arroces) a Entradas › Guarniciones.

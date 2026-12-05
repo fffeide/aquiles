@@ -239,6 +239,8 @@ async function newPage(b, opts = {}) {
   check('Respuesta de la IA se achica sola al bajar y al subir', bajando && subiendo, JSON.stringify({ bajando, subiendo }));
   const firstX = await p.evaluate(() => { const t = document.querySelector('#interior .interior-gallery'); t.scrollLeft = 0; return Math.round(t.firstElementChild.getBoundingClientRect().left); });
   check('Primera tarjeta del carrusel separada del borde', firstX >= 12, String(firstX));
+  const maps = await p.$$eval('a.maplink', as => as.map(a => a.href.includes('google.com/maps') && getComputedStyle(a).textDecorationStyle));
+  check('Dirección con link a Google Maps en todos los equipos (3 lugares, subrayado de puntitos)', maps.length === 3 && maps.every(x => x === 'dotted'), JSON.stringify(maps));
   const heroBtn = await p.$eval('.hero-in .btn[href="#carta"]', e => e.className);
   check('"Ver la carta" de la portada en naranja', /btn-accent/.test(heroBtn), heroBtn);
   a = await ask('zzzzqqq xxxyyy');
@@ -366,7 +368,7 @@ async function newPage(b, opts = {}) {
     await z.route(base + '/', async route => { const res = await route.fetch(); const body = (await res.text()).replace('function pulse(', 'function pulse( {'); await route.fulfill({ response: res, body }); });
     await z.goto(base + '/'); await z.waitForTimeout(2200);
     const fb = await z.evaluate(() => (document.querySelector('#menu .menu-fallback') || {}).textContent || '');
-    check('JS roto → carta muestra aviso con teléfono (no queda en blanco)', /3430-0731/.test(fb), fb.slice(0, 60));
+    check('JS roto → carta muestra aviso con WhatsApp (no queda en blanco)', /6446-4100/.test(fb), fb.slice(0, 60));
     check('JS roto → el error se reporta a /api/log', beacons >= 1, String(beacons));
     await z.context().close();
   }

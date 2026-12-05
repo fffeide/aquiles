@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aquiles es tu lugar · Carta y pedidos</title>
+<meta name="format-detection" content="address=no">
 <meta name="description" content="Consultá la carta de Aquiles y armá tu pedido por WhatsApp. Av. Bartolomé Mitre 298, Villa Martelli.">
 <link rel="canonical" href="__SITE_URL__/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -22,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","url":"__SITE_URL__/","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"acceptsReservations":true,"telephone":"+541134300731","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","url":"__SITE_URL__/","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"acceptsReservations":true,"telephone":"+5491164464100","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
 </script>
 <style>
 html,body{background:#17110d}
@@ -728,6 +729,13 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
 /* Respuesta de la IA achicada: el texto aparece de a poco */
 .assistant-result .assistant-answer-text{transition:opacity .3s}
 </style>
+
+<style id="aquiles-round13">
+/* Dirección: link a Google Maps con subrayado de puntitos, igual en todos los equipos */
+a.maplink{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(244,234,216,.5)}
+a.maplink:hover{text-decoration-color:var(--accent)}
+.addr a.maplink small{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
@@ -756,7 +764,7 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
     <dl class="hero-info fade" style="animation-delay:.7s">
-      <div><dt>Dirección</dt><dd>Av. Mitre 298, esq. Laprida</dd></div>
+      <div><dt>Dirección</dt><dd><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir la dirección en Google Maps">Av. Mitre 298, esq. Laprida</a></dd></div>
       <div><dt>Horario</dt><dd>Todos los días, 07 a 01 h</dd></div>
       <div><dt>Reservas</dt><dd><a href="https://wa.me/5491164464100?text=Hola%20Aquiles!%20Quisiera%20hacer%20una%20reserva." target="_blank" rel="noopener">11 6446-4100</a></dd></div>
     </dl>
@@ -850,7 +858,7 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
     <div class="rv">
       <span class="kick">Visitanos</span>
       <h2>Mitre y <em>Laprida.</em></h2>
-      <p class="addr">Av. Bartolomé Mitre 298<small>Villa Martelli, Vicente López.</small></p>
+      <p class="addr"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir la dirección en Google Maps">Av. Bartolomé Mitre 298<small>Villa Martelli, Vicente López.</small></a></p>
       <div class="hours" aria-label="Horarios">
         <div><span>Lunes a domingo</span><b>07:00 — 01:00</b></div>
       </div>
@@ -866,7 +874,7 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
 
 <footer class="foot"><div class="wrap foot-in">
   <span class="logo">Aquiles</span>
-  <span>© 2026 Aquiles · Av. Mitre 298, Villa Martelli · <button type="button" class="foot-cookies" id="cookie-settings">Cookies</button></span>
+  <span>© 2026 Aquiles · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir la dirección en Google Maps">Av. Mitre 298, Villa Martelli</a> · <button type="button" class="foot-cookies" id="cookie-settings">Cookies</button></span>
   <span>Sitio por <a href="https://tabora.ar" target="_blank" rel="noopener">Tábora</a></span>
 </div></footer>
 
@@ -1792,7 +1800,7 @@ var TOP = [];
 })();
 </script>
 <script>/* Red de seguridad: si el script principal falla y la carta queda vacía, mostramos un aviso en vez de una página en blanco y lo registramos. */
-window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('menu');if(m&&!m.children.length){document.documentElement.classList.remove('js');m.innerHTML='<p class="menu-fallback">No pudimos cargar la carta en este momento. Recargá la página o llamanos al <a href="tel:+541134300731">11 3430-0731</a>.</p>';if(window.aqLog)window.aqLog({t:'menu_empty'})}},1500)})</script>
+window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('menu');if(m&&!m.children.length){document.documentElement.classList.remove('js');m.innerHTML='<p class="menu-fallback">No pudimos cargar la carta en este momento. Recargá la página o escribinos por <a href="https://wa.me/5491164464100" target="_blank" rel="noopener">WhatsApp al 11 6446-4100</a>.</p>';if(window.aqLog)window.aqLog({t:'menu_empty'})}},1500)})</script>
 
 <script>
 (function(){
