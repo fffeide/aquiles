@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 · Galería solo con fotos propias
+
+- "El espacio" muestra solo las 4 fotos que mandó el dueño del sitio (salón con el mozo, parrillada, hamburguesa, desayuno). Se sacaron los cuadros tomados de los videos.
+- Destacados de la carta: vuelven a fotos genéricas, cambiadas por otras más parecidas a cada plato (parrillada argentina, hamburguesa doble cheddar, tostado de jamón y queso, desayuno con medialunas y exprimido, medialunas).
+
 ## 2026-12-05 · Video más largo y comanda que vence
 
 - Portada: el video ahora dura 19 s (la terraza y después el salón con las arañas, con fundido). En el celular ocupa toda la pantalla en vez de un recorte cuadrado.
