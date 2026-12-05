@@ -1171,7 +1171,7 @@ var TOP = [];
     $('#tkerr').textContent=count()>0?err:''
   }
   var tableNumber=new URLSearchParams(location.search).get('mesa');
-  if(tableNumber&&/^\\d{1,2}$/.test(tableNumber)){tableNumber=String(Math.min(30,Math.max(1,Number(tableNumber)))).padStart(2,'0');mode='mesa';}
+  if(tableNumber&&/^\d{1,2}$/.test(tableNumber)){tableNumber=String(Math.min(30,Math.max(1,Number(tableNumber)))).padStart(2,'0');mode='mesa';}
   var d=new Date();var DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   $('#tkdate').textContent=DIAS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 
