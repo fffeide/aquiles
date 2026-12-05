@@ -6,7 +6,7 @@ const check = (name, ok, info = '') => results.push((ok ? 'PASS ' : 'FAIL ') + n
 
 async function newPage(b, opts = {}) {
   const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, timezoneId: 'America/Argentina/Buenos_Aires', reducedMotion: 'reduce' });
-  if (!opts.cookieNote) await ctx.addInitScript(() => { try { localStorage.setItem('aq_cookie_notice', '1'); } catch (e) {} }); // aviso ya visto (se prueba aparte)
+  if (!opts.cookieNote) await ctx.addInitScript(() => { try { localStorage.setItem('aq_cookie_choice', 'accepted'); } catch (e) {} }); // aviso ya respondido (se prueba aparte)
   if (opts.time) await ctx.addInitScript(`(()=>{const T=${opts.time};const D=Date;class FD extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};globalThis.Date=FD})()`);
   const p = await ctx.newPage();
   p.errs = [];
@@ -37,7 +37,19 @@ async function newPage(b, opts = {}) {
   let p = await newPage(b);
   await p.goto(base + '/'); await p.waitForTimeout(300);
   check('Sin errores JS al cargar', p.errs.length === 0, p.errs.join(' | '));
-  const firstSimple = await p.$('#menu .menu-collection.open [data-ctl] [data-add]');
+  const layout = await p.evaluate(() => {
+    const rendered = new Set();
+    document.querySelectorAll('#menu [data-row]').forEach(r => r.getAttribute('data-row').split(',').forEach(id => rendered.add(id)));
+    const expected = MENU.reduce((n, c) => n + c.items.filter(i => !/^(salsa-|adicional-|recargo-)/.test(i.id)).length, 0);
+    return { other: !!document.querySelector('[data-cat-other]'), rendered: rendered.size, expected, tabs: [...document.querySelectorAll('.m-tab')].map(t => t.textContent), height: document.querySelector('#menu').offsetHeight,
+      milas: [...document.querySelectorAll('.m-cat')].filter(c => c.querySelector('[data-row="milanesa-napolitana"]') && c.querySelector('[data-row="mila-completa"]') && c.querySelector('[data-row="mila-entrana"]')).length };
+  });
+  check('Carta: todos los productos ubicados (sin "Otros")', !layout.other && layout.rendered === layout.expected, JSON.stringify(layout));
+  check('Carta en 4 secciones y compacta (cerrada < 1600 px)', layout.tabs.join(',') === 'Cafetería,Comidas,Bebidas,Postres' && layout.height < 1600, layout.tabs.join(',') + ' · ' + layout.height + ' px');
+  check('Milanesas juntas en una sola categoría', layout.milas === 1);
+  await p.evaluate(() => { const c = [...document.querySelectorAll('.m-panel:not([hidden]) .m-cat')].find(x => x.querySelector('[data-ctl]')); c.querySelector('.m-cat-head').click(); });
+  await p.waitForTimeout(450);
+  const firstSimple = await p.$('#menu .m-cat.open [data-ctl] [data-add]');
   check('Hay producto simple con botón +', !!firstSimple);
   const simpleId = await firstSimple.getAttribute('data-add');
   await firstSimple.click(); await firstSimple.isVisible().catch(()=>{});
@@ -74,7 +86,6 @@ async function newPage(b, opts = {}) {
   check('Hoja se cierra tocando el fondo', !(await p.evaluate(() => document.querySelector('#tkwrap').classList.contains('open'))));
 
   // 3) Extras (salsa para pasta) y pizza (staged picker / family)
-  await p.evaluate(() => { const h = [...document.querySelectorAll('.menu-collection-head')].find(x => /Comidas/.test(x.textContent)); if (!h.parentElement.classList.contains('open')) h.click(); });
   const pastaBtn = await p.$('#menu [data-add="spaghetti"], #menu [data-add^="option-spaghetti"]');
   if (pastaBtn) {
     await p.evaluate(() => { const b = document.querySelector('#menu [data-add="spaghetti"],#menu [data-add^="option-spaghetti"]'); b.click(); });
@@ -92,6 +103,15 @@ async function newPage(b, opts = {}) {
   check('Pizza se agrega', !!pizza && await p.evaluate(id => !!JSON.parse(sessionStorage.getItem('aq_cart'))[id], pizza), pizza || 'sin botón (franja sin pizzas)');
   const variant = await p.evaluate(() => { const b = document.querySelector('#menu [data-add^="option-"]'); if (!b) return null; b.click(); return b.getAttribute('data-add'); });
   check('Variante (option-*) se agrega', !!variant, variant);
+  // Variante con clics reales: abrir Milanesas, tocar + y elegir "Suprema"
+  await p.evaluate(() => { const s = document.querySelector('#scrim.on'); if (s) s.click(); }); await p.waitForTimeout(600);
+  await p.click('[data-tab="comidas"]');
+  await p.evaluate(() => [...document.querySelectorAll('.m-cat-head')].find(h => /Milanesas/.test(h.textContent)).click());
+  await p.waitForTimeout(450);
+  await p.click('[data-pick="milanesa-napolitana"]');
+  await p.click('[data-row="milanesa-napolitana"] .m-choices button:has-text("Suprema")');
+  const supr = await p.evaluate(() => ({ q: JSON.parse(sessionStorage.getItem('aq_cart'))['option-milanesa-napolitana-1'], flag: (document.querySelector('[data-row="milanesa-napolitana"] .item-added') || {}).textContent || '', closed: document.querySelector('[data-row="milanesa-napolitana"] .m-choices').hidden }));
+  check('Elegir variante con clics (Napolitana · Suprema)', supr.q === 1 && /En tu comanda/.test(supr.flag) && supr.closed, JSON.stringify(supr));
   check('Sin errores JS en flujo de carrito', p.errs.length === 0, p.errs.join(' | '));
   await p.screenshot({ path: out + '/qa-cart-390.png' });
   await p.context().close();
@@ -139,11 +159,15 @@ async function newPage(b, opts = {}) {
   check('Botón reservar por WhatsApp', !!(await p.$('#assistant-result a[href*="wa.me"]')));
   a = await ask('¿Cuál es el horario?');
   check('Intención local "horario"', apiCalls === 0 && /07:00/.test(a), a);
+  await p.waitForTimeout(500);
   check('Aviso de cookies visible al entrar', await p.isVisible('#cookie-note'));
   a = await ask('¿Qué tienen para compartir?');
   check('Consulta IA (Gemini simulado) responde sin pedir aceptar nada', apiCalls === 1 && /Picada/.test(a) && !(await p.$('[data-consent]')), a.replace(/\n/g, ' '));
   const actionBtns = await p.$$eval('#assistant-result .assistant-actions button', bs => bs.map(b => b.textContent));
   check('IDs inventados filtrados por el servidor', actionBtns.length === 2, actionBtns.join(', '));
+  await p.click('#assistant-result .assistant-actions button'); await p.waitForTimeout(900);
+  const shown = await p.evaluate(() => { const r = [...document.querySelectorAll('#menu [data-row]')].find(x => x.getAttribute('data-row') === 'picada'); return !!r && !!r.closest('.m-cat.open') && !r.closest('[data-panel]').hidden; });
+  check('Botón del asistente abre la sección y lleva al producto', shown);
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
   for (let i = 0; i < 3; i++) a = await ask('¿Qué pizzas tienen?');
@@ -162,16 +186,29 @@ async function newPage(b, opts = {}) {
   check('Asistente sin errores JS', p.errs.length === 0, p.errs.join(' | '));
   await ctx.close();
 
-  // 6b) Aviso de cookies: "Entendido" lo cierra y no vuelve a aparecer
+  // 6b) Aviso de cookies: "Aceptar" lo cierra y no vuelve; "Rechazar" hace que la IA funcione sin cookie
   {
     const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const q = await c2.newPage();
-    await q.goto(base + '/'); await q.waitForTimeout(300);
-    await q.click('#cookie-ok'); await q.waitForTimeout(100);
+    await q.goto(base + '/'); await q.waitForTimeout(400);
+    await q.click('[data-cookie="accept"]'); await q.waitForTimeout(350);
     const closed = !(await q.isVisible('#cookie-note'));
-    await q.reload(); await q.waitForTimeout(300);
-    check('Aviso de cookies se cierra y no vuelve tras recargar', closed && !(await q.isVisible('#cookie-note')));
+    await q.reload(); await q.waitForTimeout(400);
+    check('Aceptar cierra el aviso y no vuelve tras recargar', closed && !(await q.isVisible('#cookie-note')) && await q.evaluate(() => localStorage.getItem('aq_cookie_choice')) === 'accepted');
+    await q.click('#cookie-settings'); await q.waitForTimeout(150);
+    check('"Cookies" en el pie vuelve a mostrar el aviso', await q.isVisible('#cookie-note'));
     await c2.close();
+
+    const c3 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const r3 = await c3.newPage(); let sent = null;
+    r3.on('request', r => { if (r.url().includes('/api/assistant')) sent = r.postDataJSON(); });
+    await r3.goto(base + '/'); await r3.waitForTimeout(400);
+    await r3.click('[data-cookie="reject"]'); await r3.waitForTimeout(350);
+    await r3.fill('#assistant-input', '¿Qué tienen para compartir?'); await r3.press('#assistant-input', 'Enter');
+    await r3.waitForFunction(() => !document.querySelector('#assistant-submit').disabled && /Picada/.test(document.querySelector('#assistant-result').innerText), null, { timeout: 8000 });
+    const ck = (await c3.cookies()).find(x => x.name === 'aq_ai_session');
+    check('Rechazar: la IA responde y no se guarda la cookie', !(await r3.isVisible('#cookie-note')) && sent && sent.cookies === false && !ck, JSON.stringify({ sent, cookie: !!ck }));
+    await c3.close();
   }
 
   // 6c) Servidor: tamaño, CSP, HEAD, límites KV (cookie descartada = bypass)
@@ -179,6 +216,8 @@ async function newPage(b, opts = {}) {
     const post = (body, headers = {}) => fetch(base + '/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
     let r = await post('{"message":"' + 'a'.repeat(3000) + '"}');
     check('API body > 2 KB → 413', r.status === 413, String(r.status));
+    r = await post({ message: 'pizza', cookies: false });
+    check('API con cookies:false → responde y borra la cookie', r.status === 200 && /Max-Age=0/.test(r.headers.get('set-cookie') || ''), r.status + ' ' + r.headers.get('set-cookie'));
     r = await post({ message: 'pizza' }, { origin: 'https://evil.example' });
     check('API con Origin ajeno → 403', r.status === 403);
     r = await fetch(base + '/');

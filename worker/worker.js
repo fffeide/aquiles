@@ -117,6 +117,7 @@ async function readSession(request,secret) {
   if (mismatch!==0) return {count:0,expires:now+SESSION_MS};
   return {count,expires};
 }
+const CLEAR_SESSION_COOKIE = "aq_ai_session=; Path=/api/assistant; Max-Age=0; HttpOnly; Secure; SameSite=Lax";
 async function sessionCookie(count,expires,secret) {
   const signature=await signSession(count,expires,secret);
   return "aq_ai_session="+count+"."+expires+"."+signature+"; Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax";
@@ -218,7 +219,12 @@ async function handleAssistant(request, env) {
   if (!message) return json({ error: "Escribí qué te gustaría comer." }, 400);
   const secret = env.SESSION_SECRET || env.GEMINI_API_KEY;
   let session;
-  try { session = await readSession(request, secret); } catch (e) { return json({ error: "No pudimos validar la sesión del asistente." }, 500); }
+  // Si el usuario rechazó la cookie, no se guarda (y se borra la que hubiera). El cupo queda en el
+  // límite diario por IP (KV) y en el contador de la pestaña.
+  const useCookie = body.cookies !== false;
+  if (useCookie) {
+    try { session = await readSession(request, secret); } catch (e) { return json({ error: "No pudimos validar la sesión del asistente." }, 500); }
+  } else session = { count: 0, expires: Date.now() + SESSION_MS };
   if (session.count >= SESSION_LIMIT) return json({ error: "Llegaste al límite de 4 consultas de IA de esta visita.", remaining: 0 }, 429);
   const menuContext = findRelevantMenu(message);
   if (!menuContext.length) {
@@ -258,7 +264,7 @@ async function handleAssistant(request, env) {
     return json({ error: busy ? "El asistente está con mucha demanda. Probá de nuevo en un minuto o buscá en la carta." : "El asistente no está disponible por el momento (" + upstream.status + "). Probá de nuevo más tarde o buscá en la carta." }, 502);
   }
   const nextCount = session.count + 1;
-  const cookie = await sessionCookie(nextCount, session.expires, secret);
+  const cookie = useCookie ? await sessionCookie(nextCount, session.expires, secret) : CLEAR_SESSION_COOKIE;
   const usage = data.usageMetadata || {};
   console.log(JSON.stringify({ event: "aquiles_gemini_usage", promptTokens: usage.promptTokenCount || 0, candidateTokens: usage.candidatesTokenCount || 0, totalTokens: usage.totalTokenCount || 0, menuChars: JSON.stringify(menuContext).length, menuItems: menuContext.length }));
   const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();

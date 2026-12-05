@@ -14,8 +14,8 @@
 
 1. Usuario escribe o toca un chip sugerido (el chip solo completa el input; enviar es explícito).
 2. `matchLocalIntent` (frontend): si es reserva/horario/dirección/pago, responde local. 0 tokens, sin cookie.
-3. Si no, se consulta a la IA directamente. No se pide aceptar nada: la única cookie (`aq_ai_session`) es técnica y estrictamente necesaria (cuenta consultas, sin datos personales ni seguimiento). Al entrar al sitio se muestra un aviso chico e informativo ("Entendido" lo cierra y se recuerda en `localStorage.aq_cookie_notice`).
-4. `POST /api/assistant {message}`.
+3. Si no, se consulta a la IA directamente. No se pide aceptar nada antes. Al entrar se muestra un aviso chico con **Aceptar** / **Rechazar** (`localStorage.aq_cookie_choice`; "Cookies" en el pie lo vuelve a abrir). Con "Rechazar" el pedido lleva `cookies:false`: el Worker no guarda la cookie `aq_ai_session` (y borra la que hubiera); el cupo queda en el contador de la pestaña (4) y en el límite diario por IP (40, KV).
+4. `POST /api/assistant {message, cookies}` (`cookies:false` si el usuario rechazó).
 5. Worker: método POST, `Origin` igual al propio (si viene), secreto presente, cuerpo ≤ 2 KB, JSON válido, `message` recortado a 240 chars, no vacío.
 6. Lee la cookie de cuota; si ya hay 4 → 429.
 6. `findRelevantMenu` (l. 49): normaliza, detecta intenciones por regex → categorías preferidas, puntúa productos por términos, devuelve **máx. 8** con `id, name, category, price` (+ `description` solo si la pregunta pide ingredientes/alérgenos).

@@ -15,7 +15,7 @@ Auditoría 2026-12-05 sobre el código (repo + Worker publicado), siguiendo la g
 | S7 | Info | `HEAD /` → 404. | **Resuelto**: 200 sin cuerpo. |
 | S8 | Media | Excepciones no capturadas devolvían el error genérico de Cloudflare. | **Resuelto**: try/catch global → 500 JSON + log `aquiles_unhandled`. |
 | S9 | Info | Observabilidad: la guía recomienda Workers Logs **y** Traces activados. | **Pendiente de revisar en el panel** (Settings → Observability). Los logs ya son JSON estructurado. |
-| S10 | Info | Cookies: la única es `aq_ai_session` (HttpOnly, cuenta consultas a la IA, sin datos personales ni seguimiento): es técnica/estrictamente necesaria, así que no se pide aceptación. Se muestra un aviso informativo al entrar. Cloudflare Web Analytics no usa cookies. | **Hecho**. |
+| S10 | Info | Cookies: la única es `aq_ai_session` (HttpOnly, cuenta consultas a la IA, sin datos personales ni seguimiento). Es técnica, pero el aviso de entrada deja aceptarla o rechazarla: si se rechaza, el Worker no la guarda y el límite queda por IP (KV) y por pestaña. Cloudflare Web Analytics no usa cookies. | **Hecho**. |
 
 ## Lo que está bien
 
