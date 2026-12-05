@@ -678,7 +678,6 @@ var TOP = [];
       return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
     }).join('');
   }
-  renderMomentHighlights();
   setInterval(function(){
     var next=currentDaypart();
     if(next.key!==activeMomentKey){renderMomentHighlights();fullMenuOpen=false;renderMenu()}
@@ -760,15 +759,23 @@ var TOP = [];
       {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://i.pinimg.com/originals/eb/9d/7a/eb9d7a7192de5a873f57303deaba7481.jpg'},
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza',img:'https://prcdn.freetls.fastly.net/release_image/102173/16/102173-16-e645b5fc2b144fc59c8c02d6d07c3798-3000x2000.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400'},
       {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
+     ]},
+    {key:'todo',title:'Toda la carta',subtitle:'De madrugada, tenés todas las opciones disponibles',
+     categories:MENU.map(function(category){return category.cat}),
+     highlights:[
+      {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100'},
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://cdn.thefork.com/tf-lab/image/upload/w_500%2Ch_500%2Cc_fill%2Cq_auto%2Cf_jpg/restaurant/ea1fe211-69f1-4696-b6e7-63ac08542ad1/b1dcef80-0747-4cc7-8f9a-ad204727fb92.jpg'},
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
      ]}
   ];
   function currentDaypart(){
     var h=baHour();
     if(h===null){var n=new Date();h=n.getHours()+n.getMinutes()/60}
     if(h>=7&&h<11)return DAYPARTS[0];
-    if(h>=11&&h<16)return DAYPARTS[1];
-    if(h>=16&&h<20)return DAYPARTS[2];
-    return DAYPARTS[3];
+    if(h>=11&&h<15)return DAYPARTS[1];
+    if(h>=15&&h<19)return DAYPARTS[2];
+    if(h>=19||h<1)return DAYPARTS[3];
+    return DAYPARTS[4];
   }
   function escapeMenuText(v){
     return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});
@@ -786,7 +793,7 @@ var TOP = [];
     var q=norm(searchTerm),html='',moment=currentDaypart(),groups;
     if(!q&&!fullMenuOpen){
       groups=[{number:'01',name:moment.title,sub:moment.subtitle,cats:moment.categories}];
-      html+='<div class="menu-mode"><div><span>Ahora</span><b>'+moment.title+'</b><small>'+moment.subtitle+'</small></div><button type="button" data-menu-full>Ver carta completa</button></div>';
+      html+='<div class="menu-mode"><div><span>Ahora</span><b>'+moment.title+'</b><small>'+moment.subtitle+'</small></div>'+(moment.key==='todo'?'':'<button type="button" data-menu-full>Ver carta completa</button>')+'</div>';
     }else{
       groups=MENU_GROUPS.slice();
       if(!q)html+='<div class="menu-mode"><div><span>Menú completo</span><b>Toda la carta</b><small>Explorá todas las categorías de Aquiles</small></div><button type="button" data-menu-full>Volver a '+moment.title.toLowerCase()+'</button></div>';
@@ -1111,7 +1118,7 @@ var TOP = [];
   else rv.forEach(function(el){el.classList.add('in')});
   setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
 
-  renderMenu();setMode(mode);renderTicket();
+  renderMomentHighlights();renderMenu();setMode(mode);renderTicket();
 })();
 </script>
 </body>
