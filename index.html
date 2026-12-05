@@ -287,9 +287,15 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .assistant-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px var(--sans);padding:10px 0}
 .assistant-form input{appearance:none;-webkit-appearance:none}
 .assistant-form input::placeholder{color:var(--faint)}
-.assistant-form button{appearance:none;-webkit-appearance:none;width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent);color:var(--ink);font-size:20px;font-weight:600;display:grid;place-items:center}
+.assistant-form input::-ms-clear,.assistant-form input::-ms-reveal{display:none;width:0;height:0}
+.assistant-form input::-webkit-search-cancel-button,.assistant-form input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+.assistant-form button{appearance:none;-webkit-appearance:none;width:38px;height:38px;flex:none;border:0;border-radius:50%;background:var(--accent);color:var(--ink);font-size:20px;font-weight:600;line-height:1;display:grid;place-items:center;outline:0;-webkit-tap-highlight-color:transparent}
 .assistant-form button:disabled{opacity:.45;cursor:wait}
 .assistant-form button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.assistant-suggestions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px}
+.assistant-suggestions button{min-height:30px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(244,234,216,.035);color:var(--mut);font:500 11px/1.2 var(--sans);transition:border-color .18s,background .18s,color .18s}
+.assistant-suggestions button:hover{border-color:rgba(238,106,56,.65);background:rgba(238,106,56,.09);color:var(--fg)}
+.assistant-suggestions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .assistant-result{margin-top:12px;padding:14px 15px;border-top:1px solid var(--line);color:var(--fg);font-size:14px;line-height:1.55}
 .assistant-loading{display:flex;align-items:center;gap:11px;color:var(--mut);font-size:13px}
 .assistant-loading .loader-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(238,106,56,.45);animation:thinking-pulse 1.15s ease-out infinite;flex:none}
@@ -402,8 +408,16 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
             <form class="assistant-form" id="assistant-form">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
               <input id="assistant-input" type="text" placeholder="¿Qué te gustaría comer hoy?" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
-              <button id="assistant-submit" type="button" aria-label="Consultar">→</button>
+              <button id="assistant-submit" type="submit" aria-label="Enviar pregunta">→</button>
             </form>
+            <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas">
+              <button type="button" data-assistant-prompt="¿Qué podemos compartir entre varios?">Para compartir</button>
+              <button type="button" data-assistant-prompt="¿Qué opciones vegetarianas tienen?">Opciones vegetarianas</button>
+              <button type="button" data-assistant-prompt="¿Qué me recomendás para una cena?">Para cenar</button>
+              <button type="button" data-assistant-prompt="¿Qué hay rico para merendar?">Para merendar</button>
+              <button type="button" data-assistant-prompt="¿Tienen algo sin TACC?">Sin TACC</button>
+              <button type="button" data-assistant-prompt="¿Qué postre vale la pena?">Algo dulce</button>
+            </div>
             <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
           </section>
         </div>
@@ -659,7 +673,41 @@ var TOP = [
   var MANUAL_CHOICES={
     'papas-fritas':['Bastón','Noisette','Españolas','Rejilla'],
     'pure':['Papas','Calabaza','Mixto'],
+    'licuado-agua':['Frutilla','Banana','Durazno'],
+    'licuado-leche':['Frutilla','Banana','Durazno'],
+    'cheesecake':['Frutos rojos','Oreo','Maracuyá'],
+    'sandwich-jamon':['Figaza','Árabe','Francés','Miga'],
+    'sandwich-jq':['Figaza','Árabe','Francés','Miga'],
+    'sandwich-qt':['Figaza','Árabe','Francés','Miga'],
+    'sandwich-sq':['Figaza','Árabe','Francés','Miga'],
+    'sandwich-jcq':['Figaza','Árabe','Francés','Miga'],
+    'sandwich-aquiles':['Figaza','Árabe','Francés','Miga'],
+    'tequenos':['Alioli','BBQ'],
+    'desayuno-continental':['Café con leche','Infusión'],
+    'desayuno-tradicional':['Café con leche','Infusión'],
+    'desayuno-natural':['Café con leche','Infusión'],
+    'desayuno-roldan':['Café con leche','Infusión'],
+    'desayuno-americano':['Café con leche','Infusión'],
+    'desayuno-tentacion':['Café con leche','Infusión'],
+    'desayuno-aquiles':['Licuado','Exprimido'],
+    'milanesa-guarnicion':['Ternera','Suprema'],
+    'milanesa-napolitana':['Ternera','Suprema'],
+    'milanesa-florentina':['Ternera','Suprema'],
+    'milanesa-suiza':['Ternera','Suprema'],
+    'milanesa-maryland':['Ternera','Suprema'],
+    'milanesa-americana':['Ternera','Suprema'],
+    'brochette-lomo':['Papas','Ensalada'],
+    'brochette-cerdo':['Papas','Ensalada'],
+    'brochette-pollo':['Papas','Ensalada'],
+    'parrillada-completa':['Papas fritas','Ensalada'],
+    'celi-tarta':['Jamón y queso','Calabaza','Verdura'],
     'celi-empanadas':['Pollo','Carne','Jamón y queso'],
+    'queso-dulce':['Batata','Membrillo'],
+    'copa-dos':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
+    'copa-tres':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
+    'bocha':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
+    'gaseosa-chica':['Pepsi','Pepsi Light','7up','7up Light','Paso de los Toros pomelo','Paso de los Toros tónica','Mirinda','H2O saborizada','Agua sin gas','Agua con gas'],
+    'gaseosa-grande':['Pepsi','Pepsi Light','7up','7up Light','Paso de los Toros pomelo','Paso de los Toros tónica','Mirinda','H2O saborizada','Agua sin gas','Agua con gas'],
     'caipiroska':['Lima','Maracuyá'],
     'daiquiri':['Lima','Frutilla','Durazno'],
     'margarita':['Lima','Frutilla'],
@@ -674,7 +722,6 @@ var TOP = [
   }
   var ITEM_VARIANTS={};
   MENU.forEach(function(c){c.items.forEach(function(i){
-    if(i.id==='copa-dos'||i.id==='copa-tres')return;
     var match=(i.desc||'').match(/(?:Variedades|Sabores|Pan a elección|A elección)\s*:\s*([^.]*)/i);
     var choices=MANUAL_CHOICES[i.id]||(match?splitChoiceList(match[1]):[]);
     if(!choices||choices.length<2)return;
@@ -703,7 +750,7 @@ var TOP = [
   var num=(function(){try{var n=sessionStorage.getItem('aq_n');if(!n){n=String(Math.floor(100+Math.random()*900)).padStart(4,'0');sessionStorage.setItem('aq_n',n)}return n}catch(e){return '0427'}})();
   $('#tkn').textContent=num;
   var save=function(){try{sessionStorage.setItem('aq_cart',JSON.stringify(cart));sessionStorage.setItem('aq_extras',JSON.stringify(cartExtras))}catch(e){}};
-  var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};
+  var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};
 
   /* ---------- render: más pedidos + carta ---------- */
   var plus='<svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>';
@@ -782,7 +829,7 @@ var TOP = [
         }).join('');
         if(rows)groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
       });
-      if(groupHtml)html+='<section class="menu-collection open"><button class="menu-collection-head" type="button" aria-expanded="true"><span class="menu-collection-copy"><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>';
+      if(groupHtml){var isOpen=!!q;html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>'}
     });
     $('#menu').innerHTML=html||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $('[data-ctl]').forEach(drawCtl);
@@ -913,38 +960,18 @@ var TOP = [
       stopThinking();send.textContent='→';send.disabled=false;assistantSending=false;
     }
   }
-  $('#assistant-form').addEventListener('submit',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
-  $('#assistant-submit').addEventListener('click',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
-  $('#assistant-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendAssistant(this.value)}});
-  var rotatingPrompts=[  var rotatingPrompts=[
-    '¿Qué podemos compartir entre varios?',
-    '¿Qué opciones vegetarianas tienen?',
-    '¿Qué me recomendás para una cena?',
-    '¿Qué hay rico para merendar?',
-    '¿Tienen algo sin TACC?',
-    '¿Qué plato viene bien para arrancar?',
-    '¿Qué postre vale la pena?',
-    '¿Qué me recomendás si tengo mucha hambre?',
-    '¿Qué podemos pedir para compartir?',
-    '¿Qué hay para los más chicos?',
-    '¿Qué opciones hay sin carne?',
-    '¿Qué puedo tomar con algo dulce?',
-    '¿Qué platos salen de las brasas?',
-    '¿Qué hay para una cena tranqui?',
-    '¿Qué tiene de especial la casa?',
-    '¿Qué puedo pedir si quiero algo liviano?',
-    '¿Qué opciones hay para merendar?',
-    '¿Qué me recomendás para hoy?'
-  ];
-  var promptIndex=0,placeholderTimer=null;
-  function rotatePlaceholder(){
+  $('#assistant-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    sendAssistant($('#assistant-input').value);
+  });
+  $('#assistant-suggestions').addEventListener('click',function(e){
+    var button=e.target.closest('[data-assistant-prompt]');
+    if(!button)return;
     var input=$('#assistant-input');
-    if(document.activeElement===input||input.value)return;
-    input.placeholder=rotatingPrompts[promptIndex%rotatingPrompts.length];
-    promptIndex++;
-  }
-  rotatePlaceholder();
-  placeholderTimer=setInterval(rotatePlaceholder,6500);
+    input.value=button.getAttribute('data-assistant-prompt');
+    input.focus();
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
 
   /* ---------- render: ticket ---------- */
