@@ -1221,30 +1221,12 @@ var TOP = [];
   setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
 
   (function(){
-    var section=$('#interior');
-    if(!section)return;
-    var cards=$$('#interior .interior-photo'),images=$$('#interior .interior-photo img');
-    cards.forEach(function(card){if(!card.querySelector('img'))card.hidden=true});
-    if(!images.length){section.hidden=true;return}
-    cards.forEach(function(card){card.hidden=true});
-    section.hidden=true;
-    var pending=images.length,loaded=0;
-    function settled(img,ok){
-      var card=img.closest('.interior-photo');
-      if(ok){
-        loaded++;img.classList.add('ok');
-        if(card)card.hidden=false;
-        section.hidden=false;
-      }else if(card)card.hidden=true;
-      pending--;
-      if(pending===0&&loaded===0)section.hidden=true;
-    }
-    images.forEach(function(img){
-      if(img.complete)settled(img,img.naturalWidth>0);
-      else{
-        img.addEventListener('load',function(){settled(img,img.naturalWidth>0)},{once:true});
-        img.addEventListener('error',function(){settled(img,false)},{once:true});
-      }
+    var cards=$$('#interior .interior-photo');
+    cards.forEach(function(card){
+      var img=card.querySelector('img');
+      if(!img)card.hidden=true;
+      else if(img.complete&&img.naturalWidth===0)card.hidden=true;
+      else img.addEventListener('error',function(){card.hidden=true},{once:true});
     });
   })();
   if(new URLSearchParams(location.search).get('imprimir-qr')==='1'){
