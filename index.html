@@ -664,7 +664,7 @@ var TOP = [
       var cats=MENU.filter(function(c){return DRINK_CATS.includes(c.cat)===group.drink});
       var groupHtml='';
       cats.forEach(function(c){
-        var filtered=c.items.filter(function(i){return !q||norm([i.name,i.desc,i.tag,c.cat].join(' ')).indexOf(q)>-1});
+        var filtered=c.items.filter(function(i){return !q||norm([i.name,i.desc,i.tag,c.cat,i.id.indexOf('emp-')===0?'empanadas':''].join(' ')).indexOf(q)>-1});
         if(!filtered.length)return;
         var rows='', items=filtered.slice();
         if(c.cat==='Entradas'){
