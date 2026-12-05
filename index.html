@@ -583,28 +583,28 @@ var MENU = [
   {cat:'Whisky',items:[
     ['jim-beam','Jim Beam',9500],['jameson','Jameson',9000],['chivas','Chivas Regal',13000],['jack-honey','Jack Daniel’s Honey',15000],['jack-daniels','Jack Daniel’s',15000],['johnnie-black','Johnnie Walker Black Label',16000],['johnnie-red','Johnnie Walker Red Label',9500]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Malbec',items:[
     ['malbec-salentein-375','Salentein Reserva 375',16000],['malbec-salentein','Salentein Reserva',24000],['malbec-numina','Salentein Numina',29000],['malbec-alamos','Álamos',22000],['malbec-alamos-res','Álamos Reserva',24000],['malbec-sf','Saint Felicien',30000],['malbec-dv','D.V. Catena',58000],['malbec-dv-cm','D.V. Catena Cabernet-Malbec',40000],['malbec-angelica','Angélica Zapata Alta',75000],['malbec-lalinda','La Linda',24000],['malbec-lbosca','Luigi Bosca',33000],['malbec-trumpeter','Trumpeter',24000],['malbec-trumpeter-res','Trumpeter Reserva',28000],['malbec-rutini','Rutini',46000],['malbec-rutini-cm','Rutini Cabernet-Malbec',35000],['malbec-postales','Postales Roble',19000],['malbec-poderosa','La Poderosa',22000],['malbec-newen','Newen',18000],['malbec-fdm','Fin del Mundo',18000],['malbec-fdm-res','Reserva Fin del Mundo',23000],['malbec-organic','FDM Organic Vineyard',25000],['malbec-gran','Gran Reserva Fin del Mundo',30000],['malbec-fin','Fin',60000],['malbec-novecento','Novecento',19000],['malbec-dante','Dante Robino',22000],['malbec-legado','Dante R. Legado',24000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Cabernet Sauvignon',items:[
     ['cab-salentein','Salentein Reserva',24000],['cab-alamos','Álamos',22000],['cab-dv','D.V. Catena',40000],['cab-lbosca','Luigi Bosca',33000],['cab-novecento','Novecento',19000],['cab-raices','Novecento Raíces',19000],['cab-dante','Dante Robino',22000],['cab-legado','Dante R. Legado',24000],['cab-postales','Postales Roble',18000],['cab-poderosa','La Poderosa',18000],['cab-newen','Newen',19000],['cab-fin','Fin',60000],['cab-terrazas','Terrazas Reserva',30000],['cab-altos','Altos del Plata',20000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Cabernet Franc',items:[
     ['franc-numina','Salentein Numina',30000],['franc-angelica','Angélica Zapata Alta',58000],['franc-fin','Fin del Mundo Fin',63000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Sauvignon Blanc',items:[
     ['sauv-newen','Newen',18000],['sauv-lbosca','Luigi Bosca',35000],['sauv-salentein','Salentein Reserva',24000],['sauv-alamos','Álamos',22000],['sauv-rutini','Rutini',35000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Chardonnay',items:[
     ['chard-novecento','Novecento Raíces',19000],['chard-dante','Dante Robino',19000],['chard-postales','Postales Roble',20000],['chard-lalinda','La Linda',26000],['chard-numina','Salentein Numina',29000],['chard-salentein','Salentein Reserva',24000],['chard-alamos','Álamos',22000],['chard-sf','Saint Felicien',29000],['chard-angelica','Angélica Zapata Alta',57000],['chard-rutini','Rutini',39000],['chard-altos','Altos del Plata',22000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Pinot Noir',items:[
     ['pinot-lbosca','Luigi Bosca Pinot Noir',40000],['pinot-fin','Fin del Mundo Pinot Noir',65000]
   ]},
-  {cat:'Vinos',items:[
+  {cat:'Vinos',type:'Blancos dulces',items:[
     ['dulce-poderosa','La Poderosa Viognier',20000],['dulce-rosado','La Poderosa Dulce Natural Rosado',20000],['dulce-lalinda','La Linda Sweet Viognier',26000],['dulce-cosecha','Cosecha Tardía Norton',null,'Dulce. Precio no indicado en la carta compartida.']
   ]}
-].map(function(c){return {cat:c.cat,items:c.items.map(function(x){return {id:x[0],name:x[1],price:x[2],desc:x[3]||''}})}});
+].map(function(c){return {cat:c.cat,items:c.items.map(function(x){return {id:x[0],name:x[1],price:x[2],desc:x[3]||'',tag:c.type||''}})}});
 // Reunir todas las etiquetas de vinos en una sola categoría.
 MENU = MENU.reduce(function(out,cat){
   var existing=out.find(function(x){return x.cat===cat.cat});
@@ -655,7 +655,7 @@ var TOP = [
       var cats=MENU.filter(function(c){return DRINK_CATS.includes(c.cat)===group.drink});
       var groupHtml='';
       cats.forEach(function(c){
-        var items=c.items.filter(function(i){return !q||norm([i.name,i.desc,c.cat].join(' ')).indexOf(q)>-1});
+        var items=c.items.filter(function(i){return !q||norm([i.name,i.desc,i.tag,c.cat].join(' ')).indexOf(q)>-1});
         var isEmp=c.cat==='Entradas';
         var emp= isEmp ? c.items.filter(function(i){return i.id.indexOf('emp-')===0 && (!q||norm([i.name,i.desc,'empanadas'].join(' ')).indexOf(q)>-1)}) : [];
         items=items.filter(function(i){return i.id.indexOf('emp-')!==0});
@@ -668,7 +668,7 @@ var TOP = [
             return '<button type="button" data-add="'+i.id+'">'+i.name.replace(/^Empanada de /,'')+'<span>'+money(i.price)+'</span></button>';
           }).join('')+'</div></div>';
         }
-        var categoryClass=c.cat==='Vinos'?' vinos':'';
+        var categoryClass=c.cat==='Vinos'?' vinos'+(q?' open':''):'';
         if(c.cat==='Vinos'){
           groupHtml+='<section class="cat'+categoryClass+'"><h3 role="button" tabindex="0" aria-expanded="false">'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+items.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
         }else{
@@ -681,7 +681,10 @@ var TOP = [
     $('[data-ctl]').forEach(drawCtl);
   }
   $('#assistant-input').addEventListener('input',function(){
-    searchTerm=this.value;$('#clear-search').hidden=!searchTerm;renderMenu();
+    var value=this.value,query=norm(value).trim();
+    var conversational=/^(que|quiero|busco|recomiend|somos|hay|tienen|tenes|podemos|algo|donde|cual)\\b/.test(query)||query.indexOf('?')>-1;
+    searchTerm=conversational?'':value;
+    $('#clear-search').hidden=!value;renderMenu();
   });
   $('#clear-search').addEventListener('click',function(){
     $('#assistant-input').value='';searchTerm='';this.hidden=true;renderMenu();$('#assistant-input').focus();
@@ -733,7 +736,7 @@ var TOP = [
   function answerAssistant(raw){
     var q=norm(raw),vegetarian=/veget|sin carne|vegan/.test(q),share=/compart|picada|tabla|varios/.test(q),sweet=/dulce|postre|helado|chocolate/.test(q),matches=[];
     MENU.forEach(function(c){c.items.forEach(function(i){
-      var hay=norm([i.name,i.desc,c.cat].join(' '));
+      var hay=norm([i.name,i.desc,i.tag,c.cat].join(' '));
       if((vegetarian&&!/carne|pollo|atun|salmon|jamon|panceta|bacon|langostino|rabas|osobuco|mollej|pescado|anchoa|mariscos/.test(hay))||
       (sweet&&/postre|helad|copa|brownie|torta|panqueque|queso y dulce|mousse|crumble|cheesecake|lemon pie|chocotorta/.test(hay))||
       (share&&/picada|tabla|provoleta|papas|rabas|tequenos|empanada|pizza|milanesas|croquetas/.test(hay))||
@@ -783,7 +786,7 @@ var TOP = [
   }
   $('#assistant-hints').addEventListener('click',function(e){
     var btn=e.target.closest('[data-prompt]');if(!btn)return;
-    var prompt=btn.getAttribute('data-prompt');$('#assistant-input').value=prompt;searchTerm=prompt;$('#clear-search').hidden=false;renderMenu();sendAssistant(prompt);
+    var prompt=btn.getAttribute('data-prompt');$('#assistant-input').value=prompt;searchTerm='';$('#clear-search').hidden=false;renderMenu();sendAssistant(prompt);
   });
   rotatePrompts();setInterval(rotatePrompts,4500);
 
