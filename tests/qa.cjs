@@ -141,13 +141,21 @@ async function newPage(b, opts = {}) {
   await p.click('[data-row="milanesa-napolitana"] .m-choices button:has-text("Suprema")');
   const supr = await p.evaluate(() => ({ q: JSON.parse(sessionStorage.getItem('aq_cart'))['option-milanesa-napolitana-1'], flag: (document.querySelector('[data-row="milanesa-napolitana"] .item-added') || {}).textContent || '', closed: document.querySelector('[data-row="milanesa-napolitana"] .m-choices').hidden }));
   check('Elegir variante con clics (Napolitana · Suprema)', supr.q === 1 && /En tu comanda/.test(supr.flag) && supr.closed, JSON.stringify(supr));
+  const dup = await p.evaluate(() => { document.querySelector('[data-ctl="crumble"] [data-add]').click(); const r = document.querySelector('[data-row="crumble"]'); return { flag: !!r.querySelector('.item-added'), step: !!r.querySelector('.step') }; });
+  check('Producto simple: la cantidad se ve una sola vez (sin "En tu comanda")', dup.step && !dup.flag, JSON.stringify(dup));
+  const ticketHead = await p.$eval('.tk-head', e => e.textContent);
+  check('Comanda sin número inventado', !/N[º°]/.test(ticketHead), ticketHead);
   check('Sin errores JS en flujo de carrito', p.errs.length === 0, p.errs.join(' | '));
   await p.screenshot({ path: out + '/qa-cart-390.png' });
   await p.context().close();
 
   // 4) Modo mesa
   p = await newPage(b);
-  await p.goto(base + '/?mesa=7'); await p.waitForTimeout(300);
+  await p.goto(base + '/'); await p.waitForTimeout(200);
+  const codes = await p.evaluate(() => Object.entries(CONFIG.mesas));
+  const code7 = codes.find(([, n]) => n === 7)[0];
+  check('30 mesas con código único de 4 dígitos', codes.length === 30 && new Set(codes.map(c => c[0])).size === 30 && codes.every(([c]) => /^\d{4}$/.test(c)));
+  await p.goto(base + '/?mesa=' + code7); await p.waitForTimeout(300);
   await p.evaluate(() => document.querySelector('#menu [data-ctl] [data-add]').click());
   await p.click('#dock');
   const mesa = await p.evaluate(() => {
@@ -161,7 +169,7 @@ async function newPage(b, opts = {}) {
   check('Mesa: sin errores JS', p.errs.length === 0, p.errs.join(' | '));
   await p.screenshot({ path: out + '/qa-mesa-390.png' });
   await p.context().close();
-  for (const [q, want] of [['31', '30'], ['0', '01'], ['abc', null], ['007', null]]) {
+  for (const [q, want] of [['7', null], ['07', null], ['0000', null], ['abc', null], [code7, '07']]) {
     p = await newPage(b); await p.goto(base + '/?mesa=' + q); await p.waitForTimeout(200);
     const w = await p.$eval('#tkwhere', e => e.textContent);
     check('Parámetro mesa=' + q, want ? w.startsWith('Mesa ' + want) : !/^Mesa/.test(w), w);
@@ -171,10 +179,12 @@ async function newPage(b, opts = {}) {
   // 5) Imprimir QR
   p = await newPage(b);
   await p.addInitScript(() => { window.print = () => { window.__printed = true; }; });
-  await p.goto(base + '/?imprimir-qr=1'); await p.waitForTimeout(1000);
-  const qr = await p.evaluate(() => ({ n: document.querySelectorAll('.qr-card').length, first: decodeURIComponent((document.querySelector('.qr-card img') || {}).src || ''), printed: !!window.__printed }));
+  await p.goto(base + '/?imprimir-qr=1'); await p.waitForTimeout(600);
+  await p.click('#qr-print');
+  const qr = await p.evaluate(() => ({ n: document.querySelectorAll('.qr-card').length, first: decodeURIComponent((document.querySelector('.qr-card img') || {}).src || ''), table: document.querySelector('.qr-card strong').textContent, printed: !!window.__printed, code1: Object.keys(CONFIG.mesas).find(k => CONFIG.mesas[k] === 1) }));
   check('30 QR generados', qr.n === 30, qr.first);
-  check('QR apunta a ?mesa=01', /\?mesa=01$/.test(qr.first.split('data=')[1] || ''));
+  check('QR de la mesa 01 lleva su código, no el número', qr.table === '01' && (qr.first.split('data=')[1] || '').endsWith('?mesa=' + qr.code1), qr.first.split('data=')[1]);
+  check('Botón "Imprimir" de la hoja de QR', qr.printed);
   await p.context().close();
 
   // 6) Asistente: intención local (sin red), Gemini simulado, cuota
@@ -192,14 +202,17 @@ async function newPage(b, opts = {}) {
   check('Aviso de cookies visible al entrar', await p.isVisible('#cookie-note'));
   a = await ask('¿Qué tienen para compartir?');
   check('Consulta IA (Gemini simulado) responde sin pedir aceptar nada', apiCalls === 1 && /Picada/.test(a) && !(await p.$('[data-consent]')), a.replace(/\n/g, ' '));
-  const picks = await p.$$eval('#assistant-result .ai-pick b', bs => bs.map(b => b.textContent));
+  const picks = await p.$$eval('#assistant-result .ai-rows .m-row h4', bs => bs.map(b => b.textContent));
   check('IDs inventados filtrados por el servidor', picks.length === 2, picks.join(', '));
   check('Respuesta sin saludo ("Hola" filtrado)', !/^\W*hola/i.test(a), a.slice(0, 60));
-  const addBtn = await p.$('#assistant-result .ai-pick [data-add]');
+  check('Sugerencias del asistente con el mismo bloque que la carta', await p.evaluate(() => { const r = document.querySelector('#assistant-result .ai-rows .m-row'); return !!r && !!r.querySelector('.price') && !!r.querySelector('.round.add'); }));
+  const addBtn = await p.$('#assistant-result .ai-rows [data-ctl] [data-add]');
   const addId = await addBtn.getAttribute('data-add');
+  await addBtn.scrollIntoViewIfNeeded(); await p.waitForTimeout(100);
+  const y0 = await p.evaluate(() => scrollY);
   await addBtn.click(); await p.waitForTimeout(150);
-  const added = await p.evaluate(id => ({ q: (JSON.parse(sessionStorage.getItem('aq_cart') || '{}'))[id] || 0, label: document.querySelector('#assistant-result .ai-pick [data-add]').textContent, y: scrollY }), addId);
-  check('Botón del asistente agrega a la comanda sin moverse de lugar', added.q === 1 && /Agregado/.test(added.label), JSON.stringify(added));
+  const added = await p.evaluate(id => ({ q: (JSON.parse(sessionStorage.getItem('aq_cart') || '{}'))[id] || 0, step: (document.querySelector('#assistant-result [data-ctl="' + id + '"] .step b') || {}).textContent, y: scrollY }), addId);
+  check('"+" del asistente agrega a la comanda (− 1 +) sin moverse de lugar', added.q === 1 && added.step === '1' && Math.abs(added.y - y0) < 5, JSON.stringify(added));
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
   for (let i = 0; i < 3; i++) a = await ask('¿Qué pizzas tienen?');
@@ -283,8 +296,9 @@ async function newPage(b, opts = {}) {
     await q.$eval('#interior', e => e.scrollIntoView()); await q.waitForTimeout(600);
     const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
     check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
-    const hero = await q.$eval('.hero-art img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
+    const hero = await q.$eval('.hero-bg img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
     check('Portada con la foto del frente del local', hero.src === '/fotos/fachada.webp' && hero.ok, JSON.stringify(hero));
+    check('Portada sin "Ahora · …" ni "es tu lugar"', !(await q.$('#hero-now')) && !/es tu lugar/.test(await q.$eval('.hero', e => e.textContent)));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
     await q.context().close();
     const z = await newPage(b);
