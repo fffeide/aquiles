@@ -829,7 +829,7 @@ var TOP = [
         }).join('');
         if(rows)groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
       });
-      if(groupHtml){var isOpen=!!q;html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>'}
+      if(groupHtml){var isOpen=!q;html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>'}
     });
     $('#menu').innerHTML=html||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $('[data-ctl]').forEach(drawCtl);
@@ -942,20 +942,19 @@ var TOP = [
       var local=matchLocalIntent(v);
       if(local){await wait(350);result=local}
       else{
-        assistantCount++;
         var payload={message:v,history:assistantHistory.slice(-4)};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json();
         if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
-        else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
-        else result=answerAssistant(v);
+        else if(res.ok&&data.reply){assistantCount++;result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
+        else throw new Error(data.error||'El asistente no pudo responder. Probá de nuevo.');
       }
       assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
       assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});
       assistantHistory=assistantHistory.slice(-4);
     }catch(error){
-      result=answerAssistant(v);
-      assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
+      result={reply:error&&error.message?error.message:'No pudimos conectar con el asistente. Probá de nuevo en unos segundos.',ids:[],act:'none'};
+      assistantSay(result.reply,null,null);
     }finally{
       stopThinking();send.textContent='→';send.disabled=false;assistantSending=false;
     }
