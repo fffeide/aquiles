@@ -304,7 +304,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .variant-family .variant-options{display:none;padding:0 12px 12px}
 .variant-family.open .variant-options{display:grid;animation:collection-reveal .3s ease both}
 .tk-items li{flex-wrap:wrap}
-.tk-items .line-extra{flex:1 0 100%;display:grid;gap:5px;margin:4px 0 2px 44px;font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(29,20,13,.58)}
+.tk-items .line-extra{flex:1 0 calc(100% - 44px);min-width:0;display:grid;gap:5px;margin:4px 0 2px 44px;font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(29,20,13,.58)}
 .tk-items .line-extra select{width:100%;min-height:34px;padding:6px 9px;border:1px solid rgba(29,20,13,.22);border-radius:8px;background:rgba(255,255,255,.45);color:var(--paper-ink);font:400 11px var(--sans)}
 .tk-items .line-extra-selected{display:block;margin-top:4px;font:400 10px/1.3 var(--mono);color:rgba(29,20,13,.62)}
 .menu-collection{margin:16px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.018)}
@@ -722,7 +722,7 @@ var TOP = [];
   },60000);
 
   var searchTerm='';
-  function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+  function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
   function variantProduct(item,options,label){
     if(!options.length)return '';
@@ -991,10 +991,10 @@ var TOP = [];
   }
   function matchLocalIntent(raw){
     var q=norm(raw);
-    if(/\\b(reserv|mesa para|cumple|festej)\\b/.test(q))return {reply:'Para reservas, comunicate al 11 3430-0731.',ids:[],act:'reserva'};
-    if(/\\b(horario|abierto|cerrado|a que hora|abren|cierran)\\b/.test(q))return {reply:'El horario publicado es de lunes a domingo, de 07:00 a 01:00.',ids:[],act:'none'};
-    if(/\\b(direccion|donde queda|ubicacion|como llegar|mitre|laprida)\\b/.test(q))return {reply:'Estamos en Av. Bartolomé Mitre 298, esquina Laprida, Villa Martelli.',ids:[],act:'none'};
-    if(/\\b(efectivo|descuento|pago|cubierto|servicio de mesa)\\b/.test(q))return {reply:'Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.',ids:[],act:'none'};
+    if(/\b(reserv\w*|mesa para|cumple\w*|festej\w*)\b/.test(q))return {reply:'Para reservas, comunicate al 11 3430-0731.',ids:[],act:'reserva'};
+    if(/\b(horario\w*|abierto|cerrado|a que hora|abren|cierran)\b/.test(q))return {reply:'El horario publicado es de lunes a domingo, de 07:00 a 01:00.',ids:[],act:'none'};
+    if(/\b(direccion|donde queda|donde estan|ubicacion|como llegar|mitre|laprida)\b/.test(q))return {reply:'Estamos en Av. Bartolomé Mitre 298, esquina Laprida, Villa Martelli.',ids:[],act:'none'};
+    if(/\b(efectivo|descuento|pago\w*|cubierto|servicio de mesa)\b/.test(q))return {reply:'Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.',ids:[],act:'none'};
     return null;
   }
   function answerAssistant(raw){
@@ -1123,7 +1123,7 @@ var TOP = [];
   /* ---------- render: ticket ---------- */
   var lastKeys='';
   function ticketExtraMarkup(id){
-    var rule=EXTRA_RULE_BY_PRODUCT[id];if(!rule)return '';
+    var rule=EXTRA_RULE_BY_PRODUCT[id]||(ALL[id]&&ALL[id].baseId&&EXTRA_RULE_BY_PRODUCT[ALL[id].baseId]);if(!rule)return '';
     var selected=cartExtras[id]||'';
     return '<label class="line-extra"><span>'+rule.label+'</span><select data-extra-for="'+id+'"><option value="">Sin extra</option>'+rule.options.map(function(optionId){
       var option=ALL[optionId];return '<option value="'+optionId+'"'+(selected===optionId?' selected':'')+'>'+option.name+' · '+money(option.price)+'</option>';
@@ -1132,16 +1132,16 @@ var TOP = [];
   function renderTicket(){
     var ids=Object.keys(cart),n=count(),li=$('#tkitems'),keys=ids.join(',');
     li.innerHTML=ids.map(function(id){
-      var item=ALL[id];
-      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span></li>';
+      var item=ALL[id],extraId=cartExtras[id],extra=extraId&&ALL[extraId];
+      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+(extra?'<small class="line-extra-selected">+ '+extra.name+' · '+money(extra.price*cart[id])+'</small>':'')+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span>'+ticketExtraMarkup(id)+'</li>';
     }).join('');
     lastKeys=keys;
     var empty=$('#tkempty');if(empty)empty.style.display=n?'none':'block';
     var priced=ids.length>0&&ids.every(function(id){return ALL[id]&&ALL[id].price!=null});
     var total=ids.reduce(function(sum,id){var extra=cartExtras[id]&&ALL[cartExtras[id]];return sum+(ALL[id].price+(extra&&extra.price||0))*cart[id]},0);
     var totalNode=$('#tktotal');if(totalNode)totalNode.textContent=priced?money(total):'A confirmar';
-    $('[data-ctl]').forEach(drawCtl);
-    $('[data-row]').forEach(function(row){
+    $$('[data-ctl]').forEach(drawCtl);
+    $$('[data-row]').forEach(function(row){
       var id=row.getAttribute('data-row'),qty=cart[id]||0,flag=row.querySelector('.item-added');
       row.classList.toggle('in-ticket',qty>0);
       if(qty>0){if(!flag){flag=document.createElement('small');flag.className='item-added';var target=row.querySelector('.t')||row;target.appendChild(flag)}flag.textContent='✓ En tu comanda · '+qty;}
@@ -1158,12 +1158,12 @@ var TOP = [];
   });
   function setMode(m){
     mode=m;
-    $('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
+    $$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
     var name=$('#f-name'),addr=$('#f-addr'),where=$('#tkwhere'),sendtxt=$('#sendtxt'),seg=$('#seg'),note=$('#f-note'),total=$('#tktotal'),send=$('#send'),person=$('#in-name');
     if(name)name.style.display=m==='mesa'?'none':'block';
     if(addr)addr.style.display=m==='delivery'?'block':'none';
     var map={retiro:'Para retirar',delivery:'Delivery',mesa:'Mesa '+(tableNumber||'')};
-    if(where)where.textContent=m==='mesa'?'Mesa '+(tableNumber||'')+' · '+((person&&person.value.trim())||'Sin nombre'):(map[m]||'En mesa');
+    if(where)where.textContent=m==='mesa'?'Mesa '+(tableNumber||'')+((person&&person.value.trim())?' · '+person.value.trim():''):(map[m]||'En mesa');
     if(sendtxt)sendtxt.textContent='Enviar por WhatsApp';
     if(seg)seg.style.display=m==='mesa'?'none':'';
     if(note)note.style.display=m==='mesa'?'none':'block';
@@ -1196,8 +1196,8 @@ var TOP = [];
   });
   var cartFeedback=document.createElement('div');cartFeedback.id='cart-feedback';cartFeedback.setAttribute('role','status');cartFeedback.setAttribute('aria-live','polite');document.body.appendChild(cartFeedback);var cartFeedbackTimer;
   function showCartFeedback(name){cartFeedback.textContent='✓ '+name+' · agregado a tu comanda';cartFeedback.classList.add('show');clearTimeout(cartFeedbackTimer);cartFeedbackTimer=setTimeout(function(){cartFeedback.classList.remove('show')},2200)}
-  function pulse(){var t=$('#tk');if(t)t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
-  ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',function(){validate();if(mode==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+' · '+($('#in-name').value.trim()||'Sin nombre')})});
+  function pulse(){var t=$('#tk');if(t)t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)'}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
+  ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',function(){validate();if(mode==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+($('#in-name').value.trim()?' · '+$('#in-name').value.trim():'')})});
 
   /* ---------- enviar por WhatsApp ---------- */
   $('#send').addEventListener('click',function(){
@@ -1229,12 +1229,13 @@ var TOP = [];
   setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
 
   (function(){
-    var cards=$$('#interior .interior-photo');
+    var section=$('#interior'),cards=$$('#interior .interior-photo');
+    function hideCard(card){card.hidden=true;if(section&&!cards.some(function(c){return !c.hidden}))section.hidden=true}
     cards.forEach(function(card){
       var img=card.querySelector('img');
-      if(!img)card.hidden=true;
-      else if(img.complete&&img.naturalWidth===0)card.hidden=true;
-      else img.addEventListener('error',function(){card.hidden=true},{once:true});
+      if(!img)hideCard(card);
+      else if(img.complete&&img.naturalWidth===0)hideCard(card);
+      else img.addEventListener('error',function(){hideCard(card)},{once:true});
     });
   })();
   if(new URLSearchParams(location.search).get('imprimir-qr')==='1'){
