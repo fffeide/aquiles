@@ -299,7 +299,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .search-empty{padding:25px 0;color:var(--mut);font-size:14px}
 @media(max-width:700px){.assistant-msg{max-width:96%}.assistant-form button{padding:0 14px}}
 
-</style>
+\n.assistant-hints button:disabled,.assistant-form button:disabled{opacity:.4;pointer-events:none}\n</style>
 <noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}</style></noscript>
 </head>
 <body>
@@ -645,41 +645,89 @@ var TOP = [
   $('#menu-search').addEventListener('input',function(){searchTerm=this.value;$('#clear-search').hidden=!searchTerm;renderMenu()});
   $('#clear-search').addEventListener('click',function(){$('#menu-search').value='';searchTerm='';this.hidden=true;renderMenu()});
 
-  function assistantSay(message,who){var el=document.createElement('div');el.className='assistant-msg'+(who==='user'?' user':'');el.textContent=message;$('#assistant-messages').appendChild(el);$('#assistant-messages').scrollTop=$('#assistant-messages').scrollHeight}
+  function buildAssistantActions(ids, act) {
+    var validIds = (ids || []).filter(function(id){return !!ALL[id]});
+    if (!validIds.length && act !== 'reserva') return null;
+    var box=document.createElement('div');
+    box.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+    validIds.forEach(function(id){
+      var it=ALL[id],btn=document.createElement('button');
+      btn.type='button';
+      btn.style.cssText='border:1px solid rgba(238,106,56,.5);background:rgba(238,106,56,.14);color:var(--fg);border-radius:99px;padding:5px 10px;font:500 11.5px var(--mono);cursor:pointer';
+      btn.textContent='+ '+it.name+(it.price!=null?' ('+money(it.price)+')':'');
+      btn.addEventListener('click',function(){cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();pulse();btn.textContent='✓ Sumado: '+it.name;btn.disabled=true});
+      box.appendChild(btn);
+    });
+    if(act==='reserva'){
+      var waBtn=document.createElement('a');
+      waBtn.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola Aquiles! Quisiera hacer una reserva de mesa.');
+      waBtn.target='_blank';waBtn.rel='noopener';
+      waBtn.style.cssText='display:inline-flex;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:6px 12px;font:600 11.5px var(--sans);text-decoration:none';
+      waBtn.textContent='Reservar por WhatsApp →';box.appendChild(waBtn);
+    }
+    return box;
+  }
+  function assistantSay(message,who,actionsEl){
+    var el=document.createElement('div');el.className='assistant-msg'+(who==='user'?' user':'');el.textContent=message;
+    if(actionsEl)el.appendChild(actionsEl);
+    $('#assistant-messages').appendChild(el);$('#assistant-messages').scrollTop=$('#assistant-messages').scrollHeight;
+  }
+  function matchLocalIntent(raw){
+    var q=norm(raw);
+    if(/\b(reserv|mesa para|cumple|festej)\b/.test(q))return {reply:'Podés reservar mesa llamando al 11 3430-0731 o escribiéndonos por WhatsApp. También podés consultar disponibilidad para grupos.',ids:[],act:'reserva'};
+    if(/\b(horario|abierto|cerrado|a que hora|abren|cierran)\b/.test(q))return {reply:'Abrimos todos los días de 07:00 a 01:00. Te esperamos para desayuno, almuerzo, merienda o cena.',ids:[],act:'none'};
+    if(/\b(direccion|donde queda|ubicacion|como llegar|mitre|laprida)\b/.test(q))return {reply:'Estamos en Av. Bartolomé Mitre 298, esquina Laprida, Villa Martelli, a pocas cuadras de General Paz.',ids:[],act:'none'};
+    if(/\b(efectivo|descuento|tarjeta|pago|cubierto|servicio de mesa)\b/.test(q))return {reply:'Aceptamos tarjetas y efectivo. Pagando en efectivo tenés 10% de descuento sobre el total. El servicio de mesa es de $3.000.',ids:[],act:'none'};
+    if(/\b(celiac|sin tacc|gluten)\b/.test(q))return {reply:'Tenemos una sección de platos aptos para celíacos. Avisale siempre al equipo para que puedan orientarte sobre la preparación y la contaminación cruzada.',ids:['celi-tarta','celi-pizza','celi-empanadas','celi-canelones'],act:'none'};
+    return null;
+  }
   function answerAssistant(raw){
-    var q=norm(raw),family=/famil|hijos|ninos|nenes|chicos|marido|esposa/.test(q),vegetarian=/veget|sin carne|vegan/.test(q),share=/compart|picada|tabla|varios/.test(q),sweet=/dulce|postre|helado|chocolate/.test(q),matches=[];
-    MENU.forEach(function(c){c.items.forEach(function(i){var hay=norm([i.name,i.desc,c.cat].join(' '));if((vegetarian&&!/carne|pollo|atun|salmon|jamon|panceta|bacon|langostino|rabas|osobuco|mollej|pescado|anchoa|mariscos/.test(hay))||(sweet&&/postre|helad|copa|brownie|torta|panqueque|queso y dulce|mousse|crumble|cheesecake|lemon pie|chocotorta/.test(hay))||(share&&/picada|tabla|provoleta|papas|rabas|tequenos|empanada|pizza|milanesas|croquetas/.test(hay))||(!family&&!vegetarian&&!sweet&&!share&&hay.indexOf(q)>-1)){matches.push(i)}})});
-    if(matches.length){var chosen=matches.slice(0,5).map(function(i){return '• '+i.name+(i.price!=null?' — '+money(i.price):' — consultar precio')}).join('\n');return 'Te encontré estas opciones en la carta:\n'+chosen+'\n\nPodés tocar el plato en la carta para sumarlo a tu comanda.'}
-    if(family)return '¡Qué lindo plan familiar! Puedo buscar opciones para compartir y platos para chicos. ¿Cuántos adultos y cuántos chicos son?';
-    if(vegetarian)return 'Puedo filtrar opciones que no mencionan carne, pero la carta no confirma caldos, contaminación cruzada ni todos los ingredientes. Para una necesidad alimentaria, conviene confirmarlo con el restaurante.';
-    return 'Puedo ayudarte a elegir por ingrediente, tipo de plato, presupuesto o para cuántas personas. También podés buscar directamente en toda la carta.';
+    var q=norm(raw),vegetarian=/veget|sin carne|vegan/.test(q),share=/compart|picada|tabla|varios/.test(q),sweet=/dulce|postre|helado|chocolate/.test(q),matches=[];
+    MENU.forEach(function(c){c.items.forEach(function(i){
+      var hay=norm([i.name,i.desc,c.cat].join(' '));
+      if((vegetarian&&!/carne|pollo|atun|salmon|jamon|panceta|bacon|langostino|rabas|osobuco|mollej|pescado|anchoa|mariscos/.test(hay))||
+      (sweet&&/postre|helad|copa|brownie|torta|panqueque|queso y dulce|mousse|crumble|cheesecake|lemon pie|chocotorta/.test(hay))||
+      (share&&/picada|tabla|provoleta|papas|rabas|tequenos|empanada|pizza|milanesas|croquetas/.test(hay))||
+      (!vegetarian&&!sweet&&!share&&q&&hay.indexOf(q)>-1))matches.push(i);
+    })});
+    if(matches.length)return {reply:'Encontré estas opciones en la carta. Podés sumarlas a tu comanda:',ids:matches.slice(0,4).map(function(i){return i.id}),act:'none'};
+    return {reply:'Contame qué tenés ganas de comer: parrilla, pastas, algo para compartir o una opción vegetariana.',ids:[],act:'none'};
   }
   var assistantCount=0,assistantHistory=[];
-  try{assistantCount=Number(sessionStorage.getItem('aq_assistant_count')||0);assistantHistory=JSON.parse(sessionStorage.getItem('aq_assistant_history')||'[]')}catch(e){}
-  function updateAssistantLimit(){var left=Math.max(0,4-assistantCount);var el=$('#assistant-limit');if(el)el.textContent=left?'Te quedan '+left+' de 4 mensajes':'Llegaste al límite de 4 mensajes de esta visita.';$('#assistant-input').disabled=left===0;$('#assistant-form button').disabled=left===0;$('.assistant-hints button').forEach(function(b){b.disabled=left===0})}
+  try{assistantCount=Number(sessionStorage.getItem('aq_assistant_count')||0);assistantHistory=JSON.parse(sessionStorage.getItem('aq_assistant_history')||'[]');if(!Array.isArray(assistantHistory))assistantHistory=[]}catch(e){}
+  function updateAssistantLimit(){
+    var left=Math.max(0,4-assistantCount),el=$('#assistant-limit');
+    if(el)el.textContent=left?'Te quedan '+left+' de 4 mensajes':'Llegaste al límite de 4 mensajes de esta visita.';
+    $('#assistant-input').disabled=left===0;$('#assistant-form button').disabled=left===0;
+    $('.assistant-hints button').forEach(function(btn){btn.disabled=left===0});
+  }
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v)return;
     if(assistantCount>=4){assistantSay('Ya usaste los 4 mensajes de esta visita. Podés seguir explorando la carta con el buscador.','bot');updateAssistantLimit();return}
+    assistantSay(v,'user');$('#assistant-input').value='';
+    var local=matchLocalIntent(v);
+    if(local){assistantSay(local.reply,'bot',buildAssistantActions(local.ids,local.act));return}
     assistantCount++;try{sessionStorage.setItem('aq_assistant_count',String(assistantCount))}catch(e){}
-    assistantSay(v,'user');$('#assistant-input').value='';updateAssistantLimit();
-    assistantHistory.push({role:'user',text:v});
+    updateAssistantLimit();
     var send=$('#assistant-form button');send.disabled=true;send.textContent='…';
-    var reply='';
+    var result;
     try{
-      var payload={message:v,history:assistantHistory.slice(-8),menu:MENU.map(function(c){return {category:c.cat,items:c.items.map(function(i){return {name:i.name,price:i.price,description:i.desc||''}})}})};
+      var payload={message:v,history:assistantHistory.slice(-4)};
       var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       var data=await res.json();
-      if(res.status===429){assistantCount=4;try{sessionStorage.setItem('aq_assistant_count','4')}catch(e){}reply=data.error||'Llegaste al límite de mensajes de esta visita.'}
-      else if(res.ok&&data.reply)reply=data.reply;
-      else reply=answerAssistant(v);
-    }catch(e){reply=answerAssistant(v)}
-    assistantSay(reply,'bot');assistantHistory.push({role:'model',text:reply});
-    try{sessionStorage.setItem('aq_assistant_history',JSON.stringify(assistantHistory.slice(-8)))}catch(e){}
-    send.textContent='Enviar';send.disabled=assistantCount>=4;updateAssistantLimit();
+      if(res.status===429){assistantCount=4;try{sessionStorage.setItem('aq_assistant_count','4')}catch(e){}result={reply:data.error||'Llegaste al límite de mensajes de esta visita.',ids:[],act:'none'}}
+      else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
+      else result=answerAssistant(v);
+    }catch(e){result=answerAssistant(v)}
+    assistantSay(result.reply,'bot',buildAssistantActions(result.ids,result.act));
+    assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});assistantHistory=assistantHistory.slice(-4);
+    try{sessionStorage.setItem('aq_assistant_history',JSON.stringify(assistantHistory))}catch(e){}
+    send.textContent='Enviar';updateAssistantLimit();
   }
   $('#assistant-form').addEventListener('submit',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
-  $('.assistant-hints button').forEach(function(b){b.addEventListener('click',function(){sendAssistant(b.getAttribute('data-prompt'))})});
+  $('.assistant-hints button').forEach(function(btn){btn.addEventListener('click',function(){sendAssistant(btn.getAttribute('data-prompt'))})});
   updateAssistantLimit();
+
   function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
 
   /* ---------- render: ticket ---------- */
