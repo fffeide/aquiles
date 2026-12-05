@@ -1,0 +1,317 @@
+// La carta se lee del HTML. Si falla, el sitio sigue funcionando: solo la IA queda deshabilitada
+// (antes un throw acá tiraba abajo el Worker entero). scripts/build-worker.mjs valida esto antes de publicar.
+let MENU = [], MENU_ERROR = null;
+try {
+  const menuMatch = html.match(/var MENU = (\[[^\r\n]*\]);/);
+  if (!menuMatch) throw new Error("No se encontró 'var MENU = [...];' en una sola línea.");
+  MENU = JSON.parse(menuMatch[1]);
+} catch (error) {
+  MENU_ERROR = String(error && error.message || error);
+}
+const ASSET_MAP = typeof ASSETS === "undefined" ? {} : ASSETS;
+// Cachés por isolate: decodificar fotos y reescribir el dominio una sola vez (el plan gratis da 10 ms de CPU por pedido).
+const assetBytes = new Map();
+function assetBody(path) {
+  if (!assetBytes.has(path)) {
+    const bin = atob(ASSET_MAP[path].b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    assetBytes.set(path, bytes);
+  }
+  return assetBytes.get(path);
+}
+const pageBySite = new Map();
+const RESPONSE_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    r: { type: "STRING", description: "Respuesta breve, máximo 260 caracteres." },
+    ids: { type: "ARRAY", items: { type: "STRING" }, description: "Hasta 4 IDs exactos de la carta." },
+    act: { type: "STRING", enum: ["none", "reserva", "delivery"] }
+  },
+  required: ["r", "ids", "act"]
+};
+const DEFAULT_MODEL = "gemini-3.5-flash-lite"; // se puede cambiar sin tocar código con la variable GEMINI_MODEL
+const SESSION_LIMIT = 4;
+const SESSION_MS = 12 * 60 * 60 * 1000;
+
+const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()"};
+function json(data,status=200,headers={}) {
+  return new Response(JSON.stringify(data),{status,headers:{...SECURITY_HEADERS,"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
+}
+function normalizeText(value) {
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+const INTENT_RULES = [
+  {re:/\b(tacc|celiac\w*|gluten\w*)\b/,cats:["Platos celíacos"]},
+  {re:/\b(dulc\w*|postr\w*|tort\w*|brownie\w*|helad\w*|flan\w*|cheesecake\w*|chocotorta\w*|panqueque\w*|mousse\w*)\b/,cats:["Pastelería","Tentaciones","Tentaciones heladas"]},
+  {re:/\b(cafe\w*|capuccino\w*|infusion\w*|meriend\w*|desayun\w*|medialun\w*|acompan\w*)\b/,cats:["Cafetería","Pastelería","Desayunos y meriendas","Sandwiches y tostados","Licuados y batidos"]},
+  {re:/\b(parrill\w*|asad\w*|carne\w*|bife\w*|corte\w*|achura\w*|brasas)\b/,cats:["Brasas · Parrilladas","Brasas · Cortes","Brasas · Achuras y guarniciones"]},
+  {re:/\b(pizz\w*)\b/,cats:["Pizzas"]},
+  {re:/\b(past\w*|raviol\w*|canelon\w*|noqui\w*|spaghetti\w*|fideo\w*)\b/,cats:["Pastas"]},
+  {re:/\b(milanes\w*|suprem\w*)\b/,cats:["Milanesas y supremas","Sandwiches y hamburguesas"]},
+  {re:/\b(ensalad\w*)\b/,cats:["Ensaladas"]},
+  {re:/\b(entrad\w*|compart\w*|picad\w*|tabl\w*)\b/,cats:["Entradas","Tablas y picadas"]},
+  {re:/\b(veggie\w*|vegetar\w*|sin carne)\b/,cats:["Platos veggies"]},
+  {re:/\b(poll\w*)\b/,cats:["Especialidades · Pollo"]},
+  {re:/\b(cerd\w*)\b/,cats:["Especialidades · Cerdo"]},
+  {re:/\b(pescad\w*|marisc\w*|rabas|langostin\w*)\b/,cats:["Pescados y mariscos"]},
+  {re:/\b(bebid\w*|tomar|gaseos\w*|jug\w*|limonad\w*|agua)\b/,cats:["Bebidas sin alcohol"]},
+  {re:/\b(cervez\w*)\b/,cats:["Cervezas"]},
+  {re:/\b(vin\w*|malbec|cabernet|chardonnay)\b/,cats:["Vinos"]},
+  {re:/\b(cocktail\w*|trago\w*|aperol|gin tonic)\b/,cats:["Cocktails clásicos","Cocktails de autor","Cocktails especiales"]},
+  {re:/\b(whisky|whiskey)\b/,cats:["Whisky"]},
+  {re:/\b(hamburgues\w*|burger\w*|lomo\w*)\b/,cats:["Sandwiches y hamburguesas"]},
+  {re:/\b(sandwich\w*|tostad\w*)\b/,cats:["Sandwiches y tostados"]},
+  {re:/\b(nin\w*|infantil|menores)\b/,cats:["Menú infantil"]},
+  {re:/\b(tart\w*)\b/,cats:["Tartas"]}
+];
+const STOP_WORDS = new Set(["que","qué","tienen","tenes","hay","con","para","por","una","uno","unos","unas","algo","de","del","la","el","los","las","me","recomendas","recomendás","cual","cuál","opciones","opcion","quiero","saber","en","y","o","un","es","sin","tacc"]);
+function findRelevantMenu(message) {
+  const q=normalizeText(message);
+  const detailQuery=/ingrediente|que lleva|que tiene|contiene|descripcion|descripci[oó]n|alergen|intoleran|apto|sin tacc|gluten/i.test(q);
+  const celiacQuery=/\b(tacc|celiac\w*|gluten\w*)\b/.test(q);
+  const intents=INTENT_RULES.filter(rule=>rule.re.test(q));
+  const preferred=new Set(celiacQuery?["Platos celíacos"]:intents.flatMap(rule=>rule.cats));
+  if(!celiacQuery&&/\bacompan\w*\b.*\bcafe\b/.test(q)){
+    ["Pastelería","Desayunos y meriendas","Sandwiches y tostados"].forEach(cat=>preferred.add(cat));
+  }
+  const terms=q.split(/[^a-z0-9]+/).filter(term=>term.length>2&&!STOP_WORDS.has(term));
+  const scored=[];
+  for(const category of MENU){
+    for(const item of category.items){
+      const name=normalizeText(item.name),desc=normalizeText(item.desc||""),cat=normalizeText(category.cat);
+      let score=preferred.has(category.cat)?2:0;
+      for(const term of terms){
+        if(name===term)score+=12;
+        else if(name.includes(term))score+=7;
+        if(desc.includes(term))score+=2;
+        if(cat.includes(term))score+=2;
+      }
+      if(score>0)scored.push({score,category:category.cat,item:{id:item.id,name:item.name,...(detailQuery?{description:item.desc||""}:{}),price:item.price}});
+    }
+  }
+  scored.sort((a,b)=>b.score-a.score||a.item.name.localeCompare(b.item.name,"es"));
+  return scored.slice(0,8).map(x=>({category:x.category,...x.item}));
+}
+function base64Url(bytes) {
+  let binary="";
+  for (let i=0;i<bytes.length;i++) binary+=String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function signSession(count,expires,secret) {
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const signature=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(count+"."+expires));
+  return base64Url(new Uint8Array(signature));
+}
+async function readSession(request,secret) {
+  const now=Date.now();
+  const cookie=request.headers.get("Cookie")||"";
+  const found=cookie.match(/(?:^|;\s*)aq_ai_session=([^;]+)/);
+  if (!found) return {count:0,expires:now+SESSION_MS};
+  const parts=found[1].split(".");
+  const count=Number(parts[0]),expires=Number(parts[1]),signature=parts[2]||"";
+  if (!Number.isInteger(count)||count<0||count>SESSION_LIMIT||!Number.isFinite(expires)||expires<=now||expires>now+SESSION_MS+60000||!signature) return {count:0,expires:now+SESSION_MS};
+  const expected=await signSession(count,expires,secret);
+  if (signature.length!==expected.length) return {count:0,expires:now+SESSION_MS};
+  let mismatch=0;
+  for (let i=0;i<signature.length;i++) mismatch|=signature.charCodeAt(i)^expected.charCodeAt(i);
+  if (mismatch!==0) return {count:0,expires:now+SESSION_MS};
+  return {count,expires};
+}
+async function sessionCookie(count,expires,secret) {
+  const signature=await signSession(count,expires,secret);
+  return "aq_ai_session="+count+"."+expires+"."+signature+"; Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax";
+}
+const SYSTEM_BASE = [
+  "Sos el asistente virtual de Aquiles. Respondé en español rioplatense, con voseo, cálido y concreto.",
+  "No tenés memoria ni contexto de conversaciones anteriores. Respondé cada consulta por separado usando solo la pregunta actual y los resultados concretos de la carta que adjunta el servidor.",
+  "Conocés la web: la navegación tiene Carta y Visitanos. En Carta se exploran Comidas, Entradas, Bebidas y Postres; el botón + agrega un producto a la comanda. La comanda permite revisar cantidades y enviar el pedido por WhatsApp. Para reservas se usa el teléfono 11 3430-0731. Dirección: Av. Bartolomé Mitre 298, Villa Martelli. Horario: todos los días de 07:00 a 01:00.",
+  "Usá exclusivamente los productos recibidos del buscador de la carta. El buscador consulta toda la carta, no solo una selección fija. No inventes platos, ingredientes, precios, promociones, disponibilidad ni servicios.",
+  "La categoría Platos celíacos identifica las opciones marcadas así en la carta. No garantices ausencia de contaminación cruzada ni declares aptos otros productos.",
+  "Si no hay información suficiente en los resultados, decí que no podés confirmarlo y sugerí consultar directamente con Aquiles. Nunca completes datos por intuición.",
+  "Si piden una recomendación sin criterios suficientes, preguntá qué tipo de comida buscan.",
+  "Máximo 240 caracteres. Devolvé únicamente JSON con r, ids (hasta 4 IDs exactos) y act (none, reserva o delivery)."
+].join(String.fromCharCode(10));
+
+// ---------- Límites del lado del servidor (además de la cookie de 4 consultas) ----------
+// Requieren el binding KV "AI_LIMITS" (namespace aquiles-ai-sessions). Sin binding, el Worker
+// funciona igual pero solo con el límite de la cookie (y lo avisa en los logs).
+const IP_DAILY_LIMIT = 40;      // consultas a Gemini por IP por día (alto: el Wi-Fi del local comparte IP)
+const GLOBAL_DAILY_LIMIT = 400; // tope total de consultas a Gemini por día, para acotar el costo
+const MAX_BODY_BYTES = 2048;
+const DAY_TTL = 2 * 24 * 60 * 60;
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function baDate() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+}
+// Devuelve null si se puede seguir, o una Response 429. Incrementa los contadores antes de llamar a Gemini.
+async function checkServerLimits(request, env, secret) {
+  if (!env.AI_LIMITS) {
+    console.warn(JSON.stringify({ event: "aquiles_ai_limits_unbound" }));
+    return null;
+  }
+  const day = baDate();
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ipKey = "ip:" + day + ":" + (await sha256Hex(secret + "|" + ip)).slice(0, 32); // la IP no se guarda en claro
+  const dayKey = "day:" + day;
+  let ipCount = 0, dayCount = 0;
+  try {
+    [ipCount, dayCount] = (await Promise.all([env.AI_LIMITS.get(ipKey), env.AI_LIMITS.get(dayKey)])).map(v => Number(v) || 0);
+  } catch (error) {
+    // Si KV falla, no bloqueamos al cliente: queda el límite de la cookie. Se registra para revisarlo.
+    console.error(JSON.stringify({ event: "aquiles_kv_error", op: "get", message: String(error && error.message || error).slice(0, 200) }));
+    return null;
+  }
+  if (dayCount >= GLOBAL_DAILY_LIMIT) {
+    console.warn(JSON.stringify({ event: "aquiles_ai_global_limit", day, dayCount }));
+    return json({ error: "El asistente alcanzó el máximo de consultas de hoy. Podés seguir usando el buscador de la carta.", remaining: 0 }, 429);
+  }
+  if (ipCount >= IP_DAILY_LIMIT) return json({ error: "Llegaste al límite de consultas de IA de hoy. Podés seguir usando el buscador de la carta.", remaining: 0 }, 429);
+  // KV admite 1 escritura por segundo por clave (y 1.000/día en el plan gratis): si dos consultas llegan juntas,
+  // una escritura puede fallar. Nunca dejamos que eso rompa la respuesta.
+  const results = await Promise.allSettled([
+    env.AI_LIMITS.put(ipKey, String(ipCount + 1), { expirationTtl: DAY_TTL }),
+    env.AI_LIMITS.put(dayKey, String(dayCount + 1), { expirationTtl: DAY_TTL })
+  ]);
+  const failed = results.filter(r => r.status === "rejected");
+  if (failed.length) console.warn(JSON.stringify({ event: "aquiles_kv_error", op: "put", failed: failed.length, message: String(failed[0].reason && failed[0].reason.message || failed[0].reason).slice(0, 200) }));
+  return null;
+}
+
+// CSP: el sitio usa scripts/estilos inline y onload/onerror en <img>, por eso 'unsafe-inline'.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests"
+].join("; ");
+const HTML_HEADERS = { ...SECURITY_HEADERS, "content-security-policy": CSP, "content-type": "text/html; charset=utf-8" };
+
+async function handleAssistant(request, env) {
+  if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) return json({ error: "Origen no permitido." }, 403);
+  if (!env.GEMINI_API_KEY) return json({ error: "El asistente con IA todavía está en configuración." }, 503);
+  if (MENU_ERROR) {
+    console.error(JSON.stringify({ event: "aquiles_menu_error", message: MENU_ERROR }));
+    return json({ error: "El asistente no está disponible por el momento. Podés usar el buscador de la carta." }, 503);
+  }
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return json({ error: "La consulta es demasiado larga." }, 413);
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ error: "La consulta es demasiado larga." }, 413);
+    body = JSON.parse(raw);
+  } catch (e) { return json({ error: "Solicitud inválida." }, 400); }
+  if (!body || typeof body !== "object") return json({ error: "Solicitud inválida." }, 400);
+  if (body.consent !== true) return json({ error: "Para usar el asistente con IA tenés que aceptar la cookie técnica.", code: "consent_required" }, 403);
+  const message = String(body.message || "").trim().slice(0, 240);
+  if (!message) return json({ error: "Escribí qué te gustaría comer." }, 400);
+  const secret = env.SESSION_SECRET || env.GEMINI_API_KEY;
+  let session;
+  try { session = await readSession(request, secret); } catch (e) { return json({ error: "No pudimos validar la sesión del asistente." }, 500); }
+  if (session.count >= SESSION_LIMIT) return json({ error: "Llegaste al límite de 4 consultas de IA de esta visita.", remaining: 0 }, 429);
+  const menuContext = findRelevantMenu(message);
+  if (!menuContext.length) {
+    return json({ reply: "No encontré una coincidencia clara en la carta. ¿Me decís qué plato, ingrediente o tipo de comida estás buscando?", ids: [], act: "none", remaining: SESSION_LIMIT - session.count });
+  }
+  const limited = await checkServerLimits(request, env, secret);
+  if (limited) return limited;
+  const systemPrompt = SYSTEM_BASE + "\n\nResultados concretos encontrados en la carta oficial:\n" + JSON.stringify(menuContext);
+  const contents = [{ role: "user", parts: [{ text: message }] }];
+  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+  const geminiBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: { temperature: 0.3, maxOutputTokens: 120, responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA }
+  });
+  // Un reintento ante saturación o fallas pasajeras de Gemini (429/500/503), que son la causa más común de "la IA no anda".
+  let upstream, data;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: geminiBody
+      });
+      data = await upstream.json().catch(() => ({}));
+    } catch (e) {
+      upstream = null; data = {};
+    }
+    const transient = !upstream || [429, 500, 503].includes(upstream.status);
+    if (!transient || attempt === 2) break;
+    await new Promise(r => setTimeout(r, 800));
+  }
+  if (!upstream) return json({ error: "No pudimos conectar con el asistente. Probá de nuevo en un ratito." }, 502);
+  if (!upstream.ok) {
+    console.error(JSON.stringify({ event: "aquiles_gemini_error", status: upstream.status, model, message: String(data.error?.message || "").slice(0, 300) }));
+    const busy = upstream.status === 429 || upstream.status === 503;
+    return json({ error: busy ? "El asistente está con mucha demanda. Probá de nuevo en un minuto o buscá en la carta." : "El asistente no está disponible por el momento (" + upstream.status + "). Probá de nuevo más tarde o buscá en la carta." }, 502);
+  }
+  const nextCount = session.count + 1;
+  const cookie = await sessionCookie(nextCount, session.expires, secret);
+  const usage = data.usageMetadata || {};
+  console.log(JSON.stringify({ event: "aquiles_gemini_usage", promptTokens: usage.promptTokenCount || 0, candidateTokens: usage.candidatesTokenCount || 0, totalTokens: usage.totalTokenCount || 0, menuChars: JSON.stringify(menuContext).length, menuItems: menuContext.length }));
+  const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch (e) { return json({ error: "No pude preparar una respuesta. Probá de nuevo.", remaining: SESSION_LIMIT - nextCount }, 502, { "set-cookie": cookie }); }
+  const validIds = Array.isArray(parsed.ids) ? parsed.ids.filter(id => MENU.some(c => c.items.some(i => i.id === id))).slice(0, 4) : [];
+  const act = ["none", "reserva", "delivery"].includes(parsed.act) ? parsed.act : "none";
+  return json({ reply: String(parsed.r || "No pude procesar la consulta, probá buscando en la carta.").slice(0, 260), ids: validIds, act, remaining: SESSION_LIMIT - nextCount }, 200, { "set-cookie": cookie });
+}
+
+async function handle(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/assistant") return handleAssistant(request, env);
+  // Errores de JavaScript reportados por los navegadores (ver el script del <head>). Quedan en Workers Logs.
+  if (url.pathname === "/api/log") {
+    if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== url.origin) return new Response(null, { status: 204 });
+    if (Number(request.headers.get("Content-Length") || 0) > 2048) return new Response(null, { status: 204 });
+    const raw = (await request.text()).slice(0, 1024);
+    let d = {};
+    try { d = JSON.parse(raw); } catch (e) { d = { t: "unparsable" }; }
+    console.error(JSON.stringify({ event: "aquiles_client_error", type: String(d.t || "").slice(0, 20), message: String(d.m || "").slice(0, 200), line: Number(d.l) || 0, col: Number(d.c) || 0, page: String(d.p || "").slice(0, 40), ua: (request.headers.get("User-Agent") || "").slice(0, 120) }));
+    return new Response(null, { status: 204, headers: SECURITY_HEADERS });
+  }
+  // Chequeo de salud para un monitor de uptime. No llama a Gemini ni gasta cuota.
+  if (url.pathname === "/api/health") {
+    const ok = !MENU_ERROR && MENU.length > 0;
+    return json({ ok, menuCategories: MENU.length, menuError: MENU_ERROR, aiConfigured: !!env.GEMINI_API_KEY, aiLimitsBound: !!env.AI_LIMITS, model: env.GEMINI_MODEL || DEFAULT_MODEL }, ok ? 200 : 503, { "cache-control": "no-store" });
+  }
+  const read = request.method === "GET" || request.method === "HEAD";
+  // Dominio público: el que se configure en SITE_URL (ej. https://www.aquiles.com.ar) o, si no hay, el dominio desde
+  // el que se pide la página. index.html usa __SITE_URL__ en canonical y datos estructurados.
+  const site = (env.SITE_URL || url.origin).replace(/\/+$/, "");
+  if (!pageBySite.has(site)) pageBySite.set(site, html.split("__SITE_URL__").join(site));
+  const page = pageBySite.get(site);
+  const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
+  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  const asset = read && ASSET_MAP[url.pathname];
+  if (asset) return out(assetBody(url.pathname), { headers: { ...SECURITY_HEADERS, "content-type": asset.type, "cache-control": "public, max-age=604800" } });
+  if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(page, { headers: { ...HTML_HEADERS, "cache-control": "no-cache" } });
+  return out(notFoundHtml, { status: 404, headers: { ...HTML_HEADERS, "cache-control": "no-store" } });
+}
+
+export default {
+  async fetch(request, env) {
+    try {
+      return await handle(request, env);
+    } catch (error) {
+      console.error(JSON.stringify({ event: "aquiles_unhandled", message: String(error && error.message || error), path: new URL(request.url).pathname }));
+      return json({ error: "Error interno. Probá de nuevo en un ratito." }, 500);
+    }
+  }
+};

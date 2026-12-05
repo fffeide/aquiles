@@ -1,0 +1,77 @@
+# Verifica cada cambio antes de publicar: si esto falla, NO publicar dist/worker.js.
+name: Verificar sitio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (valida carta y JavaScript)
+        run: node scripts/build-worker.mjs && node --check dist/worker.js
+      - name: dist/worker.js está al día con el código
+        run: git diff --exit-code dist/worker.js || (echo "Correr node scripts/build-worker.mjs y commitear dist/worker.js" && exit 1)
+      - name: Instalar navegador
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: QA completo (Gemini simulado, sin gastar cuota)
+        shell: bash
+        run: |
+          KV=1 FAKE_KEY=ci-no-es-real node tests/serve.mjs "$PWD/dist/worker.js" 8788 &
+          sleep 2
+          node tests/qa.cjs http://localhost:8788 /tmp | tee qa.txt
+          if grep -q "^FAIL" qa.txt; then exit 1; fi
+
+  # Publica en Cloudflare solo desde main y solo si "verificar" pasó.
+  # Requiere en GitHub (Settings → Secrets and variables → Actions):
+  #   secrets CLOUDFLARE_API_TOKEN (permiso "Workers Scripts: Edit") y CLOUDFLARE_ACCOUNT_ID
+  #   variable SITE_URL (ej. https://aquiles.ejemplo.com) para la prueba en vivo
+  publicar:
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-produccion
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Faltan credenciales
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: |
+          echo "::warning::No se publicó: faltan los secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID."
+      - name: Build
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: node scripts/build-worker.mjs && node --check dist/worker.js
+      - name: Publicar en Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: node scripts/deploy.mjs
+      - name: Prueba en vivo
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && env.SITE_URL != ''
+        shell: bash
+        run: |
+          for i in 1 2 3 4 5 6; do
+            sleep 10
+            h=$(curl -fsS "$SITE_URL/api/health" || true)
+            echo "intento $i: $h"
+            if echo "$h" | grep -q '"ok":true'; then
+              page=$(curl -fsS "$SITE_URL/")
+              echo "$page" | grep -q '__SITE_URL__' && { echo "::error::La página tiene el placeholder sin reemplazar"; exit 1; }
+              echo "$page" | grep -q 'var MENU = \[' || { echo "::error::La página no tiene la carta"; exit 1; }
+              echo "Sitio en vivo OK"; exit 0
+            fi
+          done
+          echo "::error::/api/health no respondió ok después del deploy. Revisar y, si hace falta, hacer rollback en Cloudflare (Deployments)."
+          exit 1

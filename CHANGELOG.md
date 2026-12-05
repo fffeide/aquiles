@@ -1,0 +1,60 @@
+# Changelog
+
+## 2026-12-05 · Estabilidad y fotos del local
+
+### Corregido (causas de las caídas, ver `docs/estabilidad.md`)
+- El Worker se caía entero si la carta no se podía leer; ahora solo se deshabilita la IA.
+- Fallos de KV (1 escritura/seg por clave) rompían la IA; ahora no.
+- Estilos de la galería estaban dentro de `<noscript>`: nunca se aplicaban.
+
+### Agregado
+- Build que valida la carta (JSON, IDs únicos) y compila cada `<script>`; se cancela si algo está roto.
+- GitHub Actions: build + QA en cada push.
+- `/api/health` para monitoreo; `/api/log` + reporte de errores de JavaScript de los navegadores.
+- Aviso con teléfono si la carta no carga (en vez de página en blanco).
+- Reintento ante saturación de Gemini; modelo configurable con `GEMINI_MODEL`; dominio configurable con `SITE_URL`.
+- Galería con 3 fotos del local, servidas por el Worker (`/fotos/*.webp`).
+- `docs/estabilidad.md`. Dominio configurable (`SITE_URL`, o el dominio desde el que se sirve). QA 69/69.
+
+## 2026-12-05 · Consentimiento de IA, seguridad del Worker y fotos
+
+### Agregado
+- Aviso de cookie técnica antes de la primera consulta a la IA ("Aceptar y preguntar" / "Ahora no"). Las respuestas locales (horario, dirección, reservas, pagos) no lo necesitan.
+- Worker: exige `consent:true`; límite por IP (40/día) y global (400/día) con KV `AI_LIMITS` (opcional); CSP; `HEAD`; cuerpo máx. 2 KB; `SESSION_SECRET` opcional; try/catch global con log estructurado; errores de Gemini genéricos para el cliente.
+- QA: 63 pruebas (consentimiento, límites, CSP, HEAD).
+
+### Cambiado
+- Fotos de destacados: todas de Unsplash, específicas del plato (ver `docs/photos.md`).
+- Galería "El espacio" oculta hasta tener fotos reales.
+
+### Corregido
+- 1 px de scroll horizontal a 320 px en Visitanos.
+
+## 2026-12-05 · Recuperación del sitio y versionado del Worker
+
+**Estado de producción encontrado:** el Worker publicado era idéntico al `index.html` de `main` (commit `ecd6efb`), y ese HTML tenía un error de sintaxis en `pulse()`. Resultado: en producción no se veía la carta, ni los destacados, ni funcionaban la comanda, el asistente ni el modo mesa. Solo se veía el HTML estático.
+
+### Corregido (`index.html`)
+- `pulse()`: comilla sin cerrar → SyntaxError que apagaba todo el script.
+- `renderTicket()` y `setMode()`: `$(...).forEach` (TypeError) → `$$(...)`. Rompía el dock, la validación del botón de envío y el modo mesa.
+- `norm()`: regex con doble escape eliminaba las letras f/u y los dígitos y no quitaba acentos. Rompía el buscador.
+- `matchLocalIntent()`: `\\b` con doble escape nunca matcheaba; reservas/horario/dirección/pagos se mandaban a Gemini gastando cuota.
+- Extras en la comanda: el `<select>` de salsas/adicionales se había perdido en `15e4218` (el total y WhatsApp lo seguían contemplando). Restaurado, también para variantes.
+- Selector de extras se salía del ticket en mobile.
+- Modo mesa mostraba "Mesa 07 · Sin nombre" con el campo de nombre oculto.
+- Galería: si fallan todas las fotos se oculta la sección (antes quedaba el título solo).
+
+### Agregado
+- `worker/worker.js`: lógica del Worker tal como estaba publicada.
+- `scripts/build-worker.mjs`: genera `dist/worker.js` (verificado byte a byte contra lo publicado).
+- `tests/serve.mjs`, `tests/qa.cjs`: harness local con Gemini simulado y QA con Playwright (55/56).
+- `docs/`, `README.md`, este archivo.
+
+## Anterior (resumen del historial de git)
+- `ecd6efb` Errores de la API del asistente visibles en el chat.
+- `1ffa20f` Página 404 con marca.
+- `99ba99e` Inicialización de `fullMenuOpen` y espaciado del título.
+- `cde27f7` Comanda de mesa para mostrar al mozo.
+- `28986c1` Galería no bloquea por imágenes lazy.
+- `2e24a36` Sin historial de conversación en la IA.
+- `15e4218` 30 QR de mesa (en este commit se perdió el selector de extras).
