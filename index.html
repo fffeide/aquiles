@@ -27,8 +27,8 @@
 html,body{background:#17110d}
 :root{
   --bg:#17110d;--bg2:#1f1610;--bg3:#2a1e15;
-  --fg:#f4ead8;--mut:rgba(244,234,216,.64);--faint:rgba(244,234,216,.4);--line:rgba(244,234,216,.13);
-  --accent:#526b36;--accent-hi:#43582d;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
+  --fg:#f4ead8;--mut:rgba(244,234,216,.78);--faint:rgba(244,234,216,.62);--line:rgba(244,234,216,.16);
+  --accent:#91a86c;--accent-hi:#7e9658;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1);--wrap:1240px;--pad:clamp(20px,4.4vw,56px);
 }
@@ -480,7 +480,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
     </div>
     <div class="hero-art">
       <figure class="ph arch mantel" data-ghost="A">
-        <img src="https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100" alt="Picada" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+        <img src="https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=webp&q=68&w=900" alt="Picada" width="900" height="1125" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
         <figcaption>Carta de Aquiles</figcaption>
       </figure>
       
@@ -708,7 +708,7 @@ var TOP = [];
     if(label)label.innerHTML='<b>'+moment.title+'</b>';
     host.innerHTML=moment.highlights.map(function(t,index){
       var item=ALL[t.id];if(!item)return '';
-      return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
+      return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" decoding="async" width="640" height="800" fetchpriority="'+(index===0?'high':'auto')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
     }).join('');
   }
   setInterval(function(){
@@ -1130,10 +1130,10 @@ var TOP = [];
       return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span></li>';
     }).join('');
     lastKeys=keys;
-    $('#tkempty').style.display=n?'none':'block';
+    var empty=$('#tkempty');if(empty)empty.style.display=n?'none':'block';
     var priced=ids.length>0&&ids.every(function(id){return ALL[id]&&ALL[id].price!=null});
     var total=ids.reduce(function(sum,id){var extra=cartExtras[id]&&ALL[cartExtras[id]];return sum+(ALL[id].price+(extra&&extra.price||0))*cart[id]},0);
-    $('#tktotal').textContent=priced?money(total):'A confirmar';
+    var totalNode=$('#tktotal');if(totalNode)totalNode.textContent=priced?money(total):'A confirmar';
     $('[data-ctl]').forEach(drawCtl);
     $('[data-row]').forEach(function(row){
       var id=row.getAttribute('data-row'),qty=cart[id]||0,flag=row.querySelector('.item-added');
@@ -1141,7 +1141,7 @@ var TOP = [];
       if(qty>0){if(!flag){flag=document.createElement('small');flag.className='item-added';var target=row.querySelector('.t')||row;target.appendChild(flag)}flag.textContent='✓ En tu comanda · '+qty;}
       else if(flag)flag.remove();
     });
-    $('#dockn').textContent=n;$('#dock').classList.toggle('show',n>0);
+    var dockCount=$('#dockn'),dock=$('#dock');if(dockCount)dockCount.textContent=n;if(dock)dock.classList.toggle('show',n>0);
     validate();
   }
   $('#tkitems').addEventListener('change',function(e){
