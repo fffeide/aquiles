@@ -289,10 +289,14 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .assistant-form button{width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent);color:var(--ink);font-size:20px;font-weight:600}
 .assistant-form button:disabled{opacity:.45;cursor:wait}
 .assistant-form #clear-search{background:transparent;color:var(--mut);font-size:22px}
-.assistant-hints{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 2px}
-.assistant-hints button{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--mut);font-size:12px;transition:border-color .2s,color .2s}
-.assistant-hints button:hover{border-color:var(--accent);color:var(--fg)}
+.assistant-form input::placeholder{transition:opacity .22s,transform .22s}
+.assistant-form input.placeholder-out{opacity:0;transform:translateY(5px)}
 .assistant-result{margin-top:12px;padding:14px 15px;border-top:1px solid var(--line);color:var(--fg);font-size:14px;line-height:1.55}
+.assistant-loading{display:flex;align-items:center;gap:11px;color:var(--mut);font-size:13px}
+.assistant-loading .loader-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(238,106,56,.45);animation:thinking-pulse 1.15s ease-out infinite;flex:none}
+.assistant-loading span:last-child{animation:thinking-text .35s var(--ease) both}
+@keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(238,106,56,0)}100%{box-shadow:0 0 0 0 rgba(238,106,56,0)}}
+@keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
 .assistant-answer-text{white-space:pre-line}
 .assistant-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -379,11 +383,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
               <button id="assistant-submit" type="submit" aria-label="Consultar">→</button>
               <button id="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
             </form>
-            <div class="assistant-hints" id="assistant-hints" aria-label="Preguntas sugeridas">
-              <button type="button" data-prompt="¿Qué podemos compartir entre varios?">¿Qué podemos compartir?</button>
-              <button type="button" data-prompt="¿Qué opciones vegetarianas tienen?">Opciones vegetarianas</button>
-              <button type="button" data-prompt="¿Qué me recomendás para una cena?">Algo para cenar</button>
-            </div>
             <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
           </section>
         </div>
@@ -773,25 +772,61 @@ var TOP = [
     return {reply:'Contame qué tenés ganas de comer: parrilla, pastas, algo para compartir o una opción vegetariana.',ids:[],act:'none'};
   }
   var assistantCount=0,assistantHistory=[];
+  var thinkingMessages=[
+    'Cocinando una respuesta…',
+    'Buscando el condimento justo…',
+    'Consultando los secretos de la cocina…',
+    'Revisando la carta con lupa…',
+    'Preguntándole al chef (sin interrumpirlo)…',
+    'Probando que la recomendación salga rica…',
+    'Acomodando los cubiertos…',
+    'Buscando algo que te haga decir “uff”…',
+    'Haciendo magia entre fogones…',
+    'Chequeando si queda lugar para el postre…',
+    'Un segundo, que esto lleva su toque…',
+    'Desempolvando el recetario de Aquiles…',
+    'Poniendo la mesa para tu respuesta…',
+    'Separando lo rico de lo MUY rico…',
+    'Dándole una vuelta a la sartén…',
+    'Buscando inspiración entre las brasas…',
+    'Afinando el paladar digital…',
+    'La cocina está pensando… y huele bien.'
+  ];
+  var thinkingTimer=null,thinkingIndex=0;
+  function showThinking(){
+    var box=$('#assistant-result');
+    box.innerHTML='<div class="assistant-loading"><i class="loader-dot"></i><span></span></div>';
+    box.hidden=false;
+    var label=box.querySelector('.assistant-loading span');
+    thinkingIndex=Math.floor(Math.random()*thinkingMessages.length);
+    function next(){label.textContent=thinkingMessages[thinkingIndex%thinkingMessages.length];thinkingIndex++}
+    next();clearInterval(thinkingTimer);thinkingTimer=setInterval(next,1250);
+  }
+  function stopThinking(){clearInterval(thinkingTimer);thinkingTimer=null}
+  function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v)return;
     if(assistantCount>=4){assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
-    var local=matchLocalIntent(v);
-    if(local){assistantSay(local.reply,null,buildAssistantActions(local.ids,local.act));return}
-    assistantCount++;
     var send=$('#assistant-submit');send.disabled=true;send.textContent='…';
-    var result;
-    try{
-      var payload={message:v,history:assistantHistory.slice(-4)};
-      var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      var data=await res.json();
-      if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
-      else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
-      else result=answerAssistant(v);
-    }catch(e){result=answerAssistant(v)}
+    showThinking();
+    var local=matchLocalIntent(v),result;
+    if(local){
+      await wait(850);
+      result=local;
+    }else{
+      assistantCount++;
+      try{
+        var payload={message:v,history:assistantHistory.slice(-4)};
+        var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        var data=await res.json();
+        if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
+        else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
+        else result=answerAssistant(v);
+      }catch(e){result=answerAssistant(v)}
+    }
+    stopThinking();
     assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
     assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});assistantHistory=assistantHistory.slice(-4);
-
     send.textContent='→';send.disabled=false;
   }
   $('#assistant-form').addEventListener('submit',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
@@ -800,22 +835,34 @@ var TOP = [
     '¿Qué opciones vegetarianas tienen?',
     '¿Qué me recomendás para una cena?',
     '¿Qué hay rico para merendar?',
-    '¿Tienen algo sin TACC?'
+    '¿Tienen algo sin TACC?',
+    '¿Qué plato viene bien para arrancar?',
+    '¿Qué postre vale la pena?',
+    '¿Qué me recomendás si tengo mucha hambre?',
+    '¿Qué podemos pedir para compartir?',
+    '¿Qué hay para los más chicos?',
+    '¿Qué opciones hay sin carne?',
+    '¿Qué puedo tomar con algo dulce?',
+    '¿Qué platos salen de las brasas?',
+    '¿Qué hay para una cena tranqui?',
+    '¿Qué tiene de especial la casa?',
+    '¿Qué puedo pedir si quiero algo liviano?',
+    '¿Qué opciones hay para merendar?',
+    '¿Qué me recomendás para hoy?'
   ];
-  var promptIndex=0;
-  function rotatePrompts(){
-    var box=$('#assistant-hints');
-    var visible=[0,1,2].map(function(offset){return rotatingPrompts[(promptIndex+offset)%rotatingPrompts.length]});
-    box.innerHTML=visible.map(function(p){return '<button type="button" data-prompt="'+p.replace(/"/g,'&quot;')+'">'+p.replace(/^¿|\?$/g,'')+'</button>'}).join('');
-    $('#assistant-input').placeholder=rotatingPrompts[promptIndex];
-    promptIndex=(promptIndex+1)%rotatingPrompts.length;
+  var promptIndex=0,placeholderTimer=null;
+  function rotatePlaceholder(){
+    var input=$('#assistant-input');
+    if(document.activeElement===input||input.value)return;
+    input.classList.add('placeholder-out');
+    setTimeout(function(){
+      input.placeholder=rotatingPrompts[promptIndex%rotatingPrompts.length];
+      promptIndex++;
+      input.classList.remove('placeholder-out');
+    },220);
   }
-  $('#assistant-hints').addEventListener('click',function(e){
-    var btn=e.target.closest('[data-prompt]');if(!btn)return;
-    var prompt=btn.getAttribute('data-prompt');$('#assistant-input').value=prompt;searchTerm='';$('#clear-search').hidden=false;renderMenu();sendAssistant(prompt);
-  });
-  rotatePrompts();setInterval(rotatePrompts,4500);
-
+  rotatePlaceholder();
+  placeholderTimer=setInterval(rotatePlaceholder,3200);
   function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
 
   /* ---------- render: ticket ---------- */
