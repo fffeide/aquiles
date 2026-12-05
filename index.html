@@ -711,13 +711,11 @@ var TOP = [];
 
   function variantProduct(item,options,label){
     if(!options.length)return '';
-    return '<article class="variant-product"><div class="variant-product-copy"><h4>'+escapeMenuText(item.name)+'</h4>'+(item.desc?'<p>'+escapeMenuText(item.desc)+'</p>':'')+'</div><div class="variant-options">'+options.map(function(option){
-      return '<button type="button" data-add="'+option.id+'"><span>'+escapeMenuText(label(option))+'</span><span>'+(option.price!=null?money(option.price):'Consultar')+'</span><i>＋</i></button>';
-    }).join('')+'</div></article>';
+    return stagedPicker(item.name,options,'item-variant',item.desc||'Elegí cantidad y opción');
   }
-  function stagedPicker(title,items,kind){
+  function stagedPicker(title,items,kind,subtitle){
     if(!items.length)return '';
-    return '<article class="staged-picker" data-staged-picker data-kind="'+kind+'" data-items="'+items.map(function(i){return i.id}).join(',')+'"><button type="button" class="staged-head" data-picker-start><span><b>'+escapeMenuText(title)+'</b><small>Elegí cantidad y opción</small></span><i>＋</i></button><div class="staged-flow" data-picker-flow hidden></div></article>';
+    return '<article class="staged-picker" data-staged-picker data-kind="'+kind+'" data-items="'+items.map(function(i){return i.id}).join(',')+'"><button type="button" class="staged-head" data-picker-start><span><b>'+escapeMenuText(title)+'</b><small>'+escapeMenuText(subtitle||'Elegí cantidad y opción')+'</small></span><i>＋</i></button><div class="staged-flow" data-picker-flow hidden></div></article>';
   }
   function pickerRender(picker,stage){
     var flow=picker.querySelector('[data-picker-flow]'),items=picker.getAttribute('data-items').split(',').map(function(id){return ALL[id]}).filter(Boolean),kind=picker.getAttribute('data-kind'),active='';
@@ -726,7 +724,7 @@ var TOP = [];
     else if(stage==='choice'){
       var choices=items;
       if(kind==='pizza'){var seen={};choices=items.filter(function(i){var name=i.name.replace(/\s+(chica|grande)$/i,'');if(seen[name])return false;seen[name]=true;return true})}
-      active='<div class="picker-band picker-dark"><span>Elegí '+(['empanadas','pizza'].indexOf(kind)>-1?'sabor':'opción')+'</span>'+choices.map(function(i){var val=kind==='pizza'?i.name.replace(/\s+(chica|grande)$/i,''):i.id;return '<button type="button" data-picker-choice="'+escapeMenuText(val)+'">'+escapeMenuText(kind==='empanadas'?i.name.replace(/^Empanada de /i,''):kind==='pizza'?val:i.name)+'</button>'}).join('')+'</div>';
+      active='<div class="picker-band picker-dark"><span>Elegí '+(['empanadas','pizza'].indexOf(kind)>-1?'sabor':'opción')+'</span>'+choices.map(function(i){var val=kind==='pizza'?i.name.replace(/\s+(chica|grande)$/i,''):i.id;return '<button type="button" data-picker-choice="'+escapeMenuText(val)+'">'+escapeMenuText(kind==='empanadas'?i.name.replace(/^Empanada de /i,''):kind==='pizza'?val:kind==='item-variant'?(i.choice||i.name):i.name)+'</button>'}).join('')+'</div>';
     }else if(stage==='variant'){
       var selected=ALL[picker.getAttribute('data-selected')],variants=selected&&ITEM_VARIANTS[selected.id]||[];
       active='<div class="picker-band picker-dark"><span>Elegí sabor</span>'+variants.map(function(v){return '<button type="button" data-picker-variant="'+v.id+'">'+escapeMenuText(v.choice)+'</button>'}).join('')+'</div>';
