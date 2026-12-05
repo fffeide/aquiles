@@ -16,7 +16,7 @@ Cambios de plato donde no había una foto exacta del producto: Continental → C
 
 Portada: la foto del frente del local de noche (`/fotos/fachada.webp`, recorte vertical 4:5 centrado en el cartel).
 
-Galería "El espacio": 2 fotos cuadradas (sin recorte) servidas por el Worker: `/fotos/salon.webp` (salón con arañas) y `/fotos/terraza.webp` (mesas bajo guirnaldas de luces). Ancho máximo 820 px porque los originales son chicos. Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
+Galería "El espacio": carrusel automático con 3 fotos cuadradas servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/fachada.webp` (la esquina) y `/fotos/terraza.webp` (mesas bajo guirnaldas de luces). Para sumar una foto: agregar otro `<figure class="interior-photo">` con la imagen en `fotos/`. Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
 
 Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
 

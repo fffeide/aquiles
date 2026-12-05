@@ -22,7 +22,7 @@ grep -n -o "function [A-Za-z]*(\|var [A-Z_]\{3,\}=" index.html
 | 696 | `cart`, `cartExtras`, `mode` | Cantidades por id, extra elegido por línea, `retiro`/`delivery`/`mesa` | comanda |
 | 699 | `num` | Nº de comanda aleatorio por pestaña (`sessionStorage.aq_n`) | ticket, WhatsApp |
 | 879 | `MENU_LAYOUT` | **Cómo se muestra la carta**: 4 secciones (Cafetería, Comidas, Bebidas, Postres) → categorías → subgrupos, con el orden de cada producto. Solo ordena IDs de `MENU`; precios y textos no se tocan. Un ID que falte aparece en "Otros" (el QA falla). Filas con tamaños: `{name, sizes:[[id,'Chica'],...]}` | `renderMenu` |
-| 791 | `DAYPARTS` | 5 franjas: 3 destacados con foto y la sección que abre la carta (Cafetería a la mañana y la tarde, Comidas el resto). El campo `categories` ya no filtra la carta | `currentDaypart` |
+| 791 | `DAYPARTS` | 5 franjas: destacados con foto (carrusel), sección que abre la carta (`tab`) y qué categorías van primero en cada sección (`order`) | `currentDaypart`, `renderMenu`, portada ("Ahora") |
 | 1180 | `cookieChoice` | Elección del aviso de cookies: `accepted`, `rejected` o vacío (`localStorage.aq_cookie_choice`). Rechazar = el asistente manda `cookies:false` y el servidor no guarda la cookie | aviso, `sendAssistant` |
 | 1009 | `assistantCount` | Consultas IA usadas (se sincroniza con `remaining` del servidor) | asistente, buscador |
 | 1185 | `tableNumber` | `?mesa=NN` validado (1–2 dígitos, se acota a 01–30) | modo mesa |
@@ -42,10 +42,13 @@ grep -n -o "function [A-Za-z]*(\|var [A-Z_]\{3,\}=" index.html
 | 999 | `renderMenu` | Pestañas de sección + categorías plegables (cerradas, una abierta a la vez). Con búsqueda: todo lo que coincide, abierto | — | `#menu` | `menuRow`, `drawCtl`, `syncMenuRows` | **crítica**: si tira error no hay carta |
 | 1035 | `syncMenuRows` | Marca "✓ En tu comanda · n" en las filas (suma variantes y tamaños) | — | `[data-row]` | — | — |
 | 1045 | `setMenuTab` / 1050 `setMenuCat` | Cambia de sección / abre o cierra una categoría | — | `#menu` | — | — |
-| 1057 | `revealMenuItem` | Lleva a un producto: cambia de sección, abre la categoría, hace scroll y lo resalta | id | `#menu` | — | lo usan los botones del asistente |
 | 930 | listener `input` buscador | Filtra la carta **solo cuando la cuota IA está agotada** (antes el input es para el asistente) | — | `#assistant-input` | `renderMenu` | — |
 | 1074 | listener `click` `#menu` | Pestañas, categorías y el + de productos con variantes | — | `#menu` | `setMenuTab`, `setMenuCat` | agregar al carrito lo maneja el listener global (`data-add`) |
-| 961 | `buildAssistantActions` | Botones de producto y "Reservar por WhatsApp" bajo la respuesta | (ids, act) → elemento | — | — | el botón llama a `revealMenuItem` |
+| 961 | `buildAssistantActions` | Bajo la respuesta: cada producto con precio y botón "+ Agregar" (o una opción por variante), y "Reservar por WhatsApp" | (ids, act) → elemento | — | — | agrega directo a la comanda (`data-add`), no mueve la página |
+| — | `positionThumb` / arrastre | Marca dorada de las pestañas: se mueve a la sección elegida; arrastrarla (mouse o dedo) cambia de sección; flechas ← → con teclado | — | `.m-tabs` | `setMenuTab` | — |
+| — | `orderedCats` | Ordena las categorías de cada sección según la franja (`DAYPARTS[].order`) | — | — | — | — |
+| — | `syncNav` | Oculta la barra superior mientras se está dentro de la carta (`body.in-menu`) | — | `#nav` | — | — |
+| — | `autoSlide` | Carrusel automático (destacados y galería): avanza cada ~4 s; se pausa al tocar, con el mouse encima, con foco o fuera de pantalla; nada con movimiento reducido | (track, ms) | `#top3`, `.interior-gallery` | — | — |
 | 983 | `assistantSay` | Escribe la respuesta con efecto máquina (7 ms/char, 24 ms en `.`/`,`) | — | `#assistant-result` | `wait` | usa `textContent` (seguro) |
 | 992 | `matchLocalIntent` | Reservas / horario / dirección / pagos sin IA | string → resultado o `null` | — | `norm` | — |
 | 1000 | `answerAssistant` | Búsqueda local por substring | — | — | — | **hoy no se usa** |

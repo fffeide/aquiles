@@ -23,7 +23,7 @@ const pageBySite = new Map();
 const RESPONSE_SCHEMA = {
   type: "OBJECT",
   properties: {
-    r: { type: "STRING", description: "Respuesta breve, máximo 260 caracteres." },
+    r: { type: "STRING", description: "Respuesta directa, sin saludo, máximo 180 caracteres." },
     ids: { type: "ARRAY", items: { type: "STRING" }, description: "Hasta 4 IDs exactos de la carta." },
     act: { type: "STRING", enum: ["none", "reserva", "delivery"] }
   },
@@ -123,14 +123,20 @@ async function sessionCookie(count,expires,secret) {
   return "aq_ai_session="+count+"."+expires+"."+signature+"; Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax";
 }
 const SYSTEM_BASE = [
-  "Sos el asistente virtual de Aquiles. Respondé en español rioplatense, con voseo, cálido y concreto.",
-  "No tenés memoria ni contexto de conversaciones anteriores. Respondé cada consulta por separado usando solo la pregunta actual y los resultados concretos de la carta que adjunta el servidor.",
-  "Conocés la web: la navegación tiene Carta y Visitanos. En Carta se exploran Comidas, Entradas, Bebidas y Postres; el botón + agrega un producto a la comanda. La comanda permite revisar cantidades y enviar el pedido por WhatsApp. Para reservas se usa el teléfono 11 3430-0731. Dirección: Av. Bartolomé Mitre 298, Villa Martelli. Horario: todos los días de 07:00 a 01:00.",
-  "Usá exclusivamente los productos recibidos del buscador de la carta. El buscador consulta toda la carta, no solo una selección fija. No inventes platos, ingredientes, precios, promociones, disponibilidad ni servicios.",
+  "Sos el asistente de la carta de Aquiles (restaurante y café en Villa Martelli). Respondé en español rioplatense, con voseo, directo y cálido.",
+  "NUNCA saludes: no empieces con 'Hola', '¡Hola!', 'Buenas', 'Qué tal' ni similares, y no te presentes. Arrancá directamente con la respuesta.",
+  "Estilo: una o dos oraciones cortas (máximo 180 caracteres). Nombrá los productos tal como figuran en la carta. No repitas precios: la web los muestra debajo de tu respuesta, cada uno con un botón para agregarlo a la comanda.",
+  "No expliques cómo usar la web ni digas 'tocá el botón' o 'buscalo en la carta'.",
+  "No tenés memoria: respondé solo la pregunta actual usando únicamente los productos que adjunta el servidor (son resultados de buscar en toda la carta).",
+  "No inventes platos, ingredientes, precios, promociones, disponibilidad ni servicios. Si los resultados no alcanzan, decilo en una oración y sugerí consultar con Aquiles al 11 3430-0731.",
   "La categoría Platos celíacos identifica las opciones marcadas así en la carta. No garantices ausencia de contaminación cruzada ni declares aptos otros productos.",
-  "Si no hay información suficiente en los resultados, decí que no podés confirmarlo y sugerí consultar directamente con Aquiles. Nunca completes datos por intuición.",
-  "Si piden una recomendación sin criterios suficientes, preguntá qué tipo de comida buscan.",
-  "Máximo 240 caracteres. Devolvé únicamente JSON con r, ids (hasta 4 IDs exactos) y act (none, reserva o delivery)."
+  "Si piden una recomendación muy amplia, sugerí 2 o 3 opciones concretas de los resultados en lugar de hacer preguntas.",
+  "Datos del local (solo si los preguntan): Av. Bartolomé Mitre 298, Villa Martelli. Todos los días de 07:00 a 01:00. Reservas al 11 3430-0731.",
+  "En ids poné hasta 4 IDs exactos de los productos que mencionás, en el mismo orden. act: 'reserva' si quieren reservar, 'delivery' si preguntan por envío, si no 'none'.",
+  "Ejemplos de tono (no copies los productos):",
+  "Pregunta: algo para compartir → r: 'Para compartir, la Gran Picada Román o la Tabla Aquiles, que trae rabas, aros de cebolla y milanesitas de muzzarella.'",
+  "Pregunta: tienen milanesas? → r: 'Sí: con guarnición, napolitana, a la suiza o a la Maryland, de ternera o suprema.'",
+  "Devolvé únicamente JSON con r, ids y act."
 ].join(String.fromCharCode(10));
 
 // ---------- Límites del lado del servidor (además de la cookie de 4 consultas) ----------
@@ -197,6 +203,14 @@ const CSP = [
   "upgrade-insecure-requests"
 ].join("; ");
 const HTML_HEADERS = { ...SECURITY_HEADERS, "content-security-policy": CSP, "content-type": "text/html; charset=utf-8" };
+
+// Saca un saludo inicial ("Hola", "¡Hola!", "Buenas", "Hola, ¿cómo estás?") si el modelo lo agrega igual.
+function stripGreeting(text) {
+  let t = String(text || "").trim();
+  const re = /^[¡!]*\s*(hola+|buenas(?: tardes| noches| días)?|buen día|qué tal|que tal|hey)\b[^.!?,:]*[.!?,:]*\s*(¿[^?]*\?\s*)?/i;
+  for (let i = 0; i < 2 && re.test(t); i++) t = t.replace(re, "").trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : String(text || "").trim();
+}
 
 async function handleAssistant(request, env) {
   if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
@@ -272,7 +286,7 @@ async function handleAssistant(request, env) {
   try { parsed = JSON.parse(raw); } catch (e) { return json({ error: "No pude preparar una respuesta. Probá de nuevo.", remaining: SESSION_LIMIT - nextCount }, 502, { "set-cookie": cookie }); }
   const validIds = Array.isArray(parsed.ids) ? parsed.ids.filter(id => MENU.some(c => c.items.some(i => i.id === id))).slice(0, 4) : [];
   const act = ["none", "reserva", "delivery"].includes(parsed.act) ? parsed.act : "none";
-  return json({ reply: String(parsed.r || "No pude procesar la consulta, probá buscando en la carta.").slice(0, 260), ids: validIds, act, remaining: SESSION_LIMIT - nextCount }, 200, { "set-cookie": cookie });
+  return json({ reply: stripGreeting(parsed.r || "No pude procesar la consulta, probá buscando en la carta.").slice(0, 260), ids: validIds, act, remaining: SESSION_LIMIT - nextCount }, 200, { "set-cookie": cookie });
 }
 
 async function handle(request, env) {

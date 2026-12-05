@@ -14,7 +14,7 @@ globalThis.fetch = async (url, init) => {
   if (String(url).includes('generativelanguage.googleapis.com')) {
     const body = JSON.parse(init.body);
     globalThis.__lastGemini = body;
-    return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({r:'Tenemos la Gran Picada Román y la Tabla Aquiles para compartir.',ids:['picada','tabla-aquiles','inventado'],act:'none'})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:40,totalTokenCount:540}}),{status:200,headers:{'content-type':'application/json'}});
+    return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({r:'¡Hola! Tenemos la Gran Picada Román y la Tabla Aquiles para compartir.',ids:['picada','tabla-aquiles','inventado'],act:'none'})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:40,totalTokenCount:540}}),{status:200,headers:{'content-type':'application/json'}});
   }
   return realFetch(url, init);
 };
