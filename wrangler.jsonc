@@ -1,0 +1,17 @@
+// Configuración del Worker para Cloudflare (Workers Builds / `npx wrangler deploy`).
+// - Publica dist/worker.js, que solo se genera con `node scripts/build-worker.mjs` (valida carta y JavaScript).
+//   Si se edita index.html y no se vuelve a construir, producción no cambia.
+// - Sin IDs de cuenta: el KV AI_LIMITS se crea solo en el primer deploy (aprovisionamiento automático).
+// - keep_vars conserva las variables cargadas en el panel (SITE_URL, GEMINI_MODEL). Los secretos nunca se tocan.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "aquiles",
+	"main": "dist/worker.js",
+	"compatibility_date": "2026-11-01",
+	"keep_vars": true,
+	"kv_namespaces": [{ "binding": "AI_LIMITS" }],
+	"observability": {
+		"enabled": true,
+		"traces": { "enabled": true }
+	}
+}

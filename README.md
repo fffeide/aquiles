@@ -9,7 +9,7 @@ Sitio del restaurante Aquiles (Av. Bartolomé Mitre 298, Villa Martelli): carta,
 | `index.html` | El sitio completo: HTML, CSS y JS inline, más los datos de la carta (`var MENU`). |
 | `404.html` | Página de error con la identidad de Aquiles. |
 | `worker/worker.js` | Lógica del Cloudflare Worker `aquiles` (rutas, `/api/assistant`, cookie de cuota, headers, 404). |
-| `scripts/deploy.mjs` | Publica `dist/worker.js` en Cloudflare conservando bindings (lo usa GitHub Actions). |
+| `wrangler.jsonc` | Configuración del Worker que usa Cloudflare para publicar desde GitHub. |
 | `scripts/build-worker.mjs` | Valida la carta y el JavaScript, embebe `index.html`, `404.html` y `fotos/*.webp` y genera `dist/worker.js`. Se cancela si algo está roto. |
 | `dist/worker.js` | Script listo para publicar en el Worker (generado, no editar a mano). |
 | `tests/` | Harness local del Worker (con Gemini simulado) y suite de QA con Playwright. |
@@ -22,7 +22,7 @@ Sitio del restaurante Aquiles (Av. Bartolomé Mitre 298, Villa Martelli): carta,
 2. `node scripts/build-worker.mjs` → actualiza `dist/worker.js`.
 3. Probar local: ver `docs/testing.md`.
 4. Commit + push. **Esperar el check verde de GitHub Actions** ("Verificar sitio").
-5. Al llegar a `main`, GitHub verifica y publica solo en Cloudflare (ver `docs/deployment.md`).
+5. Al llegar a `main`, Cloudflare publica solo (ver `docs/deployment.md`).
 6. Verificar en producción.
 
 ## Estado
