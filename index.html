@@ -903,8 +903,8 @@ var TOP = [];
         if(rows)groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
       });
       if(groupHtml){
-        var isOpen=(!q&&!fullMenuOpen)||(!!q&&!openedSearchGroup);
-        if(q&&isOpen)openedSearchGroup=true;
+        var isOpen=(!fullMenuOpen&&!openedSearchGroup);
+        if(isOpen)openedSearchGroup=true;
         html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><span class="menu-collection-number">'+group.number+'</span><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>';
       }
     });
