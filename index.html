@@ -696,7 +696,7 @@ var TOP = [
   });
   $('#menu').addEventListener('click',function(e){
     var variant=e.target.closest('[data-variant-toggle]');if(variant){var family=variant.parentElement;family.classList.toggle('open');variant.setAttribute('aria-expanded',String(family.classList.contains('open')));return}
-    var group=e.target.closest('.menu-collection-head');if(group){var card=group.parentElement,opening=!card.classList.contains('open');$('.menu-collection').forEach(function(other){other.classList.remove('open');var head=other.querySelector('.menu-collection-head');if(head)head.setAttribute('aria-expanded','false')});if(opening){card.classList.add('open');group.setAttribute('aria-expanded','true')}return}
+    var group=e.target.closest('.menu-collection-head');if(group){var card=group.parentElement,opening=!card.classList.contains('open');Array.prototype.slice.call(document.querySelectorAll('.menu-collection')).forEach(function(other){other.classList.remove('open');var head=other.querySelector('.menu-collection-head');if(head)head.setAttribute('aria-expanded','false')});if(opening){card.classList.add('open');group.setAttribute('aria-expanded','true')}return}
     var title=e.target.closest('.cat.vinos>h3');
     if(title){var section=title.parentElement;section.classList.toggle('open');title.setAttribute('aria-expanded',String(section.classList.contains('open')))}
   });
