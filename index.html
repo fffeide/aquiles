@@ -1124,16 +1124,18 @@ var TOP = [];
     var cards=$$('#interior .interior-photo'),images=$$('#interior .interior-photo img');
     cards.forEach(function(card){if(!card.querySelector('img'))card.hidden=true});
     if(!images.length){section.hidden=true;return}
+    cards.forEach(function(card){card.hidden=true});
+    section.hidden=true;
     var pending=images.length,loaded=0;
     function settled(img,ok){
       var card=img.closest('.interior-photo');
-      if(ok){loaded++;img.classList.add('ok')}
-      else if(card)card.hidden=true;
+      if(ok){
+        loaded++;img.classList.add('ok');
+        if(card)card.hidden=false;
+        section.hidden=false;
+      }else if(card)card.hidden=true;
       pending--;
-      if(pending===0){
-        cards.forEach(function(item){if(!item.querySelector('img.ok'))item.hidden=true});
-        if(loaded===0)section.hidden=true;
-      }
+      if(pending===0&&loaded===0)section.hidden=true;
     }
     images.forEach(function(img){
       if(img.complete)settled(img,img.naturalWidth>0);
