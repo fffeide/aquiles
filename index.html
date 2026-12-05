@@ -457,7 +457,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .m-tab[aria-pressed="true"]{color:var(--ink)}
 .m-tabs.dragging .m-tab{color:var(--mut)}
 .m-tabs.dragging .m-tab.is-target{color:var(--ink)}
-.m-hint{margin:2px 2px 8px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 /* Categorías: la abierta es una tarjeta, bien separada de la siguiente */
 .m-cat{transition:background .3s,border-color .3s,margin .3s,padding .3s}
 .m-cat.open{margin:12px 0;padding:0 14px;border:1px solid rgba(201,153,90,.35);border-radius:18px;background:linear-gradient(180deg,rgba(201,153,90,.07),rgba(255,255,255,.015) 160px)}
@@ -881,6 +880,7 @@ var TOP = [];
     // Dentro de la carta, las pestañas quedan fijas arriba: se oculta la barra para no tener dos.
     var m=document.getElementById('menu'),r=m&&m.getBoundingClientRect();
     document.body.classList.toggle('in-menu',!!r&&r.top<110&&r.bottom>220);
+    if(typeof syncDock==='function')syncDock();
   }
   addEventListener('scroll',syncNav,{passive:true});addEventListener('resize',syncNav);
 
@@ -1164,8 +1164,7 @@ var TOP = [];
       if(!total)return;
       hits+=total;
       tabs+='<button type="button" class="m-tab" data-tab="'+g.key+'" aria-pressed="'+(g.key===activeTab)+'">'+g.name+'</button>';
-      var hint=!q&&moment.order&&moment.order[g.key]?'<p class="m-hint">Primero, lo de '+(moment.key==='todo'?'la noche':'la '+moment.title.toLowerCase())+'</p>':'';
-      panels+='<div class="m-panel" data-panel="'+g.key+'"'+(q||g.key===activeTab?'':' hidden')+'>'+(q?'<h3 class="m-panel-title">'+g.name+'</h3>':hint)+cats+'</div>';
+      panels+='<div class="m-panel" data-panel="'+g.key+'"'+(q||g.key===activeTab?'':' hidden')+'>'+(q?'<h3 class="m-panel-title">'+g.name+'</h3>':'')+cats+'</div>';
     });
     $('#menu').innerHTML=hits?(q?'':'<div class="m-tabs" aria-label="Secciones de la carta (tocá o deslizá)"><span class="m-thumb" aria-hidden="true"></span>'+tabs+'</div>')+panels:(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $$('[data-ctl]').forEach(drawCtl);
@@ -1456,6 +1455,12 @@ var TOP = [];
       var option=ALL[optionId];return '<option value="'+optionId+'"'+(selected===optionId?' selected':'')+'>'+option.name+' · '+money(option.price)+'</option>';
     }).join('')+'</select></label>';
   }
+  // El botón "Ver mi comanda" aparece cuando llegás a la carta (y hay algo cargado); en el inicio no.
+  function syncDock(){
+    var dock=$('#dock'),carta=document.getElementById('carta');if(!dock)return;
+    var reached=!carta||carta.getBoundingClientRect().top<innerHeight*0.6;
+    dock.classList.toggle('show',count()>0&&reached);
+  }
   function renderTicket(){
     var ids=Object.keys(cart),n=count(),li=$('#tkitems'),keys=ids.join(',');
     li.innerHTML=ids.map(function(id){
@@ -1469,7 +1474,7 @@ var TOP = [];
     var totalNode=$('#tktotal');if(totalNode)totalNode.textContent=priced?money(total):'A confirmar';
     $$('[data-ctl]').forEach(drawCtl);
     syncMenuRows();
-    var dockCount=$('#dockn'),dock=$('#dock');if(dockCount)dockCount.textContent=n;if(dock)dock.classList.toggle('show',n>0);
+    var dockCount=$('#dockn');if(dockCount)dockCount.textContent=n;syncDock();
     validate();
   }
   $('#tkitems').addEventListener('change',function(e){
@@ -1564,21 +1569,31 @@ var TOP = [];
   if(new URLSearchParams(location.search).get('imprimir-qr')==='1'){
     var base=location.origin+location.pathname,codes=Object.keys(CONFIG.mesas||{}).sort(function(a,b){return CONFIG.mesas[a]-CONFIG.mesas[b]});
     var cards=codes.map(function(code){
-      var n=String(CONFIG.mesas[code]).padStart(2,'0'),url=base+'?mesa='+code,qr='https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data='+encodeURIComponent(url);
-      return '<article class="qr-card"><div class="qr-brand"><b>Aquiles</b><i>es tu lugar</i></div><img src="'+qr+'" alt="QR de la mesa '+n+'"><div class="qr-table"><small>Mesa</small><strong>'+n+'</strong></div><p>Escaneá para ver la carta y armar tu pedido</p><span class="qr-code">Código '+code+'</span></article>';
+      var n=String(CONFIG.mesas[code]).padStart(2,'0'),url=base+'?mesa='+code;
+      var qr='https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=0&ecc=M&color=17110d&bgcolor=f6efe3&data='+encodeURIComponent(url);
+      return '<article class="qr-card">'+
+        '<div class="qr-side"><div class="qr-brand"><b>Aquiles</b><i>es tu lugar</i></div>'+
+        '<div class="qr-table"><small>Mesa</small><strong>'+n+'</strong></div></div>'+
+        '<div class="qr-main"><div class="qr-box"><img src="'+qr+'" alt="QR de la mesa '+n+'"></div>'+
+        '<p><b>Escaneá y mirá la carta</b><span>Armá tu pedido y avisale al mozo</span></p></div>'+
+        '<span class="qr-code">'+code+'</span></article>';
     }).join('');
     document.title='Aquiles · QR de mesas';
-    document.body.innerHTML='<main class="qr-sheet"><header class="qr-tools"><div><h1>QR de mesas</h1><p>'+codes.length+' tarjetas, 12 por hoja A4. Recortá por la línea punteada. Cada QR lleva un código propio (no el número de mesa), así no se puede cambiar de mesa editando el link.</p></div><button type="button" id="qr-print">Imprimir</button></header><section>'+cards+'</section></main>'+
-      '<style>@page{size:A4;margin:8mm}*{box-sizing:border-box}html,body{margin:0;background:#efe7d8;color:#17110d;font-family:"DM Sans",Arial,sans-serif}'+
-      '.qr-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:194mm;margin:18px auto;padding:14px 18px;border-radius:12px;background:#17110d;color:#f4ead8}.qr-tools h1{font:500 22px Fraunces,Georgia,serif;margin:0}.qr-tools p{font-size:12.5px;margin:4px 0 0;opacity:.8;max-width:120mm}.qr-tools button{border:0;border-radius:99px;padding:11px 22px;background:#c9995a;color:#1a0e08;font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}'+
-      '.qr-sheet section{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:194mm;margin:0 auto 30px;background:#fff}'+
-      '.qr-card{height:70mm;padding:5mm 4mm;border:1px dashed #c4b8a6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;break-inside:avoid;page-break-inside:avoid}'+
-      '.qr-card:nth-child(12n){break-after:page;page-break-after:always}'+
-      '.qr-brand{display:flex;align-items:baseline;gap:5px}.qr-brand b{font:500 17px Fraunces,Georgia,serif}.qr-brand i{font:italic 11px Fraunces,Georgia,serif;color:#7a5a32}'+
-      '.qr-card img{width:36mm;height:36mm}'+
-      '.qr-table{display:flex;align-items:baseline;gap:6px}.qr-table small{font:600 9px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#7a5a32}.qr-table strong{font:600 22px Fraunces,Georgia,serif}'+
-      '.qr-card p{margin:0;font-size:8.5px;color:#4a3b2c}.qr-code{font:500 7px "JetBrains Mono",monospace;letter-spacing:.08em;color:#9a8b78}'+
-      '@media print{html,body{background:#fff}.qr-tools{display:none}.qr-sheet section{margin:0}}</style>';
+    document.body.innerHTML='<main class="qr-sheet"><header class="qr-tools"><div><h1>QR de mesas</h1><p>'+codes.length+' tarjetas, 6 por hoja A4. En la ventana de impresión activá “Gráficos de fondo”. Cada QR lleva un código propio (no el número de mesa).</p></div><button type="button" id="qr-print">Imprimir</button></header><section>'+cards+'</section></main>'+
+      '<style>@page{size:A4;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#2a1f17;color:#f4ead8;font-family:"DM Sans",Arial,sans-serif}'+
+      '.qr-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:190mm;margin:18px auto;padding:14px 18px;border-radius:14px;background:#17110d;border:1px solid rgba(244,234,216,.12)}.qr-tools h1{font:500 22px Fraunces,Georgia,serif;margin:0}.qr-tools p{font-size:12.5px;margin:4px 0 0;opacity:.7;max-width:125mm}.qr-tools button{border:0;border-radius:99px;padding:11px 22px;background:#f4ead8;color:#17110d;font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}'+
+      '.qr-sheet section{display:grid;grid-template-columns:repeat(2,93mm);gap:4mm;justify-content:center;width:190mm;margin:0 auto 30px}'+
+      '.qr-card{position:relative;height:88mm;padding:7mm;border-radius:5mm;background:#17110d;display:grid;grid-template-columns:1fr 44mm;gap:5mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid}'+
+      '.qr-card::before{content:"";position:absolute;inset:2.2mm;border:.3mm solid rgba(201,153,90,.45);border-radius:3.6mm;pointer-events:none}'+
+      '.qr-card:nth-child(6n){break-after:page;page-break-after:always}'+
+      '.qr-side{display:flex;flex-direction:column;justify-content:space-between;padding:1mm 0 0 1mm}'+
+      '.qr-brand b{display:block;font:500 30px/1 Fraunces,Georgia,serif;letter-spacing:-.03em}.qr-brand i{display:block;margin-top:2mm;font:italic 400 13px Fraunces,Georgia,serif;color:#c9995a}'+
+      '.qr-table small{display:block;font:500 8.5px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#c9995a}.qr-table strong{display:block;font:400 70px/.9 Fraunces,Georgia,serif;letter-spacing:-.04em;margin-top:1mm}'+
+      '.qr-main{display:flex;flex-direction:column;justify-content:center;gap:4mm}'+
+      '.qr-box{width:44mm;height:44mm;padding:3.5mm;border-radius:3mm;background:#f6efe3}.qr-box img{display:block;width:100%;height:100%}'+
+      '.qr-main p{margin:0;text-align:center}.qr-main p b{display:block;font:600 10.5px "DM Sans",Arial,sans-serif}.qr-main p span{display:block;margin-top:1mm;font-size:8.5px;opacity:.65}'+
+      '.qr-code{position:absolute;left:8mm;bottom:3.6mm;font:500 6.5px "JetBrains Mono",monospace;letter-spacing:.14em;color:rgba(244,234,216,.35)}'+
+      '@media print{html,body{background:#fff}.qr-tools{display:none}.qr-sheet section{margin:0 auto}}</style>';
     document.getElementById('qr-print').addEventListener('click',function(){window.print()});
     return;
   }
