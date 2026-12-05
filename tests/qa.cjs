@@ -33,6 +33,35 @@ async function newPage(b, opts = {}) {
     await p.context().close();
   }
 
+  // 1b) Orden de la carta según la hora
+  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Desayunos y meriendas'], ['13:00', 'Comidas', 'Milanesas'], ['17:00', 'Cafetería', 'Café e infusiones'], ['21:30', 'Comidas', 'Entradas']]) {
+    const [h, m] = hhmm.split(':').map(Number);
+    const q = await newPage(b, { time: Date.UTC(2026, 11, 5, h + 3, m) });
+    await q.goto(base + '/'); await q.waitForTimeout(300);
+    const r = await q.evaluate(() => ({ tab: document.querySelector('.m-tab[aria-pressed="true"]').textContent, first: document.querySelector('.m-panel:not([hidden]) .m-cat b').textContent }));
+    check('Carta a las ' + hhmm + ': ' + tab + ' / primero ' + first, r.tab === tab && r.first === first, JSON.stringify(r));
+    await q.context().close();
+  }
+  {
+    const q = await newPage(b, { time: Date.UTC(2026, 11, 5, 16, 0) });
+    await q.goto(base + '/'); await q.waitForTimeout(300);
+    await q.$eval('#menu', e => e.scrollIntoView({ block: 'start' })); await q.waitForTimeout(200);
+    const bar = await (await q.$('.m-tabs')).boundingBox();
+    const from = await (await q.$('.m-tab[aria-pressed="true"]')).boundingBox();
+    const to = await (await q.$('.m-tab[data-tab="bebidas"]')).boundingBox();
+    await q.mouse.move(from.x + from.width / 2, from.y + from.height / 2); await q.mouse.down();
+    for (let k = 1; k <= 8; k++) await q.mouse.move(from.x + from.width / 2 + (to.x - from.x) * k / 8, from.y + from.height / 2);
+    await q.mouse.up(); await q.waitForTimeout(500);
+    const r = await q.evaluate(() => ({ tab: document.querySelector('.m-tab[aria-pressed="true"]').textContent, panel: document.querySelector('.m-panel:not([hidden])').getAttribute('data-panel') }));
+    check('Arrastrar la marca dorada cambia de sección', r.tab === 'Bebidas' && r.panel === 'bebidas', JSON.stringify(r) + ' bar ' + Math.round(bar.width));
+    await q.evaluate(() => document.querySelector('.m-panel:not([hidden]) .m-cat-head').click()); await q.waitForTimeout(450);
+    await q.click('.m-cat.open .m-close'); await q.waitForTimeout(450);
+    check('Botón "Cerrar" cierra la categoría', !(await q.$('.m-cat.open')));
+    await q.evaluate(() => window.scrollTo({ top: document.querySelector('#menu').getBoundingClientRect().top + scrollY + 200, behavior: 'instant' })); await q.waitForTimeout(500);
+    check('Dentro de la carta se oculta la barra superior', await q.evaluate(() => document.body.classList.contains('in-menu') && getComputedStyle(document.querySelector('.nav')).opacity === '0'));
+    await q.context().close();
+  }
+
   // 2) Pedido habitual (retiro / delivery) + WhatsApp
   let p = await newPage(b);
   await p.goto(base + '/'); await p.waitForTimeout(300);
@@ -163,11 +192,14 @@ async function newPage(b, opts = {}) {
   check('Aviso de cookies visible al entrar', await p.isVisible('#cookie-note'));
   a = await ask('¿Qué tienen para compartir?');
   check('Consulta IA (Gemini simulado) responde sin pedir aceptar nada', apiCalls === 1 && /Picada/.test(a) && !(await p.$('[data-consent]')), a.replace(/\n/g, ' '));
-  const actionBtns = await p.$$eval('#assistant-result .assistant-actions button', bs => bs.map(b => b.textContent));
-  check('IDs inventados filtrados por el servidor', actionBtns.length === 2, actionBtns.join(', '));
-  await p.click('#assistant-result .assistant-actions button'); await p.waitForTimeout(900);
-  const shown = await p.evaluate(() => { const r = [...document.querySelectorAll('#menu [data-row]')].find(x => x.getAttribute('data-row') === 'picada'); return !!r && !!r.closest('.m-cat.open') && !r.closest('[data-panel]').hidden; });
-  check('Botón del asistente abre la sección y lleva al producto', shown);
+  const picks = await p.$$eval('#assistant-result .ai-pick b', bs => bs.map(b => b.textContent));
+  check('IDs inventados filtrados por el servidor', picks.length === 2, picks.join(', '));
+  check('Respuesta sin saludo ("Hola" filtrado)', !/^\W*hola/i.test(a), a.slice(0, 60));
+  const addBtn = await p.$('#assistant-result .ai-pick [data-add]');
+  const addId = await addBtn.getAttribute('data-add');
+  await addBtn.click(); await p.waitForTimeout(150);
+  const added = await p.evaluate(id => ({ q: (JSON.parse(sessionStorage.getItem('aq_cart') || '{}'))[id] || 0, label: document.querySelector('#assistant-result .ai-pick [data-add]').textContent, y: scrollY }), addId);
+  check('Botón del asistente agrega a la comanda sin moverse de lugar', added.q === 1 && /Agregado/.test(added.label), JSON.stringify(added));
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
   for (let i = 0; i < 3; i++) a = await ask('¿Qué pizzas tienen?');
@@ -248,7 +280,7 @@ async function newPage(b, opts = {}) {
     await q.goto(base + '/'); await q.waitForTimeout(300);
     await q.$eval('#interior', e => e.scrollIntoView()); await q.waitForTimeout(600);
     const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
-    check('Galería visible con 2 fotos del local', !gal.hidden && gal.ok === 2, JSON.stringify(gal));
+    check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
     const hero = await q.$eval('.hero-art img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
     check('Portada con la foto del frente del local', hero.src === '/fotos/fachada.webp' && hero.ok, JSON.stringify(hero));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });

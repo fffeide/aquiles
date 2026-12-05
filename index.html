@@ -29,14 +29,14 @@ html,body{background:#17110d}
 :root{
   --bg:#17110d;--bg2:#1f1610;--bg3:#2a1e15;
   --fg:#f4ead8;--mut:rgba(244,234,216,.78);--faint:rgba(244,234,216,.62);--line:rgba(244,234,216,.16);
-  --accent:#91a86c;--accent-hi:#7e9658;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
+  --accent:#c9995a;--accent-hi:#b5844a;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1);--wrap:1240px;--pad:clamp(20px,4.4vw,56px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;min-height:100dvh}
-::selection{background:rgba(147,170,95,.35);color:var(--fg)}
+::selection{background:rgba(201,153,90,.35);color:var(--fg)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
@@ -53,7 +53,7 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 10px 0 24px;border-radius:99px;font:500 14.5px/1 var(--sans);letter-spacing:-.005em;border:1px solid transparent;transition:background .25s var(--soft),border-color .25s var(--soft),transform .2s var(--ease),box-shadow .25s var(--soft)}
 .btn:active{transform:scale(.97)}
 .btn-accent{background:var(--accent);color:var(--ink)}
-.btn-accent:hover{background:var(--accent-hi);box-shadow:0 10px 28px -10px rgba(147,170,95,.55)}
+.btn-accent:hover{background:var(--accent-hi);box-shadow:0 10px 28px -10px rgba(201,153,90,.55)}
 .btn-ghost{padding:0 22px;border-color:var(--line);color:var(--fg)}
 .btn-ghost:hover{border-color:var(--faint);background:rgba(244,234,216,.05)}
 .btn .arr{width:30px;height:30px;border-radius:50%;background:rgba(26,14,8,.16);display:grid;place-items:center;transition:transform .3s var(--ease)}
@@ -62,7 +62,7 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* mantel (textura de fallback + identidad) */
-.mantel{background-color:var(--bg2);background-image:linear-gradient(rgba(147,170,95,.075) 50%,transparent 50%),linear-gradient(90deg,rgba(147,170,95,.075) 50%,transparent 50%);background-size:30px 30px}
+.mantel{background-color:var(--bg2);background-image:linear-gradient(rgba(201,153,90,.075) 50%,transparent 50%),linear-gradient(90deg,rgba(201,153,90,.075) 50%,transparent 50%);background-size:30px 30px}
 
 /* foto: el contenedor funciona con o sin imagen */
 .ph{position:relative;overflow:hidden;border-radius:26px;isolation:isolate;margin:0}
@@ -93,7 +93,7 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
 .status{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .dot{width:7px;height:7px;border-radius:50%;background:#7bd389;flex:none}
-.status.closed .dot{background:var(--accent)}
+.status.closed .dot{background:#d0645a}
 h1{font:500 clamp(74px,12.6vw,196px)/.8 var(--serif);letter-spacing:-.045em;margin:9px 0 0;font-optical-sizing:auto}
 h1 .l{display:block;overflow:hidden;padding:.03em 0 .1em}
 h1 .l>span{display:block;animation:rise 1.05s var(--ease) both}
@@ -163,9 +163,9 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .variant-family h4{margin:0 0 8px;font:500 14px/1.2 var(--sans);letter-spacing:-.01em;color:var(--fg)}
 .variant-options{display:flex;flex-wrap:wrap;gap:6px}
 .variant-options button{display:inline-flex;align-items:center;gap:8px;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--fg);font:500 11px/1.2 var(--sans);text-align:left}
-.variant-options button:hover{border-color:var(--accent);background:rgba(147,170,95,.07)}
+.variant-options button:hover{border-color:var(--accent);background:rgba(201,153,90,.07)}
 .variant-options button span{color:var(--mut);font:10px var(--mono);white-space:nowrap}.variant-options button span b{display:block;color:var(--fg);font:500 12px var(--sans)}.variant-options button span small{display:block;margin-top:3px;color:var(--faint);font:11px/1.35 var(--sans);white-space:normal}.assistant-product-link{display:inline;padding:0;border:0;border-bottom:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;text-align:left;cursor:pointer}
-.chip{font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid rgba(147,170,95,.55);color:var(--accent)}
+.chip{font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid rgba(201,153,90,.55);color:var(--accent)}
 .price{font:500 15px var(--mono);color:var(--fg);white-space:nowrap}
 .step{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--bg3);border:1px solid var(--line)}
 .step button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
@@ -220,7 +220,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .card>span:not(.ci){min-width:0;overflow-wrap:anywhere}
 .card{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s var(--soft),transform .35s var(--ease)}
-.card:hover{border-color:rgba(147,170,95,.55);transform:translateY(-2px)}
+.card:hover{border-color:rgba(201,153,90,.55);transform:translateY(-2px)}
 .card .ci{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
 .card small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
 .card b{display:block;font:500 clamp(21px,2vw,26px)/1.1 var(--serif);letter-spacing:-.025em}
@@ -268,7 +268,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 
 /* Buscador inteligente de la carta */
 .carta-tools{display:grid;gap:12px;margin:0 0 28px}
-.assistant{border:1px solid rgba(147,170,95,.3);border-radius:18px;background:var(--bg2);overflow:hidden;padding:12px}
+.assistant{border:1px solid rgba(201,153,90,.3);border-radius:18px;background:var(--bg2);overflow:hidden;padding:12px}
 .assistant-form{display:flex;align-items:center;gap:12px;min-height:48px}
 .assistant-form svg{flex:none;color:var(--accent)}
 .assistant-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px var(--sans);padding:10px 0}
@@ -281,13 +281,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .assistant-form button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .assistant-suggestions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px}
 .assistant-suggestions button{min-height:30px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(244,234,216,.035);color:var(--mut);font:500 11px/1.2 var(--sans);transition:border-color .18s,background .18s,color .18s}
-.assistant-suggestions button:hover{border-color:rgba(147,170,95,.65);background:rgba(147,170,95,.09);color:var(--fg)}
+.assistant-suggestions button:hover{border-color:rgba(201,153,90,.65);background:rgba(201,153,90,.09);color:var(--fg)}
 .assistant-suggestions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .assistant-result{margin-top:12px;padding:14px 15px;border-top:1px solid var(--line);color:var(--fg);font-size:14px;line-height:1.55}
 .assistant-loading{display:flex;align-items:center;gap:11px;color:var(--mut);font-size:13px}
-.assistant-loading .loader-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(147,170,95,.45);animation:thinking-pulse 1.15s ease-out infinite;flex:none}
+.assistant-loading .loader-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(201,153,90,.45);animation:thinking-pulse 1.15s ease-out infinite;flex:none}
 .assistant-loading span:last-child{animation:thinking-text .35s var(--ease) both}
-@keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(147,170,95,0)}100%{box-shadow:0 0 0 0 rgba(147,170,95,0)}}
+@keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(201,153,90,0)}100%{box-shadow:0 0 0 0 rgba(201,153,90,0)}}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
 .menu-fallback{padding:22px;border:1px solid var(--line);border-radius:16px;color:var(--fg)}.menu-fallback a{color:var(--accent)}
@@ -305,13 +305,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .foot-cookies:hover{color:var(--fg)}
 @media(max-width:760px){.cookie-note{right:14px;max-width:none}body:has(.dock.show) .cookie-note{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.cookie-note{transform:none;transition:opacity .2s}}
-.item.in-ticket{background:rgba(147,170,95,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
-.item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#b8cc8b;font:500 10px var(--mono)}
+.item.in-ticket{background:rgba(201,153,90,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
+.item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#e3c08d;font:500 10px var(--mono)}
 #cart-feedback{position:fixed;z-index:120;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9eddf;color:#1a2413;border-radius:99px;padding:10px 16px;box-shadow:0 8px 28px #0005;font:600 12px var(--sans);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cart-feedback.show{opacity:1;transform:translate(-50%,0)}
 .assistant-answer-text{white-space:pre-line}
 .assistant-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.assistant-actions button{border:1px solid rgba(147,170,95,.5);background:rgba(147,170,95,.12);color:var(--fg);border-radius:99px;padding:7px 11px;font:500 11.5px var(--mono);cursor:pointer}
+.assistant-actions button{border:1px solid rgba(201,153,90,.5);background:rgba(201,153,90,.12);color:var(--fg);border-radius:99px;padding:7px 11px;font:500 11.5px var(--mono);cursor:pointer}
 .assistant-actions a{display:inline-flex;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:7px 12px;font:600 11.5px var(--sans);text-decoration:none}
 .variant-family{margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.015)}
 .variant-family-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;text-align:left;background:rgba(255,255,255,.025);font:500 13px var(--sans);color:var(--fg)}
@@ -324,13 +324,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .tk-items .line-extra select{width:100%;min-height:34px;padding:6px 9px;border:1px solid rgba(29,20,13,.22);border-radius:8px;background:rgba(255,255,255,.45);color:var(--paper-ink);font:400 11px var(--sans)}
 .tk-items .line-extra-selected{display:block;margin-top:4px;font:400 10px/1.3 var(--mono);color:rgba(29,20,13,.62)}
 .menu-collection{margin:16px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.018)}
-.menu-collection-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;text-align:left;background:linear-gradient(110deg,rgba(147,170,95,.12),rgba(255,255,255,.015));cursor:pointer}
+.menu-collection-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;text-align:left;background:linear-gradient(110deg,rgba(201,153,90,.12),rgba(255,255,255,.015));cursor:pointer}
 .menu-collection-copy{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:5px;align-items:baseline}.menu-collection-number{grid-column:1;grid-row:1/3;align-self:center;font:500 clamp(27px,3.5vw,40px)/.9 var(--mono);letter-spacing:-.08em;color:var(--accent)}.menu-collection-copy b,.menu-collection-copy small{grid-column:2}
 .menu-collection-copy b{font:500 clamp(17px,2.4vw,22px)/1.1 var(--serif);color:var(--fg);letter-spacing:-.02em}
 .menu-collection-copy small{font:12px var(--sans);color:var(--mut)}
 .menu-collection-meta{display:flex;align-items:center;gap:16px;font:12px var(--mono);color:var(--faint);white-space:nowrap}
 .menu-collection-meta i{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font:18px var(--sans);font-style:normal;color:var(--accent);transition:transform .3s,background .3s}
-.menu-collection.open .menu-collection-meta i{transform:rotate(45deg);background:rgba(147,170,95,.1)}
+.menu-collection.open .menu-collection-meta i{transform:rotate(45deg);background:rgba(201,153,90,.1)}
 .menu-collection-body{display:none;padding:2px 20px 22px}
 .menu-collection.open .menu-collection-body{display:block;animation:collection-reveal .35s ease both}
 @keyframes collection-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -393,7 +393,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .m-cat-head i{position:relative;flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;transition:transform .3s var(--ease),background .2s}
 .m-cat-head i:before,.m-cat-head i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--accent);border-radius:2px}
 .m-cat-head i:after{transform:rotate(90deg)}
-.m-cat.open .m-cat-head i{transform:rotate(45deg);background:rgba(147,170,95,.12)}
+.m-cat.open .m-cat-head i{transform:rotate(45deg);background:rgba(201,153,90,.12)}
 .m-cat-head:hover b{color:#fff}
 .m-cat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
 .m-cat.open .m-cat-body{grid-template-rows:1fr}
@@ -413,22 +413,22 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .m-row .ctl:has(.step){grid-column:2/4}
 .m-row:has(.ctl .step) .price{display:none}
 .m-row .step button{width:32px;height:32px}
-.m-row.in-ticket{background:linear-gradient(90deg,rgba(147,170,95,.07),transparent 70%)}
+.m-row.in-ticket{background:linear-gradient(90deg,rgba(201,153,90,.07),transparent 70%)}
 .m-row .item-added{margin-top:3px}
 .m-flash{animation:m-flash 1.6s ease}
-@keyframes m-flash{0%,40%{background:rgba(147,170,95,.22)}100%{background:transparent}}
+@keyframes m-flash{0%,40%{background:rgba(201,153,90,.22)}100%{background:transparent}}
 .m-var .round{transition:transform .25s var(--ease)}
 .m-var.picking .round{transform:rotate(45deg)}
 .m-choices{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:9px;animation:m-choices .25s var(--ease) both}
 .m-choices[hidden]{display:none}
 .m-choices span{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:2px}
-.m-choices button{min-height:32px;padding:0 12px;border:1px solid rgba(147,170,95,.45);border-radius:99px;background:rgba(147,170,95,.1);color:var(--fg);font:500 12.5px var(--sans);transition:background .2s}
-.m-choices button:hover{background:rgba(147,170,95,.22)}
+.m-choices button{min-height:32px;padding:0 12px;border:1px solid rgba(201,153,90,.45);border-radius:99px;background:rgba(201,153,90,.1);color:var(--fg);font:500 12.5px var(--sans);transition:background .2s}
+.m-choices button:hover{background:rgba(201,153,90,.22)}
 @keyframes m-choices{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .m-sizes{grid-template-columns:minmax(0,1fr) auto}
 .m-size{display:flex;gap:6px}
 .m-size button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 6px 0 11px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.02);transition:border-color .2s,background .2s}
-.m-size button:hover{border-color:var(--accent);background:rgba(147,170,95,.08)}
+.m-size button:hover{border-color:var(--accent);background:rgba(201,153,90,.08)}
 .m-size span{font:11px var(--sans);color:var(--mut)}
 .m-size b{font:500 12.5px var(--mono);color:var(--fg)}
 .m-size i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--ink);font:600 13px/1 var(--sans);font-style:normal}
@@ -447,10 +447,75 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @media(max-width:380px){.m-tabs{gap:2px;padding:4px}.m-tab{padding:0 9px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.m-cat-body,.m-cat-inner,.m-cat-head i{transition:none}.m-choices,.m-flash{animation:none}}
 </style>
+<style id="aquiles-round3">
+/* Pestañas con marca deslizable */
+.m-tabs{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:top .3s var(--ease)}
+.m-thumb{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:99px;background:var(--accent);box-shadow:0 6px 18px -8px rgba(201,153,90,.7);transition:transform .38s var(--ease),width .38s var(--ease);cursor:grab;z-index:0}
+.m-tabs.dragging .m-thumb{cursor:grabbing}
+.m-tab{position:relative;z-index:1;flex:1 1 0;background:transparent!important}
+.m-tab[aria-pressed="true"]{color:var(--ink)}
+.m-tabs.dragging .m-tab{color:var(--mut)}
+.m-tabs.dragging .m-tab.is-target{color:var(--ink)}
+.m-hint{margin:2px 2px 8px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+/* Categorías: la abierta es una tarjeta, bien separada de la siguiente */
+.m-cat{transition:background .3s,border-color .3s,margin .3s,padding .3s}
+.m-cat.open{margin:12px 0;padding:0 14px;border:1px solid rgba(201,153,90,.35);border-radius:18px;background:linear-gradient(180deg,rgba(201,153,90,.07),rgba(255,255,255,.015) 160px)}
+.m-cat.open+.m-cat{border-top:1px solid var(--line)}
+.m-cat.open .m-cat-head b{color:var(--accent)}
+.m-sub{display:flex;align-items:center;gap:10px;margin:18px 0 4px;padding-top:2px}
+.m-sub:after{content:"";flex:1;height:1px;background:rgba(201,153,90,.25)}
+.m-close{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;margin:14px auto 4px;min-height:36px;padding:0 16px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font:500 12.5px var(--sans);transition:border-color .2s,color .2s}
+.m-close:hover{border-color:var(--accent);color:var(--fg)}
+.m-close i{font-style:normal;color:var(--accent)}
+.m-cat-inner{display:grid;grid-template-columns:minmax(0,1fr)}
+.m-cat.open .m-cat-inner{padding-bottom:12px}
+@media(min-width:900px){.m-cat-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Barra superior: se oculta dentro de la carta */
+.nav{transition:transform .4s var(--ease),opacity .3s}
+body.in-menu .nav{transform:translateY(-140%);opacity:0;pointer-events:none}
+body.in-menu .m-tabs{top:12px;box-shadow:0 -12px 0 6px var(--bg),0 10px 24px -14px rgba(0,0,0,.9)}
+.m-cat{scroll-margin-top:84px}
+/* Portada: "Aquiles" y "es tu lugar" juntos, como en el cartel */
+h1{display:inline-grid;justify-items:center}
+h1 .l:nth-child(2){font-size:.34em;line-height:1;margin-top:-.02em;padding:0 0 .1em}
+h1 .l:nth-child(2) em{font-size:1em;letter-spacing:-.01em}
+.hero-now{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:18px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);color:var(--mut);font-size:13.5px;transition:border-color .2s,background .2s}
+.hero-now[hidden]{display:none}
+.hero-now:hover{border-color:var(--accent);background:rgba(201,153,90,.06)}
+.hero-now span{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero-now b{color:var(--fg);font-weight:500}
+.hero-now em{font-style:normal}
+.hero-now i{font-style:normal;color:var(--accent)}
+/* Carruseles automáticos */
+.top3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.top3::-webkit-scrollbar{display:none}
+.top3 .pick{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start}
+@media(max-width:1020px){.top3 .pick{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:700px){.top3 .pick{flex-basis:74%}}
+.interior-gallery{display:flex!important;max-width:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.interior-gallery::-webkit-scrollbar{display:none}
+.interior-photo{flex:0 0 calc((100% - 32px)/3);max-width:420px;scroll-snap-align:start}
+@media(max-width:900px){.interior-photo{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:560px){.interior-photo{flex-basis:80%}}
+.interior-photo img.ok{animation:aquiles-gallery-zoom 18s ease-in-out infinite alternate}
+@keyframes aquiles-gallery-zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* Respuesta del asistente: productos con botón Agregar */
+.ai-pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.assistant-actions .ai-pick{flex:1 1 100%}
+.ai-pick-info{display:grid;gap:2px;min-width:0}
+.ai-pick-info b{font:500 14px/1.3 var(--sans);color:var(--fg)}
+.ai-pick-info small{font:12px var(--mono);color:var(--mut)}
+.ai-pick-add{display:flex;flex-wrap:wrap;gap:6px}
+.ai-pick-add button{min-height:34px;padding:0 13px;border:0;border-radius:99px;background:var(--accent);color:var(--ink);font:600 12.5px var(--sans);cursor:pointer;transition:background .2s}
+.ai-pick-add button:hover{background:var(--accent-hi)}
+.ai-pick-add button.done{background:#e3c08d}
+.ai-wa{display:inline-flex;margin-top:10px;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 12.5px var(--sans);text-decoration:none}
+@media(prefers-reduced-motion:reduce){.m-thumb,.m-cat,.nav,.m-tabs{transition:none}.interior-photo img.ok{animation:none}.top3,.interior-gallery{scroll-behavior:auto}}
+</style>
 <style id="aquiles-gallery">
 .interior-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
-.interior-photo{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(147,170,95,.11),rgba(255,255,255,.025))}
-.interior-photo:before{content:attr(data-ghost);position:absolute;inset:auto 14px 44px auto;font:500 clamp(42px,6vw,76px)/1 var(--mono);letter-spacing:-.08em;color:rgba(147,170,95,.24)}
+.interior-photo{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(201,153,90,.11),rgba(255,255,255,.025))}
+.interior-photo:before{content:attr(data-ghost);position:absolute;inset:auto 14px 44px auto;font:500 clamp(42px,6vw,76px)/1 var(--mono);letter-spacing:-.08em;color:rgba(201,153,90,.24)}
 .interior-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
 .interior-photo img.ok{opacity:1}
 .interior-photo figcaption{position:absolute;z-index:1;left:14px;bottom:13px;color:var(--fg);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -482,13 +547,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .menu-mode span{font:500 9px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
 .menu-mode b{font:500 20px/1.1 var(--serif);color:var(--fg)}
 .menu-mode small{font:11px/1.4 var(--sans);color:var(--mut)}
-.menu-mode button{flex:none;border:1px solid rgba(147,170,95,.45);border-radius:99px;padding:9px 13px;color:var(--fg);font:500 10px var(--mono);white-space:nowrap}
+.menu-mode button{flex:none;border:1px solid rgba(201,153,90,.45);border-radius:99px;padding:9px 13px;color:var(--fg);font:500 10px var(--mono);white-space:nowrap}
 .menu-test{position:relative;display:flex;align-items:center;flex:none}
 .menu-mode .menu-test .menu-test-trigger{padding:4px 7px;border-color:rgba(244,234,216,.13);color:var(--faint);font:500 8px var(--mono);letter-spacing:.02em;text-transform:lowercase;background:transparent}
 .menu-test-options{position:absolute;z-index:30;right:0;top:calc(100% + 7px);display:grid;min-width:132px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .menu-test-options[hidden]{display:none}
 .menu-mode .menu-test-options button{width:100%;padding:8px 9px;border:0;border-radius:6px;text-align:left;font:500 9px var(--mono);color:var(--mut);background:transparent}
-.menu-mode .menu-test-options button:hover{background:rgba(147,170,95,.1);color:var(--fg)}
+.menu-mode .menu-test-options button:hover{background:rgba(201,153,90,.1);color:var(--fg)}
 .assistant-answer-text.is-typing::after{content:'▍';display:inline-block;margin-left:2px;color:var(--accent);animation:assistant-caret .8s steps(2,end) infinite}
 @keyframes assistant-caret{50%{opacity:0}}
 .variant-product{padding:13px 0 15px;border-bottom:1px solid var(--line)}
@@ -500,12 +565,12 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .picker-steps .picker-band{flex:1;min-width:max-content;border-radius:6px}
 .picker-done{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;min-width:max-content;font:500 9px var(--mono)}
 .picker-done span{opacity:.7;text-transform:uppercase;letter-spacing:.05em}.picker-done b{font-size:10px}
-.picker-done-orange{background:var(--accent);color:var(--ink)}.picker-done-dark{background:#17110d;color:var(--fg);border:1px solid rgba(147,170,95,.25)}
+.picker-done-orange{background:var(--accent);color:var(--ink)}.picker-done-dark{background:#17110d;color:var(--fg);border:1px solid rgba(201,153,90,.25)}
 .picker-flow{border-top:1px solid var(--line)}.picker-band{display:flex;align-items:center;gap:5px;padding:6px;background:var(--accent);color:var(--ink);overflow-x:auto}
 .picker-band>span{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:0 7px;white-space:nowrap}
 .picker-band button{min-height:29px;padding:4px 9px;border-radius:6px;background:rgba(26,14,8,.12);color:var(--ink);font:500 10px var(--sans);white-space:nowrap}
 .picker-band button:hover{background:rgba(26,14,8,.24)}
-.picker-band.picker-dark{background:var(--bg3);color:var(--fg)}.picker-band.picker-dark button{background:rgba(147,170,95,.16);color:var(--fg);border:1px solid rgba(147,170,95,.25)}
+.picker-band.picker-dark{background:var(--bg3);color:var(--fg)}.picker-band.picker-dark button{background:rgba(201,153,90,.16);color:var(--fg);border:1px solid rgba(201,153,90,.25)}
 .staged-head[hidden],.picker-flow[hidden]{display:none}
 .variant-product-copy h4{margin:0;font:500 15px/1.3 var(--sans);color:var(--fg)}
 .variant-product-copy p{margin-top:4px;font:11.5px/1.45 var(--sans);color:var(--mut);max-width:38rem}
@@ -567,6 +632,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
         <span class="l"><span><em>es tu lugar.</em></span></span>
       </h1>
       <p class="lede fade" style="animation-delay:.75s">Consultá la carta y armá tu pedido por WhatsApp.</p>
+      <a class="hero-now fade" id="hero-now" href="#carta" style="animation-delay:.81s" hidden></a>
       <div class="hero-cta fade" style="animation-delay:.87s">
         <a class="btn btn-accent" href="#carta">Armar mi pedido <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
@@ -656,6 +722,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
     </div>
     <div class="interior-gallery rv">
       <figure class="interior-photo" data-ghost="01"><img src="/fotos/salon.webp" alt="Salón de Aquiles con arañas de cristal y mesas ocupadas" width="800" height="800" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>El salón</figcaption></figure>
+      <figure class="interior-photo" data-ghost="03"><img src="/fotos/fachada.webp" alt="Frente de Aquiles de noche, en Mitre y Laprida" width="880" height="1100" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>La esquina</figcaption></figure>
       <figure class="interior-photo" data-ghost="02"><img src="/fotos/terraza.webp" alt="Mesas de Aquiles bajo guirnaldas de luces" width="560" height="560" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Bajo las luces</figcaption></figure>
     </div>
   </div>
@@ -779,7 +846,14 @@ var TOP = [];
   (function(){var h=baHour();if(h===null)return;var open=(h>=7||h<1);var st=$('#status');$('#statustxt').textContent=open?'Abierto ahora · hasta la 1 AM':'Cerrado ahora · abre a las 7:00';st.classList.toggle('closed',!open)})();
 
   /* ---------- nav ---------- */
-  var nav=$('#nav');addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>80)},{passive:true});
+  var nav=$('#nav');
+  function syncNav(){
+    nav.classList.toggle('scrolled',scrollY>80);
+    // Dentro de la carta, las pestañas quedan fijas arriba: se oculta la barra para no tener dos.
+    var m=document.getElementById('menu'),r=m&&m.getBoundingClientRect();
+    document.body.classList.toggle('in-menu',!!r&&r.top<110&&r.bottom>220);
+  }
+  addEventListener('scroll',syncNav,{passive:true});addEventListener('resize',syncNav);
 
   /* ---------- mesa (?mesa=7) ---------- */
   /* ---------- estado de la comanda ---------- */
@@ -801,54 +875,86 @@ var TOP = [];
     if(!host)return;
     activeMomentKey=moment.key;
     if(label)label.innerHTML='<b>'+moment.title+'</b>';
+    var now=$('#hero-now');if(now){now.innerHTML='<span>Ahora</span><b>'+escapeMenuText(moment.title)+'</b><em>'+escapeMenuText(moment.subtitle)+'</em><i aria-hidden="true">→</i>';now.hidden=false}
     host.innerHTML=moment.highlights.map(function(t,index){
       var item=ALL[t.id];if(!item)return '';
       return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" decoding="async" width="640" height="800" fetchpriority="'+(index===0?'high':'auto')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
     }).join('');
   }
+  // Carrusel: avanza solo cada ~4 s; se pausa al tocar, pasar el mouse o con foco, y fuera de pantalla.
+  function autoSlide(track,every){
+    if(!track||track.getAttribute('data-auto'))return;track.setAttribute('data-auto','1');
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var paused=false,visible=true,resume;
+    function hold(){paused=true;clearTimeout(resume)}
+    function release(){clearTimeout(resume);resume=setTimeout(function(){paused=false},6000)}
+    ['pointerdown','mouseenter','focusin','touchstart'].forEach(function(ev){track.addEventListener(ev,hold,{passive:true})});
+    ['pointerup','mouseleave','focusout','touchend'].forEach(function(ev){track.addEventListener(ev,release,{passive:true})});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(track);
+    setInterval(function(){
+      if(paused||!visible||document.hidden)return;
+      var max=track.scrollWidth-track.clientWidth;if(max<8)return;
+      if(track.scrollLeft>=max-8){track.scrollTo({left:0,behavior:'smooth'});return}
+      var base=track.getBoundingClientRect().left+parseFloat(getComputedStyle(track).paddingLeft||0),next=null;
+      Array.prototype.some.call(track.children,function(c){if(c.hidden)return false;var d=c.getBoundingClientRect().left-base;if(d>8){next=d;return true}return false});
+      if(next!=null)track.scrollBy({left:next,behavior:'smooth'});
+    },every||4000);
+  }
   setInterval(function(){
     var next=currentDaypart();
-    if(next.key!==activeMomentKey){renderMomentHighlights();fullMenuOpen=false;renderMenu();renderAssistantPrompts(false)}
+    if(next.key!==activeMomentKey){renderMomentHighlights();fullMenuOpen=false;if(!userPickedTab)activeTab='';renderMenu();renderAssistantPrompts(false)}
   },60000);
 
   var searchTerm='';
   function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
+  // Franjas: destacados con foto (carrusel) y qué sección y categorías de la carta aparecen primero.
   var DAYPARTS=[
     {key:'desayuno',title:'Desayuno',subtitle:'Café, medialunas y algo rico para arrancar',
-     categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados'],
+     tab:'cafeteria',order:{cafeteria:['Desayunos y meriendas','Café e infusiones','Panadería','Tostados y sándwiches','Licuados y batidos','Tortas y porciones'],comidas:['Tortillas, omelettes y tartas','Lomitos y hamburguesas','Ensaladas'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'cafe-leche',cap:'Para arrancar',name:'Café con leche',img:'https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'exprimido',cap:'Recién exprimido',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'exprimido',cap:'Recién exprimido',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
-    {key:'almuerzo',title:'Almuerzo',subtitle:'Platos principales, tartas y pastas',
-     categories:['Entradas','Ensaladas','Tartas','Sandwiches y tostados','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas','Tablas y picadas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
+    {key:'almuerzo',title:'Almuerzo',subtitle:'Milanesas, pastas y platos de cocina',
+     tab:'comidas',order:{comidas:['Milanesas','De la cocina','Pastas','Ensaladas','Lomitos y hamburguesas','Pescados y mariscos','Tortillas, omelettes y tartas','Parrilla','Pizzas','Veggie','Sin TACC','Menú infantil','Guarniciones','Entradas','Tablas y picadas'],bebidas:['Sin alcohol','Cervezas','Vinos'],cafeteria:['Café e infusiones','Tostados y sándwiches']},
      highlights:[
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'ribs',cap:'A las brasas',name:'Ribs a la barbacoa',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
-    {key:'merienda',title:'Merienda',subtitle:'Café, tostadas y pastelería',
-     categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados','Tentaciones','Tentaciones heladas'],
+    {key:'merienda',title:'Merienda',subtitle:'Café, tostados y pastelería',
+     tab:'cafeteria',order:{cafeteria:['Café e infusiones','Panadería','Tortas y porciones','Tostados y sándwiches','Desayunos y meriendas','Licuados y batidos'],postres:['Helados','Postres'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'medialunas',cap:'Para acompañar',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'cafe-leche',cap:'Clásico',name:'Café con leche',img:'https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'exprimido',cap:'Fresco',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
-     categories:['Entradas','Tablas y picadas','Ensaladas','Pizzas','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Milanesas y supremas','Sandwiches y hamburguesas','Platos veggies','Platos celíacos','Menú infantil','Tartas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
+     tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas','De la cocina','Pescados y mariscos','Lomitos y hamburguesas'],bebidas:['Cervezas','Vinos','Cocktails','Espumantes','Sin alcohol','Whisky'],cafeteria:['Café e infusiones','Tortas y porciones']},
      highlights:[
       {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'ribs',cap:'A las brasas',name:'Ribs a la barbacoa',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'todo',title:'Toda la carta',subtitle:'De madrugada, tenés todas las opciones disponibles',
-     categories:MENU.map(function(category){return category.cat}),
+     tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas'],bebidas:['Cervezas','Vinos','Cocktails']},
      highlights:[
       {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]}
   ];
   function currentDaypart(){
@@ -886,6 +992,7 @@ var TOP = [];
         {t:'Jugos y licuados',ids:['exprimido','limonada','licuado-agua','licuado-leche']},
         {t:'Batidos',strip:/^Milkshake de /,ids:['milkshake-chocolate','milkshake-ddl','milkshake-americana','milkshake-frutilla','frappuccino']}]},
       {title:'Panadería',subs:[{t:'',ids:['medialunas','medialunas-jq','canasta-tostadas','huevos-revueltos','huevos-espinaca','avocado-toast']}]},
+      {title:'Tostados y sándwiches',subs:[{t:'Pan a elección: figaza, árabe, francés o miga',ids:['sandwich-jamon','sandwich-qt','sandwich-jq','sandwich-sq','sandwich-aquiles','sandwich-jcq']}]},
       {title:'Tortas y porciones',subs:[{t:'',ids:['torta-patagonica','torta-brownie','chocotorta','cheesecake','lemon-pie','key-lime','mousse','crumble','brownie-cuadrado']}]}
     ]},
     {key:'comidas',name:'Comidas',cats:[
@@ -900,9 +1007,8 @@ var TOP = [];
         {t:'Al plato · ternera o suprema',ids:['milanesa-guarnicion','milanesa-napolitana','milanesa-florentina','milanesa-suiza','milanesa-maryland','milanesa-americana']},
         {t:'Especiales',ids:['mila-entrana','milanesa-berenjena']},
         {t:'En sándwich · con papas fritas',ids:['mila-solo','mila-completa','mila-aquiles']}]},
-      {title:'Sándwiches y hamburguesas',subs:[
-        {t:'Sándwiches · pan a elección',ids:['sandwich-jamon','sandwich-qt','sandwich-jq','sandwich-sq','sandwich-aquiles','sandwich-jcq']},
-        {t:'Lomitos',ids:['lomito-solo','lomito-completo','lomito-aquiles']},
+      {title:'Lomitos y hamburguesas',subs:[
+        {t:'Lomitos · con papas fritas',ids:['lomito-solo','lomito-completo','lomito-aquiles']},
         {t:'Hamburguesas',ids:['hamburguesa-aquiles','hamburguesa-ranch','hamburguesa-americana']}]},
       {title:'Pizzas',subs:[{t:'',ids:pizzaRows()}]},
       {title:'Pastas',note:{label:'Salsas para las pastas',ids:SALSA_IDS,strip:/^Salsa /},subs:[
@@ -995,14 +1101,19 @@ var TOP = [];
     return '<p class="m-note"><b>'+escapeMenuText(note.label)+'</b> (se eligen en la comanda): '+items.map(function(i){return escapeMenuText(displayName(i.name,note.strip))+' '+priceText(i)}).join(' · ')+'</p>';
   }
   var activeTab='',openCat='';
-  function defaultTab(){var k=currentDaypart().key;return k==='desayuno'||k==='merienda'?'cafeteria':'comidas'}
+  var userPickedTab=false;
+  function defaultTab(){return currentDaypart().tab||'comidas'}
+  function orderedCats(g,moment){
+    var pri=(moment.order&&moment.order[g.key])||[];
+    return g.cats.map(function(c,ci){return {c:c,ci:ci,rank:pri.indexOf(c.title)<0?100+ci:pri.indexOf(c.title)}}).sort(function(a,b){return a.rank-b.rank});
+  }
   function renderMenu(){
-    var q=norm(searchTerm),tabs='',panels='',hits=0;
+    var q=norm(searchTerm),tabs='',panels='',hits=0,moment=currentDaypart();
     if(!activeTab)activeTab=defaultTab();
     MENU_LAYOUT.forEach(function(g){
       var cats='',total=0;
-      g.cats.forEach(function(c,ci){
-        var key=g.key+'-'+ci,body='',n=0,min=null;
+      orderedCats(g,moment).forEach(function(o){
+        var c=o.c,ci=o.ci,key=g.key+'-'+ci,body='',n=0,min=null;
         c.subs.forEach(function(s){
           var rows='';
           s.ids.forEach(function(e){
@@ -1019,6 +1130,7 @@ var TOP = [];
         });
         if(!n)return;
         if(c.note&&!q)body+=menuNote(c.note);
+        if(!q)body+='<button type="button" class="m-close" data-close-cat>Cerrar '+escapeMenuText(c.title.toLowerCase())+' <i aria-hidden="true">↑</i></button>';
         total+=n;
         var open=!!q||openCat===key;
         cats+='<section class="m-cat'+(open?' open':'')+'" data-cat="'+key+'"'+(c.other?' data-cat-other':'')+'><h3><button type="button" class="m-cat-head" aria-expanded="'+open+'" aria-controls="mc-'+key+'"><span><b>'+escapeMenuText(c.title)+'</b><small>'+n+(n===1?' opción':' opciones')+(min!=null?' · desde '+money(min):'')+'</small></span><i aria-hidden="true"></i></button></h3><div class="m-cat-body" id="mc-'+key+'"><div class="m-cat-inner">'+body+'</div></div></section>';
@@ -1026,11 +1138,13 @@ var TOP = [];
       if(!total)return;
       hits+=total;
       tabs+='<button type="button" class="m-tab" data-tab="'+g.key+'" aria-pressed="'+(g.key===activeTab)+'">'+g.name+'</button>';
-      panels+='<div class="m-panel" data-panel="'+g.key+'"'+(q||g.key===activeTab?'':' hidden')+'>'+(q?'<h3 class="m-panel-title">'+g.name+'</h3>':'')+cats+'</div>';
+      var hint=!q&&moment.order&&moment.order[g.key]?'<p class="m-hint">Primero, lo de '+(moment.key==='todo'?'la noche':'la '+moment.title.toLowerCase())+'</p>':'';
+      panels+='<div class="m-panel" data-panel="'+g.key+'"'+(q||g.key===activeTab?'':' hidden')+'>'+(q?'<h3 class="m-panel-title">'+g.name+'</h3>':hint)+cats+'</div>';
     });
-    $('#menu').innerHTML=hits?(q?'':'<div class="m-tabs" aria-label="Secciones de la carta">'+tabs+'</div>')+panels:(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
+    $('#menu').innerHTML=hits?(q?'':'<div class="m-tabs" aria-label="Secciones de la carta (tocá o deslizá)"><span class="m-thumb" aria-hidden="true"></span>'+tabs+'</div>')+panels:(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $$('[data-ctl]').forEach(drawCtl);
     syncMenuRows();
+    positionThumb(false);
   }
   function syncMenuRows(){
     $$('#menu [data-row]').forEach(function(row){
@@ -1043,37 +1157,69 @@ var TOP = [];
     });
   }
   function setMenuTab(key){
+    var changed=activeTab!==key;
     activeTab=key;
     $$('#menu .m-tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===key))});
     $$('#menu .m-panel').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==key});
+    positionThumb();
+    var m=$('#menu');if(changed&&m&&m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  // Pestañas: la marca dorada se mueve a la sección elegida y se puede arrastrar para cambiar.
+  function positionThumb(animate){
+    var bar=$('#menu .m-tabs'),thumb=bar&&bar.querySelector('.m-thumb'),btn=bar&&bar.querySelector('.m-tab[aria-pressed="true"]');
+    if(!thumb||!btn)return;
+    if(animate===false){thumb.style.transition='none';requestAnimationFrame(function(){thumb.style.transition=''})}
+    thumb.style.width=btn.offsetWidth+'px';thumb.style.transform='translateX('+btn.offsetLeft+'px)';
+  }
+  addEventListener('resize',function(){positionThumb(false)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){positionThumb(false)});
+  var suppressMenuClick=false;
+  (function(){
+    var menu=$('#menu'),drag=null;
+    function nearest(bar,center){var best=null,dist=1e9;$$('.m-tab',bar).forEach(function(b){var d=Math.abs(b.offsetLeft+b.offsetWidth/2-center);if(d<dist){dist=d;best=b}});return best}
+    menu.addEventListener('pointerdown',function(e){
+      var bar=e.target.closest('.m-tabs');if(!bar||(e.pointerType==='mouse'&&e.button!==0))return;
+      var thumb=bar.querySelector('.m-thumb');
+      drag={bar:bar,thumb:thumb,id:e.pointerId,x0:e.clientX,left:parseFloat((thumb.style.transform.match(/-?[\d.]+/)||[0])[0])||0,moving:false};
+    });
+    menu.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var dx=e.clientX-drag.x0;
+      if(!drag.moving){if(Math.abs(dx)<7)return;drag.moving=true;try{drag.bar.setPointerCapture(drag.id)}catch(err){}drag.bar.classList.add('dragging');drag.thumb.style.transition='none'}
+      var w=drag.thumb.offsetWidth,max=drag.bar.clientWidth-w-4,x=Math.max(4,Math.min(max,drag.left+dx));
+      drag.thumb.style.transform='translateX('+x+'px)';
+      var target=nearest(drag.bar,x+w/2);
+      $$('.m-tab',drag.bar).forEach(function(b){b.classList.toggle('is-target',b===target)});
+    });
+    function end(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var d=drag;drag=null;
+      if(!d.moving)return;
+      d.bar.classList.remove('dragging');d.thumb.style.transition='';
+      var m=d.thumb.style.transform.match(/-?[\d.]+/),x=m?parseFloat(m[0]):0,target=nearest(d.bar,x+d.thumb.offsetWidth/2);
+      $$('.m-tab',d.bar).forEach(function(b){b.classList.remove('is-target')});
+      suppressMenuClick=true;setTimeout(function(){suppressMenuClick=false},60);
+      if(target){userPickedTab=true;setMenuTab(target.getAttribute('data-tab'))}else positionThumb();
+    }
+    menu.addEventListener('pointerup',end);menu.addEventListener('pointercancel',end);
+    menu.addEventListener('keydown',function(e){
+      var t=e.target.closest('.m-tab');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+      var all=$$('#menu .m-tab'),i=all.indexOf(t)+(e.key==='ArrowRight'?1:-1);if(i<0||i>=all.length)return;
+      e.preventDefault();userPickedTab=true;setMenuTab(all[i].getAttribute('data-tab'));all[i].focus();
+    });
+  })();
   function setMenuCat(section,open){
     if(open&&!searchTerm)$$('#menu .m-cat.open').forEach(function(o){if(o!==section){o.classList.remove('open');o.querySelector('.m-cat-head').setAttribute('aria-expanded','false')}});
     section.classList.toggle('open',open);
     section.querySelector('.m-cat-head').setAttribute('aria-expanded',String(open));
     openCat=open?section.getAttribute('data-cat'):(openCat===section.getAttribute('data-cat')?'':openCat);
   }
-  // Lleva a un producto de la carta (lo usa el asistente): cambia de sección y abre la categoría.
-  function revealMenuItem(id){
-    var base=ALL[id]&&ALL[id].baseId||id;
-    var row=$$('#menu [data-row]').find(function(r){return r.getAttribute('data-row').split(',').indexOf(base)>-1});
-    if(!row)return;
-    var panel=row.closest('[data-panel]'),section=row.closest('.m-cat');
-    if(panel&&panel.hidden)setMenuTab(panel.getAttribute('data-panel'));
-    if(section&&!section.classList.contains('open'))setMenuCat(section,true);
-    setTimeout(function(){
-      row.scrollIntoView({behavior:'smooth',block:'center'});
-      var b=row.querySelector('[data-add],[data-pick]');if(b)b.focus({preventScroll:true});
-      row.classList.add('m-flash');setTimeout(function(){row.classList.remove('m-flash')},1600);
-    },360);
-  }
-  $('#assistant-input').addEventListener('input',function(){
-    if(assistantCount<4){searchTerm='';return;}
-    searchTerm=this.value;renderMenu();
-  });
   $('#menu').addEventListener('click',function(e){
+    if(suppressMenuClick)return;
     var tab=e.target.closest('[data-tab]');
-    if(tab){setMenuTab(tab.getAttribute('data-tab'));return}
+    if(tab){userPickedTab=true;setMenuTab(tab.getAttribute('data-tab'));return}
+    var close=e.target.closest('[data-close-cat]');
+    if(close){var sec=close.closest('.m-cat');setMenuCat(sec,false);if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({behavior:'smooth',block:'start'});sec.querySelector('.m-cat-head').focus({preventScroll:true});return}
     var head=e.target.closest('.m-cat-head');
     if(head){
       var section=head.closest('.m-cat'),opening=!section.classList.contains('open');
@@ -1091,24 +1237,31 @@ var TOP = [];
     var choice=e.target.closest('.m-choices [data-add]');
     if(choice){var r=choice.closest('.m-row'),p=r.querySelector('[data-pick]');r.querySelector('.m-choices').hidden=true;r.classList.remove('picking');if(p){p.setAttribute('aria-expanded','false');p.focus({preventScroll:true})}}
   });
+  // Productos que sugiere el asistente: nombre, precio y botón para sumarlo a la comanda ahí mismo.
   function buildAssistantActions(ids, act) {
-    var validIds = (ids || []).filter(function(id){return !!ALL[id]});
-    if (!validIds.length && act !== 'reserva') return null;
+    var validIds=(ids||[]).filter(function(id){return !!ALL[id]});
+    if(!validIds.length&&act!=='reserva')return null;
     var box=document.createElement('div');
-    box.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
     validIds.forEach(function(id){
-      var it=ALL[id],btn=document.createElement('button');
-      btn.type='button';
-      btn.style.cssText='border:1px solid rgba(147,170,95,.5);background:rgba(147,170,95,.14);color:var(--fg);border-radius:99px;padding:5px 10px;font:500 11.5px var(--mono);cursor:pointer';
-      btn.textContent=it.name;
-      btn.addEventListener('click',function(){revealMenuItem(id)});
-      box.appendChild(btn);
+      var it=ALL[id],row=document.createElement('div');row.className='ai-pick';
+      var info=document.createElement('div');info.className='ai-pick-info';
+      var name=document.createElement('b');name.textContent=it.name;
+      var meta=document.createElement('small');meta.textContent=it.price!=null?money(it.price):'Precio a consultar';
+      info.appendChild(name);info.appendChild(meta);row.appendChild(info);
+      var variants=ITEM_VARIANTS[id],opts=document.createElement('div');opts.className='ai-pick-add';
+      (variants||[{id:id,choice:'Agregar'}]).forEach(function(v){
+        var b=document.createElement('button');b.type='button';b.setAttribute('data-add',v.id);
+        b.textContent=variants?v.choice:'+ Agregar';
+        b.setAttribute('aria-label','Agregar '+(variants?it.name+' · '+v.choice:it.name)+' a la comanda');
+        b.addEventListener('click',function(){var t=b.textContent;b.textContent='✓ Agregado';b.classList.add('done');setTimeout(function(){b.textContent=t;b.classList.remove('done')},1500)});
+        opts.appendChild(b);
+      });
+      row.appendChild(opts);box.appendChild(row);
     });
     if(act==='reserva'){
       var waBtn=document.createElement('a');
       waBtn.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola Aquiles! Quisiera hacer una reserva de mesa.');
-      waBtn.target='_blank';waBtn.rel='noopener';
-      waBtn.style.cssText='display:inline-flex;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:6px 12px;font:600 11.5px var(--sans);text-decoration:none';
+      waBtn.target='_blank';waBtn.rel='noopener';waBtn.className='ai-wa';
       waBtn.textContent='Reservar por WhatsApp →';box.appendChild(waBtn);
     }
     return box;
@@ -1389,7 +1542,8 @@ var TOP = [];
     var cards=Array.from({length:30},function(_,i){var n=String(i+1).padStart(2,'0'),url=location.origin+location.pathname+'?mesa='+n,qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(url);return '<article class="qr-card"><img src="'+qr+'" alt="QR mesa '+n+'"><b>MESA '+n+'</b><small>Aquiles · Escaneá para ver la carta</small></article>'}).join('');
     document.body.innerHTML='<main class="qr-sheet"><header><h1>Aquiles</h1><p>Códigos QR · 30 mesas</p></header><section>'+cards+'</section></main><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#17110d;font-family:Arial,sans-serif}.qr-sheet header{text-align:center;margin:0 0 7mm}.qr-sheet h1{font:bold 26px Georgia;margin:0}.qr-sheet p{font-size:11px;margin:3px 0}.qr-sheet section{display:grid;grid-template-columns:repeat(5,1fr);gap:5mm}.qr-card{border:1px solid #bbb;border-radius:5px;padding:3mm 2mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;align-items:center;gap:2mm}.qr-card img{width:29mm;height:29mm}.qr-card b{font-size:10px;letter-spacing:1px}.qr-card small{font-size:6.5px;color:#555}</style>';setTimeout(function(){window.print()},700);return;
   }
-  renderMomentHighlights();renderMenu();setMode(mode);renderTicket();
+  renderMomentHighlights();renderMenu();setMode(mode);renderTicket();syncNav();
+  autoSlide($('#top3'),4000);autoSlide($('#interior .interior-gallery'),4600);
 })();
 </script>
 <script>/* Red de seguridad: si el script principal falla y la carta queda vacía, mostramos un aviso en vez de una página en blanco y lo registramos. */

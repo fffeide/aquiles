@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-05 · Colores, carta por horario, asistente y carruseles
+
+- Colores: el verde se reemplaza por el dorado de las arañas del salón (`#c9995a`), sacado de las fotos del local.
+- Carta: la marca dorada de las pestañas se puede arrastrar para cambiar de sección. Según la hora se abre una sección y sus categorías se ordenan (desayuno: desayunos, café, panadería, tostados; almuerzo: milanesas, cocina, pastas; merienda: café, panadería, tortas; cena: entradas, tablas, parrilla, pizzas).
+- Tostados y sándwiches pasan a Cafetería; en Comidas queda "Lomitos y hamburguesas".
+- Categoría abierta como tarjeta, con botón "Cerrar …" al pie.
+- La barra superior se oculta dentro de la carta (las pestañas quedan arriba solas).
+- Portada: "es tu lugar." centrado bajo "Aquiles", como en el cartel; línea "Ahora: Merienda · …" según la hora.
+- Destacados (5–6 por franja) y galería (salón, esquina, luces) pasan solos como carrusel; se pausan al tocarlos.
+- Asistente: sin "Hola" (prompt + filtro); los productos sugeridos se agregan a la comanda con un botón, sin saltar a la carta.
+- QA: 86 pruebas (orden por hora, arrastre de pestañas, cerrar categoría, barra oculta, saludo filtrado, agregar desde el asistente).
+
 ## 2026-12-05 · Carta rediseñada y cookies con elección
 
 - Carta: 4 secciones en pestañas (Cafetería, Comidas, Bebidas, Postres) y categorías plegables que muestran cantidad y "desde $". Cerrada ocupa ~1.100 px en el celular (antes ~8.300).
