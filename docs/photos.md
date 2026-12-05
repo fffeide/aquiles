@@ -16,7 +16,7 @@ Cambios de plato donde no había una foto exacta del producto: Continental → C
 
 Portada: se mantiene la de Unsplash (`photo-1765953502963…`, una picada).
 
-Galería "El espacio": visible con las 3 fotos del local que estaban en el repo, convertidas a WebP y servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/terraza.webp` (mesas bajo guirnaldas de luces), `/fotos/fachada.webp` (esquina de noche). Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **el restaurante tiene que confirmar los derechos de uso** (ver `venta-y-transferencia.md`). Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
+Galería "El espacio": visible con las 3 fotos del local que estaban en el repo, convertidas a WebP y servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/terraza.webp` (mesas bajo guirnaldas de luces), `/fotos/fachada.webp` (esquina de noche). Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
 
 Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
 
@@ -33,9 +33,9 @@ Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato 
 | Galería "El espacio" (l. 566–569) | `fotos/planta-baja.jpg`, `primer-piso.jpg`, `vereda.jpg`, `terraza.jpg` | ✗ **Esos archivos no existen** en el repo. Las 4 tarjetas fallaban y la sección quedaba con el título y nada abajo; ahora la sección se oculta sola. |
 | `fotos/` (subidas el 2026-12-05) | `images.jpg` (225×225), `images (1).jpg` (447×447), `images (5).jpg` (554×554) | Parecen del local real (fachada con cartel "AQUILES es tu lugar", salón con arañas, galería con luces). **Miniaturas** de baja resolución; los nombres sugieren descargas de Google Images → **origen y permiso de uso sin confirmar**. |
 
-## Los 8 lugares del traspaso vs. la estructura real
+## Los 8 lugares del pedido original vs. la estructura real
 
-El traspaso habla de 8 lugares (Portada, Picada, Bife, Ribs, Planta baja, Primer piso, Vereda, Terraza). El código actual no tiene esa estructura: tiene 1 portada + 3 destacados que cambian según la franja horaria + 4 de galería. Los productos `picada`, `bife` y `ribs` sí existen en la carta.
+El pedido original habla de 8 lugares (Portada, Picada, Bife, Ribs, Planta baja, Primer piso, Vereda, Terraza). El código actual no tiene esa estructura: tiene 1 portada + 3 destacados que cambian según la franja horaria + 4 de galería. Los productos `picada`, `bife` y `ribs` sí existen en la carta.
 
 ## Propuesta
 

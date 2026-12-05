@@ -187,6 +187,8 @@ async function newPage(b, opts = {}) {
     r = await fetch(base + '/');
     const csp = r.headers.get('content-security-policy') || '';
     check('HTML con CSP y frame-ancestors none', /frame-ancestors 'none'/.test(csp) && /connect-src 'self'/.test(csp), csp.slice(0, 80));
+    const page = await (await fetch(base + '/')).text();
+    check('Sin placeholder ni dominio ajeno en la página servida', !page.includes('__SITE_URL__') && page.includes('<link rel="canonical" href="' + base + '/">'));
     r = await fetch(base + '/', { method: 'HEAD' });
     check('HEAD / → 200 sin cuerpo', r.status === 200 && (await r.text()) === '');
     if (process.env.KV === '1') {

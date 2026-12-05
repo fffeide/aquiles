@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-05 · Estabilidad, fotos del local y proceso de venta
+## 2026-12-05 · Estabilidad y fotos del local
 
 ### Corregido (causas de las caídas, ver `docs/estabilidad.md`)
 - El Worker se caía entero si la carta no se podía leer; ahora solo se deshabilita la IA.
@@ -14,7 +14,7 @@
 - Aviso con teléfono si la carta no carga (en vez de página en blanco).
 - Reintento ante saturación de Gemini; modelo configurable con `GEMINI_MODEL`; dominio configurable con `SITE_URL`.
 - Galería con 3 fotos del local, servidas por el Worker (`/fotos/*.webp`).
-- `docs/venta-y-transferencia.md`, `docs/estabilidad.md`. QA 69/69.
+- `docs/estabilidad.md`. Dominio configurable (`SITE_URL`, o el dominio desde el que se sirve). QA 69/69.
 
 ## 2026-12-05 · Consentimiento de IA, seguridad del Worker y fotos
 

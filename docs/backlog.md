@@ -30,7 +30,7 @@ Actualizado 2026-12-05.
 - [ ] **Observabilidad**: activar Workers Logs y Traces en Settings → Observability.
 - [ ] **Monitor de uptime** sobre `/api/health` (ver `estabilidad.md`).
 - [ ] **Derechos de las 3 fotos del local** (origen sin confirmar, personas reconocibles) y, si se puede, fotos propias en mejor resolución.
-- [ ] Definir modelo de venta, precios y dominio final **antes de imprimir los QR** (ver `venta-y-transferencia.md`).
+- [ ] Definir el dominio final **antes de imprimir los QR** (ver `qr-tables.md`).
 
 ## Pendiente
 

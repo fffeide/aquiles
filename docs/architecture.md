@@ -5,18 +5,20 @@ Estado al 2026-12-05. Fuente de verdad: este repo + el Worker `aquiles` en Cloud
 ## Cómo se sirve el sitio
 
 ```
-navegador ──► aquiles.tabora.ar ──► Cloudflare Worker "aquiles"
+navegador ──► <dominio>        ──► Cloudflare Worker "aquiles"
                                      ├─ GET /  o /index.html → html embebido (index.html)
                                      ├─ GET /robots.txt       → texto inline en el Worker
                                      ├─ GET /sitemap.xml      → texto inline en el Worker
+                                     ├─ GET /fotos/*.webp     → fotos del local embebidas
                                      ├─ POST /api/assistant   → Gemini (secreto GEMINI_API_KEY)
+                                     ├─ POST /api/log, GET /api/health → monitoreo
                                      └─ cualquier otra cosa   → 404.html con status 404
 ```
 
 - No hay Pages ni assets estáticos: el HTML vive **dentro** del script del Worker como string.
 - No hay integración GitHub → Cloudflare. Publicar es un paso manual (ver `deployment.md`).
-- Bindings conocidos: secreto `GEMINI_API_KEY`. El KV `e967a80f438843aca37a8cc7c419a053` mencionado en el traspaso **no** es usado por el código desplegado (no hay referencias a `env.*` salvo `GEMINI_API_KEY`).
-- Recursos externos que carga la página: Google Fonts, imágenes de Unsplash y de otros dominios (ver `docs/photos.md`), `raw.githubusercontent.com` (fotos del local), `api.qrserver.com` (solo en `?imprimir-qr=1`), `wa.me` (links).
+- Bindings: ver `backend.md` (`GEMINI_API_KEY`, `AI_LIMITS`, opcionales `SESSION_SECRET`, `SITE_URL`, `GEMINI_MODEL`).
+- Recursos externos que carga la página: Google Fonts, imágenes de Unsplash (ver `docs/photos.md`), `api.qrserver.com` (solo en `?imprimir-qr=1`), `wa.me` (links).
 
 ## Mapa del sitio (estructura real del DOM)
 

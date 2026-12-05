@@ -72,4 +72,4 @@ grep -n -o "function [A-Za-z]*(\|var [A-Z_]\{3,\}=" index.html
 
 ## Código muerto detectado (no borrado)
 
-`stagedPicker`, `pickerRender`, `pizzaBuilder` (+ su CSS), `answerAssistant`, `var TOP = []`, segunda declaración de `var plus` (l. 705/707). No rompen nada. Se dejan hasta decidir si los pickers por pasos vuelven (están en el traspaso como funciones identificadas).
+`stagedPicker`, `pickerRender`, `pizzaBuilder` (+ su CSS), `answerAssistant`, `var TOP = []`, segunda declaración de `var plus` (l. 705/707). No rompen nada. Se dejan hasta decidir si los pickers por pasos vuelven.

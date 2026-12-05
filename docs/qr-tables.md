@@ -7,10 +7,10 @@ Verificado en navegador (harness local): `?mesa=7` → "Mesa 07", ayuda "Llamá 
 ## Formato del QR (no cambiar sin migrar los impresos)
 
 ```
-https://aquiles.tabora.ar/?mesa=NN      NN = 01..30
+https://<dominio>/?mesa=NN      NN = 01..30
 ```
 
-Generado en `?imprimir-qr=1` (l. 1240): 30 tarjetas en grilla A4 5×6, imagen del QR desde `api.qrserver.com` (servicio externo; la URL de la mesa se le envía a ese tercero; no contiene datos personales). La URL base sale de `location.origin + location.pathname`, así que **imprimir siempre desde `https://aquiles.tabora.ar/?imprimir-qr=1`**, no desde otro dominio.
+Generado en `?imprimir-qr=1` (l. 1240): 30 tarjetas en grilla A4 5×6, imagen del QR desde `api.qrserver.com` (servicio externo; la URL de la mesa se le envía a ese tercero; no contiene datos personales). La URL base sale de `location.origin + location.pathname`, así que **imprimir siempre desde `https://<dominio>/?imprimir-qr=1` con el dominio definitivo**: los QR impresos quedan atados a ese dominio.
 
 ## Interpretación (l. 1185)
 

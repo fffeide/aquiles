@@ -1,4 +1,4 @@
-# Aquiles · aquiles.tabora.ar
+# Aquiles
 
 Sitio del restaurante Aquiles (Av. Bartolomé Mitre 298, Villa Martelli): carta, comanda, pedido por WhatsApp, modo mesa por QR y asistente de texto con IA.
 
@@ -13,8 +13,7 @@ Sitio del restaurante Aquiles (Av. Bartolomé Mitre 298, Villa Martelli): carta,
 | `dist/worker.js` | Script listo para publicar en el Worker (generado, no editar a mano). |
 | `tests/` | Harness local del Worker (con Gemini simulado) y suite de QA con Playwright. |
 | `fotos/` | Fotos del local. Las `*.webp` (nombres en minúscula, sin espacios) se publican en `/fotos/`. Ver `docs/photos.md`. |
-| `robots.txt`, `sitemap.xml` | Copias de referencia. **Lo que se sirve en producción sale del Worker**, no de estos archivos. |
-| `docs/` | Documentación técnica. Empezar por `docs/architecture.md`. Venta: `docs/venta-y-transferencia.md`. Caídas: `docs/estabilidad.md`. |
+| `docs/` | Documentación técnica. Empezar por `docs/architecture.md`. Estabilidad y monitoreo: `docs/estabilidad.md`. |
 
 ## Flujo de cambio
 

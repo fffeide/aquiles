@@ -291,9 +291,10 @@ async function handle(request, env) {
     return json({ ok, menuCategories: MENU.length, menuError: MENU_ERROR, aiConfigured: !!env.GEMINI_API_KEY, aiLimitsBound: !!env.AI_LIMITS, model: env.GEMINI_MODEL || DEFAULT_MODEL }, ok ? 200 : 503, { "cache-control": "no-store" });
   }
   const read = request.method === "GET" || request.method === "HEAD";
-  // Dominio público. Para mudar el sitio a otro dominio alcanza con la variable SITE_URL (ej. https://www.aquiles.com.ar).
-  const site = (env.SITE_URL || "https://aquiles.tabora.ar").replace(/\/+$/, "");
-  if (!pageBySite.has(site)) pageBySite.set(site, site === "https://aquiles.tabora.ar" ? html : html.split("https://aquiles.tabora.ar").join(site));
+  // Dominio público: el que se configure en SITE_URL (ej. https://www.aquiles.com.ar) o, si no hay, el dominio desde
+  // el que se pide la página. index.html usa __SITE_URL__ en canonical y datos estructurados.
+  const site = (env.SITE_URL || url.origin).replace(/\/+$/, "");
+  if (!pageBySite.has(site)) pageBySite.set(site, html.split("__SITE_URL__").join(site));
   const page = pageBySite.get(site);
   const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
   if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });

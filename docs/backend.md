@@ -6,6 +6,8 @@ Fuente: `worker/worker.js` (líneas de ese archivo). El script publicado es `dis
 
 | Nombre | Tipo | Uso |
 |---|---|---|
+| `SITE_URL` | Variable (opcional) | Dominio público para canonical, datos estructurados, robots y sitemap. Si no está, usa el dominio desde el que se pide la página |
+| `GEMINI_MODEL` | Variable (opcional) | Modelo de Gemini. Por defecto el que figura en `worker/worker.js` |
 | `GEMINI_API_KEY` | Secret | Llamar a Gemini. También firma la cookie si no existe `SESSION_SECRET` |
 | `SESSION_SECRET` | Secret (opcional) | Clave HMAC de la cookie de cuota. Si no está, usa `GEMINI_API_KEY` |
 | `AI_LIMITS` | KV (namespace `aquiles-ai-sessions`) | Contadores por IP (hasheada) y por día. **Opcional**: sin el binding el Worker funciona igual, solo con el límite de la cookie, y loguea `aquiles_ai_limits_unbound` |
@@ -23,7 +25,7 @@ No borrar bindings que aparezcan en el panel sin revisar.
 | `GET`/`HEAD /` y `/index.html` | `html`, `cache-control: no-cache`, con CSP |
 | cualquier otra cosa | `404.html`, **status 404**, `cache-control: no-store` |
 
-Verificado en harness local: `/nope` → 404 con la página de marca. **Pendiente:** verificar en producción (`curl -I https://aquiles.tabora.ar/nope`).
+Verificado en harness local: `/nope` → 404 con la página de marca. **Pendiente:** verificar en producción (`curl -I https://<dominio>/nope`).
 
 `HEAD` responde igual que `GET` sin cuerpo. Cualquier excepción no prevista se captura y devuelve 500 JSON genérico, con el detalle en los logs (`aquiles_unhandled`).
 

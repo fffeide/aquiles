@@ -28,7 +28,7 @@
 
 ## Consumo
 
-Contexto enviado medido en el harness: ~2.900–3.300 caracteres por consulta (≈ 800–1.000 tokens de entrada) + ≤120 de salida. Coincide con los ~777 tokens observados antes. Sin memoria, sin audio (decisiones del traspaso).
+Contexto enviado medido en el harness: ~2.900–3.300 caracteres por consulta (≈ 800–1.000 tokens de entrada) + ≤120 de salida. Coincide con los ~777 tokens observados antes. Sin memoria, sin audio (decisión de diseño).
 
 Reducción posible sin cambiar el comportamiento: el `SYSTEM_BASE` (~1.400 chars) se repite en cada consulta; se puede acortar redacción. No lo toqué: cambia el prompt y requiere re-validar respuestas con consultas reales.
 
@@ -36,7 +36,7 @@ Reducción posible sin cambiar el comportamiento: el `SYSTEM_BASE` (~1.400 chars
 
 Después de publicar el Worker corregido:
 
-1. Abrir `https://aquiles.tabora.ar` en una ventana de incógnito.
+1. Abrir `https://<dominio>` en una ventana de incógnito.
 2. Preguntar: "¿Qué tienen para compartir?". Esperado: respuesta breve con productos reales y 1–4 botones de producto.
 3. Aceptar la cookie cuando aparezca el aviso. Si falla, el chat muestra un mensaje genérico con el código (ej. "(404)" suele ser modelo inexistente, "(400)" clave inválida). El detalle completo queda en los logs como `aquiles_gemini_error`.
 4. Revisar en Cloudflare → Workers → aquiles → Logs la línea `aquiles_gemini_usage` (tokens reales).
@@ -44,6 +44,6 @@ Después de publicar el Worker corregido:
 
 ## Pendiente
 
-- Enlaces dentro del texto: hoy los productos son botones debajo de la respuesta; el traspaso pide que los nombres en el texto sean clicables. No implementado.
+- Enlaces dentro del texto: hoy los productos son botones debajo de la respuesta; el pedido original es que los nombres en el texto sean clicables. No implementado.
 - Botón de producto: hace scroll al `data-add` pero si el grupo de la carta está cerrado o la franja no lo muestra, no lo encuentra (no pasa nada). Ver backlog.
 - La cookie sola es evadible; por eso existe el límite por IP/día en KV (ver `security.md`, S1).
