@@ -87,7 +87,8 @@ async function newPage(b, opts = {}) {
   const simpleId = await firstSimple.getAttribute('data-add');
   await firstSimple.click(); await firstSimple.isVisible().catch(()=>{});
   await p.click(`#menu [data-ctl="${simpleId}"] [data-add]`);
-  let st = await p.evaluate(id => ({ q: JSON.parse(sessionStorage.getItem('aq_cart'))[id], dock: document.querySelector('#dock').classList.contains('show'), dockn: document.querySelector('#dockn').textContent, lines: document.querySelectorAll('#tkitems li').length, total: document.querySelector('#tktotal').textContent, send: document.querySelector('#send').disabled, err: document.querySelector('#tkerr').textContent, feedback: document.querySelector('#cart-feedback').textContent }), simpleId);
+  let st = await p.evaluate(id => ({ q: JSON.parse(sessionStorage.getItem('aq_cart'))[id], dock: document.querySelector('#dock').classList.contains('show'), dockn: document.querySelector('#dockn').textContent, lines: document.querySelectorAll('#tkitems li').length, total: document.querySelector('#tktotal').textContent, send: document.querySelector('#send').disabled, err: document.querySelector('#tkerr').textContent, feedback: !!document.querySelector('#cart-feedback') }), simpleId);
+  check('Sin aviso flotante al agregar un producto', !st.feedback);
   check('Agregar 2 unidades', st.q === 2 && st.lines === 1, JSON.stringify(st));
   check('Dock visible con contador', st.dock && st.dockn === '2');
   check('Total calculado', /^\$/.test(st.total), st.total);
@@ -201,7 +202,7 @@ async function newPage(b, opts = {}) {
   await p.goto(base + '/'); await p.waitForTimeout(300);
   const ask = async (q) => { await p.fill('#assistant-input', q); await p.press('#assistant-input', 'Enter'); await p.waitForFunction(() => !document.querySelector('#assistant-submit').disabled, null, { timeout: 8000 }); await p.waitForTimeout(100); return p.$eval('#assistant-result', e => e.innerText); };
   let a = await ask('Quiero reservar una mesa');
-  check('Intención local "reservar" sin llamar a la API', apiCalls === 0 && /3430-0731/.test(a), a.replace(/\n/g, ' '));
+  check('Intención local "reservar" sin llamar a la API', apiCalls === 0 && /WhatsApp/.test(a), a.replace(/\n/g, ' '));
   check('Botón reservar por WhatsApp', !!(await p.$('#assistant-result a[href*="wa.me"]')));
   a = await ask('¿Cuál es el horario?');
   check('Intención local "horario"', apiCalls === 0 && /07:00/.test(a), a);
@@ -304,7 +305,7 @@ async function newPage(b, opts = {}) {
     const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
     check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
     const hero = await q.$eval('.hero-bg img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
-    check('Portada con la foto del frente del local', hero.src === '/fotos/fachada.webp' && hero.ok, JSON.stringify(hero));
+    check('Portada con la foto del frente del local', hero.src === '/fotos/portada.webp' && hero.ok, JSON.stringify(hero));
     check('Portada sin "Ahora · …" ni "es tu lugar"', !(await q.$('#hero-now')) && !/es tu lugar/.test(await q.$eval('.hero', e => e.textContent)));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
     await q.context().close();

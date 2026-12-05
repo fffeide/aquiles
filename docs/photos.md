@@ -14,9 +14,9 @@ A pedido (fotos genéricas pero **específicas del plato**), los destacados ahor
 
 Cambios de plato donde no había una foto exacta del producto: Continental → Café con leche, Huevos revueltos (la foto tenía tostadas) → Exprimido, Tarta de verdura → Ribs, Tradicional → Capuccino, Canasta de tostadas → Medialunas. La foto de milanesa con pasta era la Napolitana vieja (de TheFork, de otro restaurante); se reemplazó.
 
-Portada: la foto del frente del local de noche (`/fotos/fachada.webp`, recorte vertical 4:5 centrado en el cartel).
+Portada: foto del frente de día que mandó el dueño del sitio (`/fotos/portada.webp`, 335×597, baja resolución: reemplazar por el original en alta cuando esté). Ocupa el fondo de la portada; en el celular se encuadra para que el cartel quede arriba del título.
 
-Galería "El espacio": carrusel automático con 3 fotos cuadradas servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/fachada.webp` (la esquina) y `/fotos/terraza.webp` (mesas bajo guirnaldas de luces). Para sumar una foto: agregar otro `<figure class="interior-photo">` con la imagen en `fotos/`. Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
+Galería "El espacio": carrusel automático con 3 fotos servidas por el Worker, con el mismo formato que los destacados de la carta (4:5, título y subtítulo, sin botón): `/fotos/salon.webp` (salón con arañas), `/fotos/fachada.webp` (la esquina) y `/fotos/terraza.webp` (mesas bajo guirnaldas de luces). Para sumar una foto: copiar un `<article class="pick interior-photo">` de `#interior` con la imagen en `fotos/`, título y subtítulo. Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
 
 Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
 
