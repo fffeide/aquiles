@@ -30,14 +30,14 @@ Auditoría 2026-12-05 sobre el código (repo + Worker publicado), siguiendo la g
 ## CSP aplicada
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline';
+default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com;
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;
 img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com;
-connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';
+connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';
 upgrade-insecure-requests
 ```
 
-`'unsafe-inline'` sigue siendo necesario por los scripts inline y los `onload`/`onerror` de las `<img>`. Para sacarlo: mover esos handlers a JS y usar hashes. `api.qrserver.com` es para la hoja de QR de mesas; `raw.githubusercontent.com` para las fotos del salón cuando existan. **Si se agrega una foto de otro dominio, hay que sumarlo a `img-src` en `worker/worker.js`**, si no, no carga.
+`'unsafe-inline'` sigue siendo necesario por los scripts inline y los `onload`/`onerror` de las `<img>`. Para sacarlo: mover esos handlers a JS y usar hashes. `cloudflareinsights.com` es Web Analytics de Cloudflare, que inyecta el panel. `api.qrserver.com` es para la hoja de QR de mesas; `raw.githubusercontent.com` para las fotos del salón cuando existan. **Si se agrega una foto de otro dominio, hay que sumarlo a `img-src` en `worker/worker.js`**, si no, no carga.
 
 ## Pruebas hechas (harness local, `tests/qa.cjs`)
 

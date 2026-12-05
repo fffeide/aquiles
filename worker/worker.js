@@ -184,11 +184,11 @@ async function checkServerLimits(request, env, secret) {
 // CSP: el sitio usa scripts/estilos inline y onload/onerror en <img>, por eso 'unsafe-inline'.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com", // Web Analytics de Cloudflare (lo inyecta el panel)
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src https://fonts.gstatic.com",
   "img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
