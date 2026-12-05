@@ -185,6 +185,9 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .seg button{min-height:38px;border-radius:9px;font:500 11.5px/1.1 var(--mono);letter-spacing:.04em;color:rgba(29,20,13,.7);transition:all .2s var(--soft)}
 .seg button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
 .tk-empty{padding:22px 4px;text-align:center;font-size:12px;opacity:.65;border:1px dashed rgba(29,20,13,.3);border-radius:10px;margin:6px 0}
+.table-help{display:grid;gap:5px;margin:14px 0 4px;padding:13px 14px;border:1px solid rgba(29,20,13,.2);border-radius:10px;background:rgba(29,20,13,.055);font:12px/1.45 var(--sans)}
+.table-help b{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.table-help[hidden]{display:none}
 .tk-items li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dotted rgba(29,20,13,.3);animation:print .5s var(--ease) both}
 @keyframes print{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
 .tk-items .q{font-weight:500;min-width:34px}
@@ -535,10 +538,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
           </div>
           <ul class="tk-items" id="tkitems"></ul>
           <div class="tk-empty" id="tkempty">Tu comanda está vacía.<br>Sumá algo de la carta.</div>
+          <div class="table-help" id="table-help" hidden><b>¿Ya elegiste?</b><span>Llamá al mozo y mostrá esta comanda para confirmar tu pedido.</span></div>
 
           <label class="fld" id="f-name"><span>Tu nombre</span><input id="in-name" autocomplete="given-name" placeholder="Ej: Lucía"></label>
           <label class="fld" id="f-addr"><span>Dirección de entrega</span><input id="in-addr" autocomplete="street-address" placeholder="Calle, número, piso/depto"></label>
-          <label class="fld"><span>Aclaraciones (opcional)</span><textarea id="in-note" rows="2" placeholder="Sin sal, punto de la carne, alergias…"></textarea></label>
+          <label class="fld" id="f-note"><span>Aclaraciones (opcional)</span><textarea id="in-note" rows="2" placeholder="Sin sal, punto de la carne, alergias…"></textarea></label>
 
           <div class="tk-total"><span>Total</span><b id="tktotal">A confirmar</b></div>
           <button class="btn btn-accent" id="send" type="button" disabled><span id="sendtxt">Enviar por WhatsApp</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -549,7 +553,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   </div>
 </section>
 <div class="scrim" id="scrim"></div>
-<button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span>Ver mi comanda</span><span class="n" id="dockn">0</span></button>
+<button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span id="dock-label">Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
 <!-- ============ FOTOS DEL ESPACIO ============ -->
 <section class="sec" id="interior" style="padding-top:clamp(40px,6vw,80px)">
@@ -1155,13 +1159,16 @@ var TOP = [];
     mode=m;
     $('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
     var name=$('#f-name'),addr=$('#f-addr'),where=$('#tkwhere'),sendtxt=$('#sendtxt'),seg=$('#seg'),note=$('#f-note'),total=$('#tktotal'),send=$('#send'),person=$('#in-name');
-    if(name)name.style.display='block';
+    if(name)name.style.display=m==='mesa'?'none':'block';
     if(addr)addr.style.display=m==='delivery'?'block':'none';
     var map={retiro:'Para retirar',delivery:'Delivery',mesa:'Mesa '+(tableNumber||'')};
     if(where)where.textContent=m==='mesa'?'Mesa '+(tableNumber||'')+' · '+((person&&person.value.trim())||'Sin nombre'):(map[m]||'En mesa');
     if(sendtxt)sendtxt.textContent='Enviar por WhatsApp';
     if(seg)seg.style.display=m==='mesa'?'none':'';
-    if(note)note.style.display=m==='mesa'?'none':'';
+    if(note)note.style.display=m==='mesa'?'none':'block';
+    var tableHelp=$('#table-help'),dockLabel=$('#dock-label');
+    if(tableHelp)tableHelp.hidden=m!=='mesa';
+    if(dockLabel)dockLabel.textContent=m==='mesa'?'Mostrar comanda al mozo':'Ver mi comanda';
     if(total&&total.parentElement)total.parentElement.style.display=m==='mesa'?'none':'';
     if(send)send.style.display=m==='mesa'?'none':'';
     validate()
