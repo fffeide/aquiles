@@ -10,7 +10,7 @@
 <meta property="og:title" content="Aquiles es tu lugar · Villa Martelli">
 <meta property="og:description" content="Aquiles es tu lugar. Consultá la carta y armá tu pedido por WhatsApp.">
 <meta property="og:locale" content="es_AR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23ee6a38'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -887,6 +887,9 @@ var TOP = [];
         if(c.cat==='Pescados y mariscos'){
           var salmones=items.filter(function(i){return i.id.indexOf('salmon-')===0});items=items.filter(function(i){return salmones.indexOf(i)<0});if(salmones.length)rows+=stagedPicker('Salmones',salmones,'salmones');
         }
+        if(c.cat==='Sandwiches y hamburguesas'){
+          var lomitos=items.filter(function(i){return i.id.indexOf('lomito-')===0});items=items.filter(function(i){return lomitos.indexOf(i)<0});if(lomitos.length)rows+=stagedPicker('Lomitos',lomitos,'lomitos');
+        }
         if(c.cat==='Vinos'){
           var wines={},plain=[];
           items.forEach(function(i){if(i.tag)(wines[i.tag]||(wines[i.tag]=[])).push(i);else plain.push(i)});
@@ -1045,7 +1048,7 @@ var TOP = [];
         var payload={message:v,history:assistantHistory.slice(-4)};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json();
-        if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
+        if(res.status===429){assistantCount=4;result={reply:'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
         else if(res.ok&&data.reply){assistantCount++;result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
         else throw new Error('Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');
       }
@@ -1173,7 +1176,7 @@ var TOP = [];
   $('#send').addEventListener('click',function(){
     var ids=Object.keys(cart);if(!ids.length)return;
     var L=[];
-    L.push('*Pedido para Aquiles* · Comanda Nº '+num);
+    L.push('*Pedido para Aquiles* — Comanda Nº '+num);
     if(mode==='retiro'){L.push('*Para retirar*');L.push('Nombre: '+$('#in-name').value.trim())}
     if(mode==='delivery'){L.push('*Delivery*');L.push('Nombre: '+$('#in-name').value.trim());L.push('Dirección: '+$('#in-addr').value.trim())}
     L.push('');
