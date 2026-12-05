@@ -455,9 +455,9 @@ var MENU = [
   ]}
 ];
 var TOP = [
-  {id:'picada', cap:'La de siempre', img:'picada', ghost:'P'},
-  {id:'bife', cap:'A la parrilla', img:'bife', ghost:'B'},
-  {id:'ribs', cap:'Para compartir', img:'ribs', ghost:'R'}
+  {id:'picada', cap:'La de siempre', img:"https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'P'},
+  {id:'bife', cap:'A la parrilla', img:"https://images.unsplash.com/photo-1774921676942-90c6cfe9d541?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'B'},
+  {id:'ribs', cap:'Para compartir', img:"https://images.unsplash.com/photo-1761315413349-d303df5723ca?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'R'}
 ];
 /* ============================================================================== */
 (function(){
@@ -486,7 +486,7 @@ var TOP = [
 
   /* ---------- render: más pedidos + carta ---------- */
   var plus='<svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>';
-  $('#top3').innerHTML=TOP.map(function(t){var it=ALL[t.id];return '<article class="pick"><figure class="ph mantel" data-ghost="'+t.ghost+'"><img src="fotos/'+t.img+'.jpg" alt="'+it.name+'" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+it.name+'</h3><small>'+t.cap+'</small></div><button class="round" type="button" data-add="'+it.id+'" aria-label="Agregar '+it.name+'">'+plus+'</button></div></article>'}).join('');
+  $('#top3').innerHTML=TOP.map(function(t){var it=ALL[t.id];return '<article class="pick"><figure class="ph mantel" data-ghost="'+t.ghost+'"><img src="'+t.img+'" alt="'+it.name+'" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+it.name+'</h3><small>'+t.cap+'</small></div><button class="round" type="button" data-add="'+it.id+'" aria-label="Agregar '+it.name+'">'+plus+'</button></div></article>'}).join('');
   var cur='Todo';
   var tabs=['Todo'].concat(MENU.map(function(c){return c.cat}));
   $('#tabs').innerHTML=tabs.map(function(t){return '<button class="tab" type="button" data-tab="'+t+'" aria-pressed="'+(t===cur)+'">'+t+'</button>'}).join('');
