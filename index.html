@@ -691,11 +691,6 @@ var TOP = [
             rows+=optionFamily(variety,wines[variety],function(i){return i.name});
           });
         }
-        if(c.cat==='Sandwiches y tostados'||c.cat==='Tortillas y omelettes'||c.cat==='Tentaciones heladas'){
-          var title=c.cat==='Sandwiches y tostados'?'Sándwiches y tostados':c.cat;
-          rows+=optionFamily(title,items,function(i){return i.name});
-          items=[];
-        }
         rows+=items.map(function(i){
           return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
         }).join('');
