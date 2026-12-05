@@ -655,7 +655,7 @@ var TOP = [
   function optionFamily(title,items,label){
     if(!items.length)return '';
     return '<div class="variant-family"><h4>'+title+'</h4><div class="variant-options">'+items.map(function(i){
-      return '<button type="button" data-add="'+i.id+'">'+label(i)+'<span>'+money(i.price)+'</span></button>';
+      return '<button type="button" data-add="'+i.id+'">'+label(i)+'<span>'+(i.price!=null?money(i.price):'Consultar')+'</span></button>';
     }).join('')+'</div></div>';
   }
   function renderMenu(){
