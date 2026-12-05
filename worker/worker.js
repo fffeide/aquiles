@@ -41,9 +41,11 @@ function normalizeText(value) {
   return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 }
 const INTENT_RULES = [
+  {re:/\b(almorz\w*|almuerz\w*|mediodia)\b/,cats:["Milanesas y supremas","Especialidades · Ternera","Pastas","Ensaladas"]},
+  {re:/\b(cena|cenar|ceno|noche)\b/,cats:["Entradas","Tablas y picadas","Brasas · Parrilladas","Pizzas"]},
   {re:/\b(tacc|celiac\w*|gluten\w*)\b/,cats:["Platos celíacos"]},
   {re:/\b(dulc\w*|postr\w*|tort\w*|brownie\w*|helad\w*|flan\w*|cheesecake\w*|chocotorta\w*|panqueque\w*|mousse\w*)\b/,cats:["Pastelería","Tentaciones","Tentaciones heladas"]},
-  {re:/\b(cafe\w*|capuccino\w*|infusion\w*|meriend\w*|desayun\w*|medialun\w*|acompan\w*)\b/,cats:["Cafetería","Pastelería","Desayunos y meriendas","Sandwiches y tostados","Licuados y batidos"]},
+  {re:/\b(cafe\w*|capuccino\w*|infusion\w*|meriend\w*|merend\w*|desayun\w*|medialun\w*|acompan\w*)\b/,cats:["Cafetería","Pastelería","Desayunos y meriendas","Sandwiches y tostados","Licuados y batidos"]},
   {re:/\b(parrill\w*|asad\w*|carne\w*|bife\w*|corte\w*|achura\w*|brasas)\b/,cats:["Brasas · Parrilladas","Brasas · Cortes","Brasas · Achuras y guarniciones"]},
   {re:/\b(pizz\w*)\b/,cats:["Pizzas"]},
   {re:/\b(past\w*|raviol\w*|canelon\w*|noqui\w*|spaghetti\w*|fideo\w*)\b/,cats:["Pastas"]},
@@ -65,19 +67,38 @@ const INTENT_RULES = [
   {re:/\b(tart\w*)\b/,cats:["Tartas"]}
 ];
 const STOP_WORDS = new Set(["que","qué","tienen","tenes","hay","con","para","por","una","uno","unos","unas","algo","de","del","la","el","los","las","me","recomendas","recomendás","cual","cuál","opciones","opcion","quiero","saber","en","y","o","un","es","sin","tacc"]);
+const TIME_DEFAULT_CATS = [
+  [7, 11, ["Desayunos y meriendas", "Cafetería", "Pastelería"]],
+  [11, 15, ["Milanesas y supremas", "Pastas", "Especialidades · Ternera"]],
+  [15, 19, ["Cafetería", "Pastelería", "Sandwiches y tostados"]],
+  [19, 31, ["Entradas", "Tablas y picadas", "Brasas · Parrilladas", "Pizzas"]]
+];
+function timeDefaultCats() {
+  let h = 20;
+  try { h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", hour: "numeric", hourCycle: "h23" }).format(new Date())); } catch (e) {}
+  if (h < 7) h += 24;
+  const slot = TIME_DEFAULT_CATS.find(([a, b]) => h >= a && h < b);
+  return slot ? slot[2] : TIME_DEFAULT_CATS[3][2];
+}
+const EXTRA_ID = /^(salsa-|adicional-|recargo-)/;
 function findRelevantMenu(message) {
   const q=normalizeText(message);
   const detailQuery=/ingrediente|que lleva|que tiene|contiene|descripcion|descripci[oó]n|alergen|intoleran|apto|sin tacc|gluten/i.test(q);
   const celiacQuery=/\b(tacc|celiac\w*|gluten\w*)\b/.test(q);
   const intents=INTENT_RULES.filter(rule=>rule.re.test(q));
-  const preferred=new Set(celiacQuery?["Platos celíacos"]:intents.flatMap(rule=>rule.cats));
+  let preferredList=celiacQuery?["Platos celíacos"]:intents.flatMap(rule=>rule.cats);
   if(!celiacQuery&&/\bacompan\w*\b.*\bcafe\b/.test(q)){
-    ["Pastelería","Desayunos y meriendas","Sandwiches y tostados"].forEach(cat=>preferred.add(cat));
+    preferredList=preferredList.concat(["Pastelería","Desayunos y meriendas","Sandwiches y tostados"]);
   }
   const terms=q.split(/[^a-z0-9]+/).filter(term=>term.length>2&&!STOP_WORDS.has(term));
+  const hits=t=>MENU.some(c=>c.items.some(i=>normalizeText(i.name+" "+(i.desc||"")+" "+c.cat).includes(t)));
+  // "¿Qué me recomendás?", "algo rico para comer": sin pistas concretas, lo típico de la hora. Texto sin sentido: nada.
+  if(!preferredList.length&&!terms.some(hits)&&(!terms.length||/recomend|suger|comer|hambre|rico|antoj|probar|pedir/.test(q)))preferredList=timeDefaultCats();
+  const preferred=new Set(preferredList);
   const scored=[];
   for(const category of MENU){
-    for(const item of category.items){
+    category.items.forEach((item,pos)=>{
+      if(EXTRA_ID.test(item.id))return;
       const name=normalizeText(item.name),desc=normalizeText(item.desc||""),cat=normalizeText(category.cat);
       let score=preferred.has(category.cat)?2:0;
       for(const term of terms){
@@ -86,10 +107,11 @@ function findRelevantMenu(message) {
         if(desc.includes(term))score+=2;
         if(cat.includes(term))score+=2;
       }
-      if(score>0)scored.push({score,category:category.cat,item:{id:item.id,name:item.name,...(detailQuery?{description:item.desc||""}:{}),price:item.price}});
-    }
+      if(score>0)scored.push({score,pos,rank:preferredList.indexOf(category.cat),category:category.cat,item:{id:item.id,name:item.name,...(detailQuery?{description:item.desc||""}:{}),price:item.price}});
+    });
   }
-  scored.sort((a,b)=>b.score-a.score||a.item.name.localeCompare(b.item.name,"es"));
+  // Empates: primero lo que está más arriba en cada categoría, alternando categorías (no alfabético).
+  scored.sort((a,b)=>b.score-a.score||a.pos-b.pos||a.rank-b.rank);
   return scored.slice(0,8).map(x=>({category:x.category,...x.item}));
 }
 function base64Url(bytes) {

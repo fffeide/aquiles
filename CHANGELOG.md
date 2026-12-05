@@ -10,7 +10,8 @@
 - Portada: "es tu lugar." centrado bajo "Aquiles", como en el cartel; línea "Ahora: Merienda · …" según la hora.
 - Destacados (5–6 por franja) y galería (salón, esquina, luces) pasan solos como carrusel; se pausan al tocarlos.
 - Asistente: sin "Hola" (prompt + filtro); los productos sugeridos se agregan a la comanda con un botón, sin saltar a la carta.
-- QA: 86 pruebas (orden por hora, arrastre de pestañas, cerrar categoría, barra oculta, saludo filtrado, agregar desde el asistente).
+- Buscador del asistente: entiende "merendar", "almorzar", "cenar"; si la pregunta es general ("¿qué me recomendás?") usa lo típico de la hora; los empates siguen el orden de la carta (antes era alfabético) y no sugiere salsas ni adicionales sueltos.
+- QA: 87 pruebas (orden por hora, arrastre de pestañas, cerrar categoría, barra oculta, saludo filtrado, agregar desde el asistente).
 
 ## 2026-12-05 · Carta rediseñada y cookies con elección
 
