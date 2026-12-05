@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","url":"https://aquiles.tabora.ar/","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"acceptsReservations":true,"telephone":"+541134300731","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
 </script>
@@ -285,6 +285,10 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(147,170,95,0)}100%{box-shadow:0 0 0 0 rgba(147,170,95,0)}}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
+.item.in-ticket{background:rgba(147,170,95,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
+.item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#b8cc8b;font:500 10px var(--mono)}
+#cart-feedback{position:fixed;z-index:120;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9eddf;color:#1a2413;border-radius:99px;padding:10px 16px;box-shadow:0 8px 28px #0005;font:600 12px var(--sans);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cart-feedback.show{opacity:1;transform:translate(-50%,0)}
 .assistant-answer-text{white-space:pre-line}
 .assistant-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .assistant-actions button{border:1px solid rgba(147,170,95,.5);background:rgba(147,170,95,.12);color:var(--fg);border-radius:99px;padding:7px 11px;font:500 11.5px var(--mono);cursor:pointer}
@@ -498,7 +502,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
       <div class="carta-tools">          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
             <form class="assistant-form" id="assistant-form">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-              <input id="assistant-input" type="text" placeholder="¿Qué te gustaría comer hoy?" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
+              <input id="assistant-input" type="text" placeholder="Preguntale a Aquiles…" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
               <button id="assistant-submit" type="submit" aria-label="Enviar pregunta">→</button>
             </form>
             <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas">
@@ -788,11 +792,11 @@ var TOP = [];
       {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://nuevodiarioweb.com.ar/galeria/fotos/2026/03/23/l_1774317388.png'}
      ]},
     {key:'almuerzo',title:'Almuerzo',subtitle:'Platos principales, tartas y pastas',
-     categories:['Entradas','Ensaladas','Tartas','Sandwiches y tostados','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas','Tablas y picadas'],
+     categories:['Entradas','Ensaladas','Tartas','Sandwiches y tostados','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas','Tablas y picadas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
      highlights:[
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://cdn.thefork.com/tf-lab/image/upload/w_500%2Ch_500%2Cc_fill%2Cq_auto%2Cf_jpg/restaurant/ea1fe211-69f1-4696-b6e7-63ac08542ad1/b1dcef80-0747-4cc7-8f9a-ad204727fb92.jpg'},
       {id:'tarta-verdura',cap:'Algo más liviano',name:'Tarta de verdura',img:'https://dojiw2m9tvv09.cloudfront.net/87614/product/F_pastel-de-acelga-delitaller9330.jpg?46=&t=1779603517'},
-      {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://rs-menus-api.roocdn.com/images/2237b741-b33a-461c-912f-48adf482ac64/image.jpeg'}
+      {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&fm=webp&q=65&w=640'}
      ]},
     {key:'merienda',title:'Merienda',subtitle:'Café, tostadas y pastelería',
      categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados','Tentaciones','Tentaciones heladas'],
@@ -802,7 +806,7 @@ var TOP = [];
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://afar.brightspotcdn.com/dims4/default/543786e/2147483647/strip/true/crop/728x500%2B36%2B0/resize/660x453%21/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com/brightspot/c2/4c/ad35807a47d9f2daba8392a850aa/original-17-fredo-20fresas-3.jpg'}
      ]},
     {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
-     categories:['Entradas','Tablas y picadas','Ensaladas','Pizzas','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Milanesas y supremas','Sandwiches y hamburguesas','Platos veggies','Platos celíacos','Menú infantil','Tartas'],
+     categories:['Entradas','Tablas y picadas','Ensaladas','Pizzas','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Milanesas y supremas','Sandwiches y hamburguesas','Platos veggies','Platos celíacos','Menú infantil','Tartas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
      highlights:[
       {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://i.pinimg.com/originals/eb/9d/7a/eb9d7a7192de5a873f57303deaba7481.jpg'},
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza',img:'https://prcdn.freetls.fastly.net/release_image/102173/16/102173-16-e645b5fc2b144fc59c8c02d6d07c3798-3000x2000.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400'},
@@ -816,9 +820,8 @@ var TOP = [];
       {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
      ]}
   ];
-  var previewHour=null;
   function currentDaypart(){
-    var h=previewHour===null?baHour():previewHour;
+    var h=baHour();
     if(h===null){var n=new Date();h=n.getHours()+n.getMinutes()/60}
     if(h>=7&&h<11)return DAYPARTS[0];
     if(h>=11&&h<15)return DAYPARTS[1];
@@ -837,18 +840,12 @@ var TOP = [];
     {cat:'Entradas',title:'Empanadas',ids:['emp-carne','emp-pollo','emp-jq','emp-humita','emp-champignon','emp-cebolla','emp-carne-muzz'],label:function(i){return i.name.replace(/^Empanada de /,'')}}
   ];
 
-  var fullMenuOpen=false;
-  function menuTestControl(){
-    return '<div class="menu-test"><button type="button" class="menu-test-trigger" data-test-toggle>probar horario</button><div class="menu-test-options" data-test-options hidden><button type="button" data-test-hour="8">Desayuno</button><button type="button" data-test-hour="12">Almuerzo</button><button type="button" data-test-hour="17">Merienda</button><button type="button" data-test-hour="21">Cena</button><button type="button" data-test-hour="3">Toda la carta</button><button type="button" data-test-reset>Hora real</button></div></div>';
-  }
   function renderMenu(){
     var q=norm(searchTerm),html='',moment=currentDaypart(),groups;
-    if(!q&&!fullMenuOpen){
+    if(!q){
       groups=MENU_GROUPS.map(function(g){return {number:g.number,name:g.name,sub:g.sub,cats:moment.key==='todo'?g.cats:g.cats.filter(function(cat){return moment.categories.indexOf(cat)>-1})}}).filter(function(g){return g.cats.length>0});
-      html+='<div class="menu-mode"><div><span>Ahora</span><b>'+moment.title+'</b><small>'+moment.subtitle+'</small></div>'+(moment.key==='todo'?'':'<button type="button" data-menu-full>Ver carta completa</button>')+menuTestControl()+'</div>';
     }else{
       groups=MENU_GROUPS.slice();
-      if(!q)html+='<div class="menu-mode"><div><span>Menú completo</span><b>Toda la carta</b><small>Explorá todas las categorías de Aquiles</small></div><button type="button" data-menu-full>Volver a '+moment.title.toLowerCase()+'</button>'+menuTestControl()+'</div>';
     }
     var openedSearchGroup=false;
     groups.forEach(function(group){
@@ -947,14 +944,6 @@ var TOP = [];
     if(pickerVariant){var picker=pickerVariant.closest('[data-staged-picker]'),item=ALL[pickerVariant.getAttribute('data-picker-variant')];if(!item)return;cart[item.id]=Math.min(20,(cart[item.id]||0)+Number(picker.getAttribute('data-qty')||1));save();renderTicket();picker.querySelector('[data-picker-flow]').hidden=true;picker.querySelector('[data-picker-start]').hidden=false;picker.querySelector('[data-picker-start] small').textContent='Sumado: '+picker.getAttribute('data-qty')+' × '+item.name;return}
     var pickerSize=e.target.closest('[data-picker-size]');
     if(pickerSize){var picker=pickerSize.closest('[data-staged-picker]'),flavor=picker.getAttribute('data-flavor'),size=pickerSize.getAttribute('data-picker-size'),ids=picker.getAttribute('data-items').split(','),item=ids.map(function(id){return ALL[id]}).find(function(i){return i&&i.name.replace(/\s+(chica|grande)$/i,'')===flavor&&i.name.toLowerCase().endsWith(size)});if(!item)return;cart[item.id]=Math.min(20,(cart[item.id]||0)+Number(picker.getAttribute('data-qty')||1));save();renderTicket();picker.querySelector('[data-picker-flow]').hidden=true;picker.querySelector('[data-picker-start]').hidden=false;picker.querySelector('[data-picker-start] small').textContent='Sumado: '+picker.getAttribute('data-qty')+' × '+item.name;return}
-    var testToggle=e.target.closest('[data-test-toggle]');
-    if(testToggle){var panel=$('#menu [data-test-options]');panel.hidden=!panel.hidden;return}
-    var testHour=e.target.closest('[data-test-hour]');
-    if(testHour){previewHour=Number(testHour.getAttribute('data-test-hour'));fullMenuOpen=false;renderMomentHighlights();renderMenu();renderAssistantPrompts(false);return}
-    var testReset=e.target.closest('[data-test-reset]');
-    if(testReset){previewHour=null;fullMenuOpen=false;renderMomentHighlights();renderMenu();renderAssistantPrompts(false);return}
-    var full=e.target.closest('[data-menu-full]');
-    if(full){fullMenuOpen=!fullMenuOpen;renderMenu();return}
     var variant=e.target.closest('[data-variant-toggle]');if(variant){var family=variant.parentElement;family.classList.toggle('open');variant.setAttribute('aria-expanded',String(family.classList.contains('open')));return}
     var group=e.target.closest('.menu-collection-head');if(group){var card=group.parentElement,opening=!card.classList.contains('open');Array.prototype.slice.call(document.querySelectorAll('.menu-collection')).forEach(function(other){other.classList.remove('open');var head=other.querySelector('.menu-collection-head');if(head)head.setAttribute('aria-expanded','false')});if(opening){card.classList.add('open');group.setAttribute('aria-expanded','true')}return}
     var title=e.target.closest('.cat.vinos>h3');
@@ -1048,6 +1037,8 @@ var TOP = [];
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v||assistantSending)return;
     if(assistantCount>=4){await assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
+    var input=$('#assistant-input');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
+    var resultBox=$('#assistant-result');if(resultBox){resultBox.hidden=true;resultBox.innerHTML='';}
     assistantSending=true;
     var send=$('#assistant-submit'),result;
     send.disabled=true;send.textContent='…';showThinking();
@@ -1075,7 +1066,9 @@ var TOP = [];
   }
   $('#assistant-form').addEventListener('submit',function(e){
     e.preventDefault();
-    sendAssistant($('#assistant-input').value);
+    var input=$('#assistant-input'),question=input.value;
+    sendAssistant(question);
+    input.focus();
   });
   $('#assistant-suggestions').addEventListener('click',function(e){
     var button=e.target.closest('[data-assistant-prompt]');
@@ -1141,7 +1134,13 @@ var TOP = [];
     var priced=ids.length>0&&ids.every(function(id){return ALL[id]&&ALL[id].price!=null});
     var total=ids.reduce(function(sum,id){var extra=cartExtras[id]&&ALL[cartExtras[id]];return sum+(ALL[id].price+(extra&&extra.price||0))*cart[id]},0);
     $('#tktotal').textContent=priced?money(total):'A confirmar';
-    $$('[data-ctl]').forEach(drawCtl);
+    $('[data-ctl]').forEach(drawCtl);
+    $('[data-row]').forEach(function(row){
+      var id=row.getAttribute('data-row'),qty=cart[id]||0,flag=row.querySelector('.item-added');
+      row.classList.toggle('in-ticket',qty>0);
+      if(qty>0){if(!flag){flag=document.createElement('small');flag.className='item-added';var target=row.querySelector('.t')||row;target.appendChild(flag)}flag.textContent='✓ En tu comanda · '+qty;}
+      else if(flag)flag.remove();
+    });
     $('#dockn').textContent=n;$('#dock').classList.toggle('show',n>0);
     validate();
   }
@@ -1153,18 +1152,17 @@ var TOP = [];
   });
   function setMode(m){
     mode=m;
-    $$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
-    $('#f-name').style.display='block';
-    $('#f-addr').style.display=m==='delivery'?'block':'none';
+    $('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
+    var name=$('#f-name'),addr=$('#f-addr'),where=$('#tkwhere'),sendtxt=$('#sendtxt'),seg=$('#seg'),note=$('#f-note'),total=$('#tktotal'),send=$('#send'),person=$('#in-name');
+    if(name)name.style.display='block';
+    if(addr)addr.style.display=m==='delivery'?'block':'none';
     var map={retiro:'Para retirar',delivery:'Delivery',mesa:'Mesa '+(tableNumber||'')};
-    $('#tkwhere').textContent=map[m]||'En mesa';
-    if(m==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+' · '+($('#in-name').value.trim()||'Sin nombre');
-    $('#sendtxt').textContent='Enviar por WhatsApp';
-    $('#seg').style.display=m==='mesa'?'none':'';
-    $('#f-addr').style.display=m==='delivery'?'block':'none';
-    $('#f-note').style.display=m==='mesa'?'none':'';
-    $('#tktotal').parentElement.style.display=m==='mesa'?'none':'';
-    $('#send').style.display=m==='mesa'?'none':'';
+    if(where)where.textContent=m==='mesa'?'Mesa '+(tableNumber||'')+' · '+((person&&person.value.trim())||'Sin nombre'):(map[m]||'En mesa');
+    if(sendtxt)sendtxt.textContent='Enviar por WhatsApp';
+    if(seg)seg.style.display=m==='mesa'?'none':'';
+    if(note)note.style.display=m==='mesa'?'none':'';
+    if(total&&total.parentElement)total.parentElement.style.display=m==='mesa'?'none':'';
+    if(send)send.style.display=m==='mesa'?'none':'';
     validate()
   }
   function validate(){
@@ -1183,11 +1181,13 @@ var TOP = [];
   /* ---------- eventos ---------- */
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-add]'),dc=e.target.closest('[data-dec]'),md=e.target.closest('#seg [data-mode]');
-    if(a){var id=a.getAttribute('data-add');cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();if(innerWidth>1020&&!document.querySelector('.tk-items li'))return;pulse()}
+    if(a){var id=a.getAttribute('data-add');cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();showCartFeedback(ALL[id]?ALL[id].name:'Producto');if(innerWidth>1020&&!document.querySelector('.tk-items li'))return;pulse()}
     else if(dc){var id2=dc.getAttribute('data-dec');cart[id2]=(cart[id2]||0)-1;if(cart[id2]<=0){delete cart[id2];delete cartExtras[id2]}save();renderTicket()}
     else if(md){setMode(md.getAttribute('data-mode'))}
   });
-  function pulse(){var t=$('#tk');t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)'}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
+  var cartFeedback=document.createElement('div');cartFeedback.id='cart-feedback';cartFeedback.setAttribute('role','status');cartFeedback.setAttribute('aria-live','polite');document.body.appendChild(cartFeedback);var cartFeedbackTimer;
+  function showCartFeedback(name){cartFeedback.textContent='✓ '+name+' · agregado a tu comanda';cartFeedback.classList.add('show');clearTimeout(cartFeedbackTimer);cartFeedbackTimer=setTimeout(function(){cartFeedback.classList.remove('show')},2200)}
+  function pulse(){var t=$('#tk');if(t)t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
   ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',function(){validate();if(mode==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+' · '+($('#in-name').value.trim()||'Sin nombre')})});
 
   /* ---------- enviar por WhatsApp ---------- */
