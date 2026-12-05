@@ -14,6 +14,7 @@
 - Sugerencias del asistente: no se vuelven a animar al subir y bajar en el iPhone.
 - Carta: "De la cocina" pasa a "Carnes y pollo"; "Veggie" y "Sin TACC" en una sección; "Hamburguesas y lomitos". A la merienda, desayunos y meriendas más arriba.
 - IA: entiende plurales ("hamburguesas", "guarniciones") y si la pregunta nombra varias cosas le pasa al modelo hasta 3 de cada una (12 en total).
+- IA: respuesta con más margen (antes, una pregunta con varias cosas se cortaba y daba "No pude preparar una respuesta") y hasta 6 productos sugeridos.
 - QA: 96 pruebas.
 
 ## 2026-12-05 · Mesas con código, portada nueva y asistente con bloques de la carta
