@@ -353,6 +353,69 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 }
 
 </style></noscript>
+
+<style id="aquiles-daypart-updates">
+.head{max-width:920px}
+.head .carta-tools{width:min(100%,760px);margin:22px 0 0}
+.assistant{padding:13px 15px}
+.assistant-form{min-width:0}
+.assistant-form input{min-width:0}
+.assistant-form input::placeholder{font-size:14px}
+.assistant-suggestions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;height:38px;overflow:hidden}
+.assistant-suggestions button{display:block;width:100%;min-width:0;min-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assistant-suggestions.is-leaving button{opacity:0;transform:translateY(-8px);transition:opacity .19s ease,transform .19s ease}
+.assistant-suggestions.is-entering button{animation:assistant-chip-in .34s ease both;animation-delay:calc(var(--chip-index)*38ms)}
+@keyframes assistant-chip-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.moment-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin:0 0 15px;color:var(--mut)}
+.moment-label span{font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.moment-label b{font:500 24px/1 var(--serif);color:var(--fg)}
+.moment-label small{font:11px var(--sans);color:var(--mut)}
+#top3 .pick .ph img{animation:aquiles-pan-left 34s ease-in-out infinite alternate;transform-origin:center;will-change:transform}
+@keyframes aquiles-pan-left{from{transform:translate3d(2.2%,0,0) scale(1.12)}to{transform:translate3d(-2.2%,0,0) scale(1.12)}}
+.menu-mode{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.menu-mode>div{display:grid;gap:3px;min-width:0}
+.menu-mode span{font:500 9px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.menu-mode b{font:500 20px/1.1 var(--serif);color:var(--fg)}
+.menu-mode small{font:11px/1.4 var(--sans);color:var(--mut)}
+.menu-mode button{flex:none;border:1px solid rgba(238,106,56,.45);border-radius:99px;padding:9px 13px;color:var(--fg);font:500 10px var(--mono);white-space:nowrap}
+.variant-product{padding:13px 0 15px;border-bottom:1px solid var(--line)}
+.variant-product-copy h4{margin:0;font:500 15px/1.3 var(--sans);color:var(--fg)}
+.variant-product-copy p{margin-top:4px;font:11.5px/1.45 var(--sans);color:var(--mut);max-width:38rem}
+.variant-product .variant-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.variant-product .variant-options button{min-height:34px}
+.pizza-builder{padding:15px 0;border-bottom:1px solid var(--line)}
+.pizza-fields{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px}
+.pizza-fields label{display:grid;gap:6px;font:500 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pizza-fields select{width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--fg);font:500 12px var(--sans)}
+.pizza-choice-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.pizza-choice-foot b{font:500 15px var(--mono);color:var(--fg)}
+.pizza-choice-foot .btn{min-height:39px;padding:0 13px;font-size:10px}
+.pizza-choice-foot button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:560px){
+ .head{max-width:100%}
+ .head .carta-tools{margin-top:18px}
+ .assistant{padding:10px}
+ .assistant-form{gap:8px}
+ .assistant-form input{font-size:14px;padding:8px 0}
+ .assistant-suggestions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;height:36px}
+ .assistant-suggestions button{padding:7px 4px;font-size:10px;min-height:34px}
+ .moment-label b{font-size:22px}
+ .top3{gap:8px;margin-bottom:32px}
+ .pick .cap{left:9px;right:9px;bottom:9px;gap:6px}
+ .pick h3{font-size:clamp(16px,4.3vw,21px)}
+ .pick small{font-size:8px;letter-spacing:.08em}
+ .pick .round{width:34px;height:34px}
+ .pizza-fields{grid-template-columns:1fr 1fr;gap:7px}
+ .pizza-choice-foot .btn{font-size:9px;padding:0 10px}
+ .menu-mode{align-items:flex-start;flex-direction:column;gap:10px}
+ .menu-mode button{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ #top3 .pick .ph img,.assistant-suggestions.is-entering button{animation:none!important}
+ #top3 .pick .ph img{transform:none!important}
+ .assistant-suggestions.is-leaving button{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -403,15 +466,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
     <div class="head rv">
       <span class="kick">[ 01 ] La carta</span>
       <h2>Elegí lo que <em>se te antoje.</em></h2>
-      <p class="sub">Tocá los platos y tu comanda se arma sola. Al final, se abre WhatsApp con el pedido listo para el restaurante.</p>
-    </div>
-
-    <div class="carta-grid">
-      <div>
-        <div class="top3 rv" id="top3"></div>
-        
-        <div class="carta-tools rv">
-          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
+      <div class="carta-tools">          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
             <form class="assistant-form" id="assistant-form">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
               <input id="assistant-input" type="text" placeholder="¿Qué te gustaría comer hoy?" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
@@ -425,8 +480,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
               <button type="button" data-assistant-prompt="¿Qué postres tienen?">Postres</button>
             </div>
             <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
-          </section>
-        </div>
+          </section></div>
+    </div>
+
+    <div class="carta-grid">
+      <div>
+        <div class="moment-label" id="moment-label"></div><div class="top3 rv" id="top3"></div>
+        
         <div id="menu" class="rv"></div>
         <p class="note-p">Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.</p>
       </div>
@@ -507,11 +567,7 @@ var CONFIG = {
 };
 /* Carta: price en pesos (número) o null si todavía no se cargó. Si todos los platos de un pedido tienen precio, la comanda suma el total. */
 var MENU = [{"cat":"Cafetería","items":[{"id":"cafe","name":"Café","price":3000,"desc":"","tag":""},{"id":"cafe-doble","name":"Café doble","price":4000,"desc":"","tag":""},{"id":"cafe-leche","name":"Café con leche","price":3500,"desc":"","tag":""},{"id":"lagrima","name":"Lágrima","price":3500,"desc":"","tag":""},{"id":"lagrima-doble","name":"Lágrima doble","price":4000,"desc":"","tag":""},{"id":"americano","name":"Americano","price":3500,"desc":"","tag":""},{"id":"capuccino","name":"Capuccino","price":4500,"desc":"","tag":""},{"id":"adicional-crema","name":"Adicional de crema","price":1600,"desc":"","tag":""},{"id":"submarino","name":"Submarino","price":5000,"desc":"","tag":""},{"id":"te-mate","name":"Té o mate cocido","price":2500,"desc":"","tag":""},{"id":"te-leche","name":"Té o mate cocido con leche","price":2500,"desc":"","tag":""},{"id":"chocolatada","name":"Chocolatada","price":4500,"desc":"","tag":""},{"id":"cafe-bombon","name":"Café Bombón","price":6000,"desc":"Café, leche condensada y chocolate rallado.","tag":""},{"id":"cafe-nut","name":"Café Nut","price":6000,"desc":"Base de Nutella, capuccino, crema y chocolate rallado.","tag":""},{"id":"cafe-irlandes","name":"Café Irlandés","price":6000,"desc":"Café, whisky, crema, canela y azúcar negra.","tag":""},{"id":"cafe-monaco","name":"Café Mónaco","price":6000,"desc":"Café, Baileys, crema y chocolate rallado.","tag":""}]},{"cat":"Licuados y batidos","items":[{"id":"frappuccino","name":"Frappuccino","price":6500,"desc":"Café, helado, crema y chocolate.","tag":""},{"id":"milkshake-chocolate","name":"Milkshake de chocolate","price":6500,"desc":"","tag":""},{"id":"milkshake-ddl","name":"Milkshake de dulce de leche","price":6500,"desc":"","tag":""},{"id":"milkshake-americana","name":"Milkshake de americana","price":6500,"desc":"","tag":""},{"id":"milkshake-frutilla","name":"Milkshake de frutilla","price":6500,"desc":"","tag":""},{"id":"licuado-agua","name":"Licuado al agua","price":6500,"desc":"Sabores: frutilla, banana o durazno.","tag":""},{"id":"licuado-leche","name":"Licuado con leche","price":6500,"desc":"Sabores: frutilla, banana o durazno.","tag":""},{"id":"exprimido","name":"Exprimido de naranja","price":6500,"desc":"","tag":""},{"id":"limonada","name":"Limonada con menta y jengibre","price":6500,"desc":"Opción frozen.","tag":""}]},{"cat":"Pastelería","items":[{"id":"medialunas","name":"Medialunas","price":2200,"desc":"","tag":""},{"id":"medialunas-jq","name":"Medialunas con jamón y queso","price":3700,"desc":"","tag":""},{"id":"brownie-cuadrado","name":"Cuadrado de brownie","price":4500,"desc":"","tag":""},{"id":"canasta-tostadas","name":"Canasta de tostadas","price":3000,"desc":"Con queso untable y mermeladas.","tag":""},{"id":"huevos-revueltos","name":"Huevos revueltos","price":4000,"desc":"","tag":""},{"id":"huevos-espinaca","name":"Huevos revueltos con espinaca","price":5000,"desc":"","tag":""},{"id":"avocado-toast","name":"Avocado Toast","price":6000,"desc":"","tag":""},{"id":"torta-patagonica","name":"Torta Patagónica","price":6500,"desc":"Brownie, crema, dulce de leche y frutos rojos.","tag":""},{"id":"torta-brownie","name":"Torta Brownie","price":6500,"desc":"Brownie, dulce de leche y merengue.","tag":""},{"id":"cheesecake","name":"Cheesecake","price":6500,"desc":"Variedades: frutos rojos, Oreo o maracuyá.","tag":""},{"id":"lemon-pie","name":"Lemon pie","price":6500,"desc":"Limón.","tag":""},{"id":"key-lime","name":"Key Lime","price":6500,"desc":"Lima.","tag":""},{"id":"chocotorta","name":"Chocotorta","price":6500,"desc":"","tag":""},{"id":"mousse","name":"Mousse de chocolate","price":6500,"desc":"","tag":""},{"id":"crumble","name":"Crumble de manzana","price":6500,"desc":"","tag":""}]},{"cat":"Desayunos y meriendas","items":[{"id":"desayuno-continental","name":"Continental","price":11000,"desc":"Café con leche o infusión, dos medialunas y copa de exprimido.","tag":""},{"id":"desayuno-tradicional","name":"Tradicional","price":10000,"desc":"Café con leche o infusión, tostadas con mermeladas y queso crema, copa de exprimido.","tag":""},{"id":"desayuno-natural","name":"Natural","price":11000,"desc":"Café con leche o infusión, frutas de estación con dip de frutos secos y copa de exprimido.","tag":""},{"id":"desayuno-roldan","name":"Roldán","price":10000,"desc":"Café con leche o infusión y Avocado Toast.","tag":""},{"id":"desayuno-americano","name":"Americano","price":13000,"desc":"Café con leche o infusión, huevos revueltos con panceta crocante y tostada, copa de exprimido.","tag":""},{"id":"desayuno-tentacion","name":"Tentación","price":13000,"desc":"Café con leche o infusión, torta a elección y copa de exprimido.","tag":""},{"id":"desayuno-aquiles","name":"Aquiles","price":13000,"desc":"Licuado o exprimido con dos medialunas de jamón y queso.","tag":""}]},{"cat":"Sandwiches y tostados","items":[{"id":"sandwich-jamon","name":"Jamón cocido o queso","price":7000,"desc":"Pan a elección: figaza, árabe, francés o miga.","tag":""},{"id":"sandwich-jq","name":"Jamón cocido y queso","price":8000,"desc":"Pan a elección: figaza, árabe, francés o miga.","tag":""},{"id":"sandwich-qt","name":"Queso y tomate","price":7000,"desc":"Pan a elección: figaza, árabe, francés o miga.","tag":""},{"id":"sandwich-sq","name":"Salame y queso","price":8000,"desc":"Pan a elección: figaza, árabe, francés o miga.","tag":""},{"id":"sandwich-jcq","name":"Jamón crudo y queso","price":12000,"desc":"Pan a elección: figaza, árabe, francés o miga.","tag":""},{"id":"sandwich-aquiles","name":"Aquiles","price":9000,"desc":"Jamón, queso y huevo rallado. Pan a elección.","tag":""}]},{"cat":"Entradas","items":[{"id":"croquetas-osobuco","name":"Croquetas de osobuco braseado","price":11000,"desc":"Con corazón de muzzarella y salsa ranchera.","tag":""},{"id":"bunuelos","name":"Buñuelos de espinaca","price":10000,"desc":"Con alioli.","tag":""},{"id":"milanesas-muzzarella","name":"Milanesas de muzzarella","price":12000,"desc":"","tag":""},{"id":"tequenos","name":"Tequeños","price":11000,"desc":"Con alioli o BBQ.","tag":""},{"id":"rabas","name":"Rabas","price":25000,"desc":"","tag":""},{"id":"aros-cebolla","name":"Aros de cebolla rebozados","price":10000,"desc":"","tag":""},{"id":"langostinos","name":"Langostinos empanados","price":23000,"desc":"Con salsa tártara.","tag":""},{"id":"gambas","name":"Gambas al ajillo","price":23000,"desc":"Con papas españolas.","tag":""},{"id":"provoleta","name":"Provoleta","price":13000,"desc":"","tag":""},{"id":"provoleta-rucula","name":"Provoleta con rúcula","price":15000,"desc":"Tomates secos y cebolla caramelizada.","tag":""},{"id":"provoleta-peras","name":"Provoleta con rúcula y peras","price":15000,"desc":"Peras grilladas y pimientos asados.","tag":""},{"id":"mollejitas","name":"Mollejitas a la crema de verdeo","price":23000,"desc":"","tag":""},{"id":"papas-guerreras","name":"Papas Guerreras","price":13000,"desc":"Muzzarella, cheddar, cebolla morada, bacon y huevos revueltos.","tag":""},{"id":"papas-cheddar","name":"Papas con cheddar","price":13000,"desc":"Cheddar, bacon y verdeo.","tag":""},{"id":"papas-aquiles","name":"Papas Aquiles","price":13000,"desc":"Salsa cuatro quesos y panceta.","tag":""},{"id":"emp-carne","name":"Empanada de carne cortada a cuchillo","price":1800,"desc":"","tag":""},{"id":"emp-pollo","name":"Empanada de pollo","price":1800,"desc":"","tag":""},{"id":"emp-jq","name":"Empanada de jamón y queso","price":2000,"desc":"","tag":""},{"id":"emp-humita","name":"Empanada de humita","price":2000,"desc":"","tag":""},{"id":"emp-champignon","name":"Empanada de champignon y muzzarella","price":2500,"desc":"","tag":""},{"id":"emp-cebolla","name":"Empanada de cebolla caramelizada, panceta y muzzarella","price":2500,"desc":"","tag":""},{"id":"emp-carne-muzz","name":"Empanada de carne cortada a cuchillo y muzzarella","price":2500,"desc":"","tag":""}]},{"cat":"Ensaladas","items":[{"id":"caesar","name":"Ensalada Caesar","price":16000,"desc":"","tag":""},{"id":"ensalada-atun","name":"Ensalada de atún","price":16000,"desc":"Hojas verdes, atún, olivas, cherrys, cebolla morada y cubos de queso.","tag":""},{"id":"ensalada-luxury","name":"Ensalada Lo’uxury","price":24000,"desc":"Rúcula, salmón ahumado, queso brie, cebolla caramelizada, palta, sésamo y aderezo de maracuyá.","tag":""},{"id":"ensalada-aquiles","name":"Ensalada Aquiles","price":16000,"desc":"Hojas verdes, tomate, jamón y queso, pollo rebozado, ananá dorada y aderezo de limón.","tag":""},{"id":"capresse","name":"Ensalada Capresse","price":16000,"desc":"","tag":""},{"id":"rucula-parmesano","name":"Ensalada de rúcula y parmesano","price":13000,"desc":"","tag":""},{"id":"mixta","name":"Ensalada mixta","price":12000,"desc":"","tag":""},{"id":"adicional-simple","name":"Adicionales simples","price":4000,"desc":"Lechuga, tomate, cebolla, zanahoria, huevo, papa, arroz, remolacha o arvejas.","tag":""},{"id":"adicional-especial","name":"Adicionales especiales","price":5000,"desc":"Atún, cherrys, jamón, queso, frutos secos, champignon, roquefort, palmitos o palta.","tag":""}]},{"cat":"Tortillas y omelettes","items":[{"id":"tortilla-papa","name":"Tortilla de papa","price":11000,"desc":"","tag":""},{"id":"tortilla-acelga","name":"Tortilla de acelga","price":11000,"desc":"","tag":""},{"id":"tortilla-espanola","name":"Tortilla española","price":13000,"desc":"","tag":""},{"id":"omelette-jq","name":"Omelette de jamón y queso","price":12000,"desc":"","tag":""},{"id":"omelette-napolitano","name":"Omelette napolitano","price":12000,"desc":"","tag":""},{"id":"omelette-4quesos","name":"Omelette cuatro quesos","price":12000,"desc":"","tag":""},{"id":"omelette-champignon","name":"Omelette de champignon y cebolla caramelizada","price":12000,"desc":"","tag":""}]},{"cat":"Tartas","items":[{"id":"tarta-jq","name":"Tarta de jamón y queso","price":12000,"desc":"","tag":""},{"id":"tarta-verdura","name":"Tarta de verdura","price":12000,"desc":"","tag":""},{"id":"tarta-calabaza","name":"Tarta de calabaza, puerros, choclo y queso","price":12000,"desc":"","tag":""}]},{"cat":"Pizzas","items":[{"id":"pizza-muzzarella-ch","name":"Muzzarella chica","price":13000,"desc":"","tag":""},{"id":"pizza-napolitana-ch","name":"Napolitana chica","price":13000,"desc":"","tag":""},{"id":"pizza-fugazzeta-ch","name":"Fugazzeta chica","price":13000,"desc":"","tag":""},{"id":"pizza-calabresa-ch","name":"Calabresa chica","price":17000,"desc":"","tag":""},{"id":"pizza-rucula-ch","name":"Rúcula, tomates secos y parmesano chica","price":17000,"desc":"","tag":""},{"id":"pizza-jamon-ch","name":"Jamón y morrón chica","price":17000,"desc":"","tag":""},{"id":"pizza-muzzarella-gr","name":"Muzzarella grande","price":25000,"desc":"","tag":""},{"id":"pizza-napolitana-gr","name":"Napolitana grande","price":25000,"desc":"","tag":""},{"id":"pizza-fugazzeta-gr","name":"Fugazzeta grande","price":25000,"desc":"","tag":""},{"id":"pizza-calabresa-gr","name":"Calabresa grande","price":30000,"desc":"","tag":""},{"id":"pizza-rucula-gr","name":"Rúcula, tomates secos y parmesano grande","price":30000,"desc":"","tag":""},{"id":"pizza-jamon-gr","name":"Jamón y morrón grande","price":30000,"desc":"","tag":""}]},{"cat":"Tablas y picadas","items":[{"id":"tabla-milanesas","name":"Tabla mix de milanesas","price":40000,"desc":"Milanesas premium de peceto: napolitana, capresse, cheddar y cebolla caramelizada, a caballo, fugazzeta y cuatro quesos.","tag":""},{"id":"picada","name":"Gran Picada Román","price":35000,"desc":"Jamón cocido, jamón crudo, salame, variedad de quesos, aceitunas y snacks.","tag":""},{"id":"tabla-aquiles","name":"Tabla Aquiles","price":40000,"desc":"Rabas, aros de cebolla, milanesitas de muzzarella, fingers de pollo y papas Aquiles.","tag":""},{"id":"adicional-tabla-simple","name":"Adicionales simples","price":5500,"desc":"Jamón, queso, salame o aceitunas.","tag":""},{"id":"adicional-tabla-especial","name":"Adicionales especiales","price":7500,"desc":"Jamón crudo, roquefort, queso brie o salamín.","tag":""}]},{"cat":"Sandwiches y hamburguesas","items":[{"id":"mila-solo","name":"Milanesa o suprema sola","price":8500,"desc":"Todos los sándwiches van acompañados de papas fritas.","tag":""},{"id":"mila-completa","name":"Milanesa o suprema completa","price":13000,"desc":"Jamón y queso, lechuga y tomate.","tag":""},{"id":"mila-aquiles","name":"Milanesa o suprema Aquiles","price":15000,"desc":"Panceta, queso, lechuga, tomate, huevo y aros de cebolla.","tag":""},{"id":"lomito-solo","name":"Lomito solo","price":12000,"desc":"Acompañado de papas fritas.","tag":""},{"id":"lomito-completo","name":"Lomito completo","price":14000,"desc":"Jamón y queso, lechuga y tomate.","tag":""},{"id":"lomito-aquiles","name":"Lomito Aquiles","price":16000,"desc":"Panceta, queso, lechuga, tomate, huevo y aros de cebolla.","tag":""},{"id":"hamburguesa-aquiles","name":"Gran Hamburguesa Aquiles","price":17000,"desc":"Dos medallones premium, cebolla smaheada, doble cheddar y pan brioche con papas sazonadas.","tag":""},{"id":"hamburguesa-ranch","name":"Hamburguesa Ranch","price":17000,"desc":"Dos medallones premium, huevo a la plancha, muzzarella, cebolla morada, lechuga, tomate y aderezo ranch en pan brioche con papas sazonadas.","tag":""},{"id":"hamburguesa-americana","name":"Hamburguesa Americana","price":17000,"desc":"Dos medallones premium, doble cheddar y bacon en pan brioche con papas sazonadas.","tag":""}]},{"cat":"Milanesas y supremas","items":[{"id":"milanesa-guarnicion","name":"Milanesa con guarnición","price":13000,"desc":"A elección: ternera o suprema.","tag":""},{"id":"milanesa-napolitana","name":"Napolitana con guarnición","price":18000,"desc":"A elección: ternera o suprema.","tag":""},{"id":"milanesa-florentina","name":"Florentina con guarnición","price":19900,"desc":"A elección: ternera o suprema.","tag":""},{"id":"milanesa-suiza","name":"A la suiza","price":19900,"desc":"Con papas noisette, salsa blanca y queso gratinado. Ternera o suprema.","tag":""},{"id":"milanesa-maryland","name":"A la Maryland","price":19900,"desc":"Con papas fritas a caballo, crema de choclo, banana rebozada, panceta, morrón y arvejas. Ternera o suprema.","tag":""},{"id":"milanesa-americana","name":"Americana con fritas","price":19900,"desc":"Cheddar, bacon y cebolla caramelizada. Ternera o suprema.","tag":""}]},{"cat":"Especialidades · Ternera","items":[{"id":"entrana-verdeo","name":"Entraña a la crema de verdeo","price":29000,"desc":"Con arroz pilaf.","tag":""},{"id":"mila-entrana","name":"Milanesa de entraña","price":29000,"desc":"Con cebolla caramelizada y puré de batatas con ciboulette.","tag":""},{"id":"lomo-champignon","name":"Lomo al champignon","price":26000,"desc":"Con papas noisette.","tag":""},{"id":"lomo-pimienta","name":"Lomo a la pimienta","price":26000,"desc":"Con papas a la crema.","tag":""},{"id":"lomo-strogonoff","name":"Lomo strogonoff","price":26000,"desc":"Con puré mixto.","tag":""},{"id":"matambre-pizza","name":"Matambre a la pizza","price":22000,"desc":"Con papas españolas.","tag":""},{"id":"brochette-lomo","name":"Brochette de lomo y vegetales","price":26000,"desc":"Con salsa ranchera y papas o ensalada.","tag":""}]},{"cat":"Especialidades · Cerdo","items":[{"id":"matambrito","name":"Matambrito de cerdo","price":26000,"desc":"En mostaza y miel con papas rústicas.","tag":""},{"id":"bondiola-mostaza","name":"Bondiola a la mostaza","price":26000,"desc":"Con papas rejilla.","tag":""},{"id":"bondiola-verdeo","name":"Bondiola al verdeo","price":26000,"desc":"Con papas rejilla.","tag":""},{"id":"bondiola-pimienta","name":"Bondiola a la pimienta","price":26000,"desc":"Con papas rejilla.","tag":""},{"id":"costillitas-riojana","name":"Costillitas de cerdo a la riojana","price":22000,"desc":"Con morrón, arvejas, panceta, papas españolas y huevos fritos.","tag":""},{"id":"brochette-cerdo","name":"Brochette de cerdo y vegetales","price":24000,"desc":"Con crema de finas hierbas y papas o ensalada.","tag":""}]},{"cat":"Especialidades · Pollo","items":[{"id":"pollo-provenzal","name":"Pollo grillé a la provenzal","price":22000,"desc":"Con puré mixto.","tag":""},{"id":"pollo-verdeo","name":"Pollo a la crema de verdeo","price":22000,"desc":"Con papas españolas.","tag":""},{"id":"pollo-champignon","name":"Pollo al champignon","price":22000,"desc":"Con papas españolas.","tag":""},{"id":"brochette-pollo","name":"Brochette de pollo y vegetales","price":22000,"desc":"Con crema de ciboulette y papas o ensalada.","tag":""}]},{"cat":"Pescados y mariscos","items":[{"id":"risotto-salmon","name":"Risotto de rúcula con crema de salmón ahumado","price":29000,"desc":"","tag":""},{"id":"risotto-mariscos","name":"Risotto de mariscos","price":29000,"desc":"","tag":""},{"id":"salmon-grille","name":"Salmón rosado grillé","price":29000,"desc":"Con papas a la crema.","tag":""},{"id":"salmon-4quesos","name":"Salmón rosado a los cuatro quesos","price":29000,"desc":"Con ensalada de rúcula, parmesano y tomates secos.","tag":""},{"id":"salmon-caesar","name":"Salmón rosado grillé","price":29000,"desc":"Con verdes, crouttons, parmesano y aderezo Caesar.","tag":""},{"id":"trucha","name":"Trucha a la manteca negra","price":29000,"desc":"Con arroz pilaf.","tag":""},{"id":"merluza-roquefort","name":"Filet de merluza con salsa roquefort","price":22000,"desc":"Con papas naturales.","tag":""},{"id":"merluza","name":"Filet de merluza","price":20000,"desc":"Con papas naturales.","tag":""}]},{"cat":"Pastas","items":[{"id":"spaghetti","name":"Spaghettis","price":8800,"desc":"","tag":""},{"id":"noquis","name":"Ñoquis","price":8800,"desc":"","tag":""},{"id":"ravioles","name":"Ravioles","price":11000,"desc":"Variedades: verdura, jamón y ricota o calabaza.","tag":""},{"id":"canelones","name":"Canelones de verdura","price":11000,"desc":"","tag":""},{"id":"sorrentinos","name":"Sorrentinos de jamón y queso","price":11000,"desc":"","tag":""},{"id":"salsa-4quesos","name":"Salsa cuatro quesos","price":6000,"desc":"","tag":""},{"id":"salsa-fileto","name":"Salsa fileto","price":6000,"desc":"","tag":""},{"id":"salsa-crema","name":"Salsa crema","price":6000,"desc":"","tag":""},{"id":"salsa-finas-hierbas","name":"Salsa crema finas hierbas","price":6000,"desc":"","tag":""},{"id":"salsa-blanca","name":"Salsa blanca","price":6000,"desc":"","tag":""},{"id":"salsa-rosa","name":"Salsa rosa","price":7000,"desc":"","tag":""},{"id":"salsa-bolognesa","name":"Salsa bolognesa","price":7000,"desc":"","tag":""},{"id":"salsa-parissien","name":"Salsa Parissien","price":7000,"desc":"Jamón, pollo, champignon y salsa blanca.","tag":""},{"id":"salsa-scarparo","name":"Salsa Scarparo","price":7000,"desc":"Jamón, verdeo, vino blanco, crema y fileto.","tag":""},{"id":"ravioles-trucha","name":"Ravioles de trucha ahumada","price":26000,"desc":"Con crema de champagne.","tag":""},{"id":"tallarines-nero","name":"Tallarines nero di sepia","price":26000,"desc":"Con crema de camarones.","tag":""},{"id":"ravioles-cordero","name":"Ravioles de cordero","price":26000,"desc":"En crema de ciboulette.","tag":""},{"id":"ravioles-osobuco","name":"Ravioles de osobuco braseado","price":26000,"desc":"Con crema de hongos y finas hierbas.","tag":""}]},{"cat":"Brasas · Parrilladas","items":[{"id":"parrillada-completa","name":"Parrillada completa para 4","price":72000,"desc":"Asado, vacío, pollo, chinchulines, riñón, chorizo y morcilla. Con papas fritas o ensalada.","tag":""},{"id":"media-parrillada","name":"Media parrillada para 2","price":60000,"desc":"Asado, vacío, pollo, chinchulines, riñón, chorizo y morcilla.","tag":""},{"id":"parrillada-brochette","name":"Parrillada brochette para 2","price":55000,"desc":"Lomo, pollo y cerdo con verduras grilladas.","tag":""},{"id":"parrillada-criolla","name":"Parrillada criolla para 2","price":70000,"desc":"Entraña, vacío y asado.","tag":""}]},{"cat":"Brasas · Cortes","items":[{"id":"bife","name":"Bife de chorizo","price":22000,"desc":"","tag":""},{"id":"medio-bife","name":"Medio bife de chorizo","price":16000,"desc":"","tag":""},{"id":"corte-lomo","name":"Lomo","price":22000,"desc":"","tag":""},{"id":"asado-tira","name":"Asado de tira","price":19000,"desc":"","tag":""},{"id":"vacio","name":"Vacío","price":29000,"desc":"","tag":""},{"id":"entrana","name":"Entraña","price":29000,"desc":"","tag":""},{"id":"pollo-cuarto","name":"1/4 pollo","price":8000,"desc":"","tag":""},{"id":"costillitas-cerdo","name":"Costillitas de cerdo (2 unidades)","price":9000,"desc":"","tag":""},{"id":"bondiola-corte","name":"Bondiola","price":13000,"desc":"","tag":""},{"id":"costillar","name":"Costillar de asado al asador","price":33000,"desc":"","tag":""},{"id":"matambre-entero","name":"Matambre entero a la pizza","price":60000,"desc":"Con papas españolas. Para 4 personas.","tag":""},{"id":"cochinillo","name":"Cochinillo horneado","price":null,"desc":"Con dos guarniciones. Para 4 personas. Bajo pedido; consultar precio.","tag":""},{"id":"ribs","name":"Ribs a la barbacoa","price":null,"desc":"","tag":""}]},{"cat":"Brasas · Achuras y guarniciones","items":[{"id":"tabla-achuras","name":"Tabla de achuras","price":33000,"desc":"Chorizo, morcilla, riñón, molleja y chinchulín.","tag":""},{"id":"chorizo","name":"Chorizo","price":4500,"desc":"","tag":""},{"id":"morcilla","name":"Morcilla","price":4500,"desc":"","tag":""},{"id":"rinon","name":"Riñón","price":7500,"desc":"","tag":""},{"id":"molleja","name":"Molleja","price":27000,"desc":"","tag":""},{"id":"chinchulin","name":"Chinchulín","price":7500,"desc":"","tag":""},{"id":"pure","name":"Puré de papas, calabaza o mixto","price":8500,"desc":"","tag":""},{"id":"papas-fritas","name":"Papas fritas","price":8500,"desc":"Bastón, noisette, españolas o rejilla.","tag":""},{"id":"papas-natural","name":"Papas al natural","price":8500,"desc":"","tag":""},{"id":"papas-crema","name":"Papas a la crema","price":8500,"desc":"","tag":""},{"id":"ensalada-verdes","name":"Ensalada de verdes","price":8500,"desc":"Con cherrys y zanahoria.","tag":""},{"id":"arroz-salteado","name":"Arroz salteado","price":8500,"desc":"","tag":""},{"id":"arroz-blanco","name":"Arroz blanco","price":5500,"desc":"","tag":""}]},{"cat":"Platos veggies","items":[{"id":"bruschetta-vegetales","name":"Bruschetta de vegetales gratinados","price":14000,"desc":"Con muzzarella.","tag":""},{"id":"bruschetta-capresse","name":"Bruschetta Capresse","price":14000,"desc":"","tag":""},{"id":"tarta-veggie","name":"Tarta de calabaza, puerros y choclo","price":14000,"desc":"Con mix de verdes.","tag":""},{"id":"revuelto-veggie","name":"Revuelto gramajo veggie","price":14000,"desc":"Papas, huevos, queso y arvejas.","tag":""},{"id":"grillada-veggie","name":"Grillada de vegetales","price":14000,"desc":"Sobre hojas verdes: champignon, berenjena, zapallito, pimientos, calabaza y cebolla.","tag":""},{"id":"ravioles-veggie","name":"Ravioles de calabaza, puerro y queso","price":19900,"desc":"Con salsa capresse.","tag":""},{"id":"wok-veggie","name":"Wok de vegetales","price":18000,"desc":"Con spaghettis y salsa de soja.","tag":""},{"id":"risotto-veggie","name":"Risotto de vegetales o fungi","price":20000,"desc":"","tag":""},{"id":"milanesa-berenjena","name":"Milanesas de berenjena napolitanas","price":16000,"desc":"Con puré de calabaza y tomillo.","tag":""}]},{"cat":"Platos celíacos","items":[{"id":"celi-tarta","name":"Tarta apta celíacos","price":15000,"desc":"Variedades: jamón y queso, calabaza o verdura.","tag":""},{"id":"celi-pizza","name":"Pizza con tomate","price":15000,"desc":"","tag":""},{"id":"celi-empanadas","name":"Empanadas x 3","price":10000,"desc":"Pollo, carne o jamón y queso.","tag":""},{"id":"celi-canelones","name":"Canelones de verdura","price":16000,"desc":"","tag":""}]},{"cat":"Menú infantil","items":[{"id":"inf-medialunas","name":"Medialunas x 2","price":5500,"desc":"","tag":""},{"id":"inf-tostadas","name":"Tostadas x 2","price":5000,"desc":"","tag":""},{"id":"inf-torta","name":"Torta de dulce de leche y chocolate","price":10000,"desc":"","tag":""},{"id":"inf-hamburguesa","name":"Hamburguesa con cheddar y papas fritas","price":18000,"desc":"Incluye bebida.","tag":""},{"id":"inf-mac","name":"Mac and Cheese","price":18000,"desc":"Pasta con salsa de queso. Incluye bebida.","tag":""},{"id":"inf-milanesa","name":"Milanesa con puré","price":18000,"desc":"Incluye bebida.","tag":""},{"id":"inf-fingers","name":"Fingers de pollo con papas fritas","price":18000,"desc":"Incluye bebida.","tag":""}]},{"cat":"Tentaciones","items":[{"id":"volcan-nutella","name":"Volcán con corazón de Nutella","price":15000,"desc":"","tag":""},{"id":"volcan-chocolate","name":"Volcán de chocolate con helado","price":13000,"desc":"","tag":""},{"id":"volcan-ddl","name":"Volcán de dulce de leche con helado","price":13000,"desc":"","tag":""},{"id":"tiramisu","name":"Tiramisú","price":8500,"desc":"","tag":""},{"id":"mousse-postre","name":"Mousse de chocolate","price":8500,"desc":"","tag":""},{"id":"brownie-helado","name":"Brownie con helado","price":11000,"desc":"","tag":""},{"id":"frutillas-crema","name":"Frutillas con crema","price":9500,"desc":"","tag":""},{"id":"ensalada-frutas","name":"Ensalada de frutas","price":8500,"desc":"","tag":""},{"id":"ensalada-frutas-helado","name":"Ensalada de frutas con helado","price":9500,"desc":"","tag":""},{"id":"flan","name":"Flan casero","price":7500,"desc":"","tag":""},{"id":"flan-ddl","name":"Flan casero con dulce de leche o crema","price":7500,"desc":"","tag":""},{"id":"flan-mixto","name":"Flan casero mixto","price":8500,"desc":"","tag":""},{"id":"budin-pan","name":"Budín de pan","price":6500,"desc":"","tag":""},{"id":"panqueque-ddl","name":"Panqueques con dulce de leche","price":7500,"desc":"","tag":""},{"id":"panqueque-helado","name":"Panqueques con dulce de leche y helado","price":9500,"desc":"","tag":""},{"id":"panqueque-nutella","name":"Panqueques con Nutella y frutillas","price":15000,"desc":"","tag":""},{"id":"panqueque-rhum","name":"Panqueques de manzanas al rhum","price":9500,"desc":"","tag":""},{"id":"panqueque-rhum-helado","name":"Panqueques de manzanas al rhum con helado","price":12000,"desc":"","tag":""},{"id":"queso-dulce","name":"Queso y dulce","price":8500,"desc":"Batata o membrillo.","tag":""},{"id":"recargo-ddl","name":"Recargo de dulce de leche o crema","price":3300,"desc":"","tag":""}]},{"cat":"Tentaciones heladas","items":[{"id":"copa-aquiles","name":"Copa Aquiles","price":15000,"desc":"Mousse de chocolate, crema, frutillas y merenguitos.","tag":""},{"id":"copa-oreo","name":"Copa Oreo","price":15000,"desc":"Helado, dulce de leche, Oreos partidas y crema.","tag":""},{"id":"copa-melba","name":"Copa Melba","price":15000,"desc":"Ensalada de frutas, helado y crema.","tag":""},{"id":"copa-merengue","name":"Copa Merengue","price":15000,"desc":"Merengue, frutillas, dulce de leche, helado, crema y nueces.","tag":""},{"id":"copa-sol","name":"Copa del Sol","price":15000,"desc":"Mousse de chocolate, helado, crema, merengue, almendras, nueces y dulce de leche.","tag":""},{"id":"copa-don-pedro","name":"Copa Don Pedro","price":15000,"desc":"Whisky, americana y nueces.","tag":""},{"id":"copa-tres","name":"Copa tres gustos","price":12000,"desc":"Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.","tag":""},{"id":"copa-dos","name":"Copa dos gustos","price":10000,"desc":"Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.","tag":""},{"id":"bocha","name":"Bocha de helado","price":7000,"desc":"Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.","tag":""}]},{"cat":"Bebidas sin alcohol","items":[{"id":"gaseosa-chica","name":"Bebida chica","price":5000,"desc":"Pepsi, Pepsi Light, 7up, 7up Light, Paso de los Toros pomelo o tónica, Mirinda, H2O saborizada, agua con o sin gas.","tag":""},{"id":"gaseosa-grande","name":"Bebida grande","price":9000,"desc":"Pepsi, Pepsi Light, 7up, 7up Light, Paso de los Toros pomelo o tónica, Mirinda, H2O saborizada, agua con o sin gas.","tag":""}]},{"cat":"Cervezas","items":[{"id":"stella-copa","name":"Copa Stella Artois tirada","price":7000,"desc":"Premium belga, aroma a lúpulo y fino amargor.","tag":""},{"id":"stella-500","name":"Stella Artois tirada 500 cc","price":8000,"desc":"","tag":""},{"id":"stella-330","name":"Stella Artois 330 cc","price":6000,"desc":"","tag":""},{"id":"stella-710","name":"Stella Artois 710 cc","price":10000,"desc":"","tag":""},{"id":"stella-975","name":"Stella Artois 975 cc","price":12000,"desc":"","tag":""},{"id":"corona-330","name":"Corona 330 cc","price":5500,"desc":"","tag":""},{"id":"corona-710","name":"Corona 710 cc","price":10000,"desc":"","tag":""},{"id":"ipa-247","name":"IPA 24.7 730 cc","price":10000,"desc":"Session IPA de intenso aroma a lúpulo y suave amargor.","tag":""},{"id":"amber","name":"Amber Lager 730 cc","price":10000,"desc":"Sabor intenso, lúpulo patagónico y cuatro maltas.","tag":""},{"id":"lager-sur","name":"Lager Sur 730 cc","price":10000,"desc":"Rubia, suave y refrescante, de cuerpo liviano.","tag":""},{"id":"ipa-vera","name":"IPA Vera 730 cc","price":10000,"desc":"Notas cítricas y de frutas tropicales, amargor suave.","tag":""}]},{"cat":"Cocktails clásicos","items":[{"id":"caipirinha","name":"Caipirinha","price":10000,"desc":"","tag":""},{"id":"caipiroska","name":"Caipiroska","price":10000,"desc":"Lima o maracuyá.","tag":""},{"id":"caipirinha-aquiles","name":"Caipirinha Aquiles","price":10000,"desc":"Frutos rojos.","tag":""},{"id":"daiquiri","name":"Daiquiri frozen","price":10000,"desc":"Lima, frutilla o durazno.","tag":""},{"id":"margarita","name":"Margarita clásica o frozen","price":10000,"desc":"Lima o frutilla.","tag":""},{"id":"gin-tonic","name":"Gin Tonic","price":10000,"desc":"Cinnamon, hibiscus, pomelo, lima, pepino o especiado.","tag":""},{"id":"fernet","name":"Fernet","price":10000,"desc":"","tag":""},{"id":"cuba-libre","name":"Cuba Libre","price":10000,"desc":"Ron, Pepsi y limón.","tag":""},{"id":"pisco-sour","name":"Pisco Sour","price":10000,"desc":"Pisco, sweet & sour y limón.","tag":""},{"id":"whiskey-sour","name":"Whiskey Sour","price":10000,"desc":"Bourbon, almíbar y lima.","tag":""},{"id":"mojito","name":"Mojito","price":10000,"desc":"","tag":""},{"id":"martini","name":"Martini","price":10000,"desc":"","tag":""},{"id":"cosmopolitan","name":"Cosmopolitan","price":10000,"desc":"","tag":""},{"id":"baileys-frozen","name":"Baileys Frozen","price":11000,"desc":"","tag":""},{"id":"jaguerinha","name":"Jaguerinha","price":11000,"desc":"Vodka, menta y ginger ale.","tag":""},{"id":"manhattan","name":"Manhattan","price":11000,"desc":"Whisky y vermouth rosso.","tag":""},{"id":"sex-beach","name":"Sex on the Beach","price":11000,"desc":"Licor de durazno, vodka, jugo de naranja y granadina.","tag":""},{"id":"negroni","name":"Negroni","price":11000,"desc":"Gin, vermouth rosso y Campari.","tag":""},{"id":"aperol","name":"Aperol Spritz","price":11000,"desc":"","tag":""},{"id":"long-island","name":"Long Island","price":11000,"desc":"Vodka, ron, gin, tequila, triple sec y Pepsi.","tag":""},{"id":"old-fashioned","name":"Old Fashioned","price":11000,"desc":"Whisky, angostura, azúcar y soda.","tag":""},{"id":"tom-collins","name":"Tom Collins","price":11000,"desc":"Gin, sweet & sour y agua con gas.","tag":""},{"id":"tequila-sunrise","name":"Tequila Sunrise","price":11000,"desc":"Tequila, jugo de naranja y granadina.","tag":""},{"id":"boulevardier","name":"Boulevardier","price":11000,"desc":"","tag":""},{"id":"pina-colada","name":"Piña Colada","price":11000,"desc":"","tag":""},{"id":"penicilin","name":"Penicilin","price":11000,"desc":"","tag":""}]},{"cat":"Cocktails de autor","items":[{"id":"sherry-cobler","name":"Sherry Cobler","price":11000,"desc":"Malamado Viognier, piña, frutos rojos y gotas de Angostura.","tag":""},{"id":"strawberry-margarita","name":"Strawberry Margarita","price":11000,"desc":"Tequila dorado, frutillas y jugo de lima.","tag":""},{"id":"gold-campari","name":"Gold Campari","price":11000,"desc":"Jack Daniel’s Honey, Campari, sweet & sour y cáscara de naranja flambeada.","tag":""},{"id":"air-mail","name":"Air Mail","price":11000,"desc":"Ron añejo, jugo fresco de lima, miel y espumante.","tag":""},{"id":"vaiolet","name":"Va-iolet","price":11000,"desc":"Gancia, almíbar de flores, lima, jugo de blueberry y tónica.","tag":""},{"id":"viuda-negra","name":"Viuda Negra","price":11000,"desc":"Gin, blueberry macerado, licor de cassis y sweet & sour.","tag":""},{"id":"rosso-nero","name":"Rosso Nero","price":11000,"desc":"Jägermeister, jarabe de pino, vermouth rosso, gin y lima.","tag":""},{"id":"mandarin-tonic","name":"Mandarin Tonic","price":11000,"desc":"Absolut de mandarina, almíbar de flores, lima y tónica.","tag":""},{"id":"tropical","name":"Tropical","price":11000,"desc":"Absolut raspberry, maracuyá, lima y tónica.","tag":""},{"id":"honolulu","name":"Honolulu","price":11000,"desc":"Ron añejo, almíbar de kiwi, frutilla macerada, lima y Cointreau.","tag":""},{"id":"mexico-sour","name":"Mexico Sour","price":11000,"desc":"Tequila dorado, Malibu, lima, jarabe simple, clara de huevo y Angostura.","tag":""}]},{"cat":"Cocktails especiales","items":[{"id":"cocktail-aquiles","name":"Aquiles","price":11000,"desc":"Malamado Viognier, jugo de pomelo, gin, almíbar de jengibre y frutos del bosque.","tag":""},{"id":"cocktail-helena","name":"Helena","price":11000,"desc":"Baileys, salsa de chocolate, whisky y licor de café.","tag":""},{"id":"cocktail-luxury","name":"Lo’uxury","price":11000,"desc":"Aperol, frutillas maceradas, vodka, lima y menta.","tag":""},{"id":"cocktail-lorenzo","name":"Lorenzo","price":11000,"desc":"Gin especiado, mango, licor de flores de saúco, limón, menta y pino limón.","tag":""}]},{"cat":"Espumantes","items":[{"id":"esp-dante","name":"Dante Robino Extra Brut","price":24000,"desc":"","tag":""},{"id":"esp-novecento","name":"Novecento Extra Brut","price":19000,"desc":"","tag":""},{"id":"esp-alamos","name":"Álamos Extra Brut","price":25000,"desc":"","tag":""},{"id":"esp-fdm","name":"Fin del Mundo Extra Brut","price":28000,"desc":"","tag":""},{"id":"esp-salentein","name":"Salentein Extra Brut","price":28000,"desc":"","tag":""},{"id":"esp-lbosca","name":"Luigi Bosca Extra Brut","price":38000,"desc":"","tag":""},{"id":"esp-chandon","name":"Chandon Extra Brut","price":33000,"desc":"","tag":""},{"id":"esp-mumm","name":"Mumm Extra Brut","price":33000,"desc":"","tag":""},{"id":"esp-baron","name":"Baron B Extra Brut","price":58000,"desc":"","tag":""},{"id":"esp-sf","name":"Saint Felicien Brut Nature","price":33000,"desc":"","tag":""},{"id":"esp-chandon-bn","name":"Chandon Brut Nature","price":33000,"desc":"","tag":""},{"id":"esp-alyda","name":"Alyda Van Salentein Brut Nature","price":33000,"desc":"","tag":""},{"id":"esp-lb-bn","name":"Luigi Bosca Brut Nature","price":40000,"desc":"","tag":""},{"id":"esp-fdm-bn","name":"Fin del Mundo Brut Nature","price":52000,"desc":"","tag":""},{"id":"esp-baron-bn","name":"Baron B Brut Nature","price":70000,"desc":"","tag":""},{"id":"esp-novecento-rose","name":"Novecento Rosado","price":19000,"desc":"","tag":""},{"id":"esp-novecento-dulce","name":"Novecento Dulce","price":19000,"desc":"","tag":""},{"id":"esp-chandon-rose","name":"Chandon Rosé","price":33000,"desc":"","tag":""},{"id":"esp-chandon-delice","name":"Chandon Delice","price":33000,"desc":"","tag":""},{"id":"esp-baron-rose","name":"Baron B Rosé","price":68000,"desc":"","tag":""}]},{"cat":"Whisky","items":[{"id":"jim-beam","name":"Jim Beam","price":9500,"desc":"","tag":""},{"id":"jameson","name":"Jameson","price":9000,"desc":"","tag":""},{"id":"chivas","name":"Chivas Regal","price":13000,"desc":"","tag":""},{"id":"jack-honey","name":"Jack Daniel’s Honey","price":15000,"desc":"","tag":""},{"id":"jack-daniels","name":"Jack Daniel’s","price":15000,"desc":"","tag":""},{"id":"johnnie-black","name":"Johnnie Walker Black Label","price":16000,"desc":"","tag":""},{"id":"johnnie-red","name":"Johnnie Walker Red Label","price":9500,"desc":"","tag":""}]},{"cat":"Vinos","items":[{"id":"malbec-salentein-375","name":"Salentein Reserva 375","price":16000,"desc":"","tag":"Malbec"},{"id":"malbec-salentein","name":"Salentein Reserva","price":24000,"desc":"","tag":"Malbec"},{"id":"malbec-numina","name":"Salentein Numina","price":29000,"desc":"","tag":"Malbec"},{"id":"malbec-alamos","name":"Álamos","price":22000,"desc":"","tag":"Malbec"},{"id":"malbec-alamos-res","name":"Álamos Reserva","price":24000,"desc":"","tag":"Malbec"},{"id":"malbec-sf","name":"Saint Felicien","price":30000,"desc":"","tag":"Malbec"},{"id":"malbec-dv","name":"D.V. Catena","price":58000,"desc":"","tag":"Malbec"},{"id":"malbec-dv-cm","name":"D.V. Catena Cabernet-Malbec","price":40000,"desc":"","tag":"Malbec"},{"id":"malbec-angelica","name":"Angélica Zapata Alta","price":75000,"desc":"","tag":"Malbec"},{"id":"malbec-lalinda","name":"La Linda","price":24000,"desc":"","tag":"Malbec"},{"id":"malbec-lbosca","name":"Luigi Bosca","price":33000,"desc":"","tag":"Malbec"},{"id":"malbec-trumpeter","name":"Trumpeter","price":24000,"desc":"","tag":"Malbec"},{"id":"malbec-trumpeter-res","name":"Trumpeter Reserva","price":28000,"desc":"","tag":"Malbec"},{"id":"malbec-rutini","name":"Rutini","price":46000,"desc":"","tag":"Malbec"},{"id":"malbec-rutini-cm","name":"Rutini Cabernet-Malbec","price":35000,"desc":"","tag":"Malbec"},{"id":"malbec-postales","name":"Postales Roble","price":19000,"desc":"","tag":"Malbec"},{"id":"malbec-poderosa","name":"La Poderosa","price":22000,"desc":"","tag":"Malbec"},{"id":"malbec-newen","name":"Newen","price":18000,"desc":"","tag":"Malbec"},{"id":"malbec-fdm","name":"Fin del Mundo","price":18000,"desc":"","tag":"Malbec"},{"id":"malbec-fdm-res","name":"Reserva Fin del Mundo","price":23000,"desc":"","tag":"Malbec"},{"id":"malbec-organic","name":"FDM Organic Vineyard","price":25000,"desc":"","tag":"Malbec"},{"id":"malbec-gran","name":"Gran Reserva Fin del Mundo","price":30000,"desc":"","tag":"Malbec"},{"id":"malbec-fin","name":"Fin","price":60000,"desc":"","tag":"Malbec"},{"id":"malbec-novecento","name":"Novecento","price":19000,"desc":"","tag":"Malbec"},{"id":"malbec-dante","name":"Dante Robino","price":22000,"desc":"","tag":"Malbec"},{"id":"malbec-legado","name":"Dante R. Legado","price":24000,"desc":"","tag":"Malbec"},{"id":"cab-salentein","name":"Salentein Reserva","price":24000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-alamos","name":"Álamos","price":22000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-dv","name":"D.V. Catena","price":40000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-lbosca","name":"Luigi Bosca","price":33000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-novecento","name":"Novecento","price":19000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-raices","name":"Novecento Raíces","price":19000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-dante","name":"Dante Robino","price":22000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-legado","name":"Dante R. Legado","price":24000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-postales","name":"Postales Roble","price":18000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-poderosa","name":"La Poderosa","price":18000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-newen","name":"Newen","price":19000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-fin","name":"Fin","price":60000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-terrazas","name":"Terrazas Reserva","price":30000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"cab-altos","name":"Altos del Plata","price":20000,"desc":"","tag":"Cabernet Sauvignon"},{"id":"franc-numina","name":"Salentein Numina","price":30000,"desc":"","tag":"Cabernet Franc"},{"id":"franc-angelica","name":"Angélica Zapata Alta","price":58000,"desc":"","tag":"Cabernet Franc"},{"id":"franc-fin","name":"Fin del Mundo Fin","price":63000,"desc":"","tag":"Cabernet Franc"},{"id":"sauv-newen","name":"Newen","price":18000,"desc":"","tag":"Sauvignon Blanc"},{"id":"sauv-lbosca","name":"Luigi Bosca","price":35000,"desc":"","tag":"Sauvignon Blanc"},{"id":"sauv-salentein","name":"Salentein Reserva","price":24000,"desc":"","tag":"Sauvignon Blanc"},{"id":"sauv-alamos","name":"Álamos","price":22000,"desc":"","tag":"Sauvignon Blanc"},{"id":"sauv-rutini","name":"Rutini","price":35000,"desc":"","tag":"Sauvignon Blanc"},{"id":"chard-novecento","name":"Novecento Raíces","price":19000,"desc":"","tag":"Chardonnay"},{"id":"chard-dante","name":"Dante Robino","price":19000,"desc":"","tag":"Chardonnay"},{"id":"chard-postales","name":"Postales Roble","price":20000,"desc":"","tag":"Chardonnay"},{"id":"chard-lalinda","name":"La Linda","price":26000,"desc":"","tag":"Chardonnay"},{"id":"chard-numina","name":"Salentein Numina","price":29000,"desc":"","tag":"Chardonnay"},{"id":"chard-salentein","name":"Salentein Reserva","price":24000,"desc":"","tag":"Chardonnay"},{"id":"chard-alamos","name":"Álamos","price":22000,"desc":"","tag":"Chardonnay"},{"id":"chard-sf","name":"Saint Felicien","price":29000,"desc":"","tag":"Chardonnay"},{"id":"chard-angelica","name":"Angélica Zapata Alta","price":57000,"desc":"","tag":"Chardonnay"},{"id":"chard-rutini","name":"Rutini","price":39000,"desc":"","tag":"Chardonnay"},{"id":"chard-altos","name":"Altos del Plata","price":22000,"desc":"","tag":"Chardonnay"},{"id":"pinot-lbosca","name":"Luigi Bosca Pinot Noir","price":40000,"desc":"","tag":"Pinot Noir"},{"id":"pinot-fin","name":"Fin del Mundo Pinot Noir","price":65000,"desc":"","tag":"Pinot Noir"},{"id":"dulce-poderosa","name":"La Poderosa Viognier","price":20000,"desc":"","tag":"Blancos dulces"},{"id":"dulce-rosado","name":"La Poderosa Dulce Natural Rosado","price":20000,"desc":"","tag":"Blancos dulces"},{"id":"dulce-lalinda","name":"La Linda Sweet Viognier","price":26000,"desc":"","tag":"Blancos dulces"},{"id":"dulce-cosecha","name":"Cosecha Tardía Norton","price":null,"desc":"Dulce. Precio no indicado en la carta compartida.","tag":"Blancos dulces"}]}];
-var TOP = [
-  {id:'picada', cap:'Para compartir', img:"https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'P'},
-  {id:'bife', cap:'A la parrilla', img:"https://images.unsplash.com/photo-1774921676942-90c6cfe9d541?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'B'},
-  {id:'ribs', cap:'Para compartir', img:"https://images.unsplash.com/photo-1761315413349-d303df5723ca?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'R'}
-];
+var TOP = [];
 /* ============================================================================== */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -609,10 +665,60 @@ var TOP = [
 
   /* ---------- render: más pedidos + carta ---------- */
   var plus='<svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>';
-  $('#top3').innerHTML=TOP.map(function(t){var it=ALL[t.id];return '<article class="pick"><figure class="ph mantel" data-ghost="'+t.ghost+'"><img src="'+t.img+'" alt="'+it.name+'" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+it.name+'</h3><small>'+t.cap+'</small></div><button class="round" type="button" data-add="'+it.id+'" aria-label="Agregar '+it.name+'">'+plus+'</button></div></article>'}).join('');
+
+  var plus='<svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>';
+  var activeMomentKey='';
+  function renderMomentHighlights(){
+    var moment=currentDaypart(),host=$('#top3'),label=$('#moment-label');
+    if(!host)return;
+    activeMomentKey=moment.key;
+    if(label)label.innerHTML='<span>Para este momento</span><b>'+moment.title+'</b><small>'+moment.subtitle+'</small>';
+    host.innerHTML=moment.highlights.map(function(t,index){
+      var item=ALL[t.id];if(!item)return '';
+      return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
+    }).join('');
+  }
+  renderMomentHighlights();
+  setInterval(function(){
+    var next=currentDaypart();
+    if(next.key!==activeMomentKey){renderMomentHighlights();fullMenuOpen=false;renderMenu()}
+  },60000);
 
   var searchTerm='';
   function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+
+  function variantProduct(item,options,label){
+    if(!options.length)return '';
+    return '<article class="variant-product"><div class="variant-product-copy"><h4>'+escapeMenuText(item.name)+'</h4>'+(item.desc?'<p>'+escapeMenuText(item.desc)+'</p>':'')+'</div><div class="variant-options">'+options.map(function(option){
+      return '<button type="button" data-add="'+option.id+'"><span>'+escapeMenuText(label(option))+'</span><span>'+(option.price!=null?money(option.price):'Consultar')+'</span><i>＋</i></button>';
+    }).join('')+'</div></article>';
+  }
+  function pizzaBuilder(items){
+    var flavors={};
+    items.forEach(function(item){
+      var sizeMatch=item.name.match(/\s+(chica|grande)$/i);
+      var flavor=item.name.replace(/\s+(chica|grande)$/i,'').trim();
+      var f=flavors[flavor]||(flavors[flavor]={name:flavor,chica:null,grande:null});
+      if(sizeMatch)f[sizeMatch[1].toLowerCase()]=item;
+    });
+    var options=Object.keys(flavors).map(function(k){return flavors[k]});
+    if(!options.length)return '';
+    var first=options[0],size=first.chica?'chica':'grande',initial=first[size];
+    var flavorsHtml=options.map(function(f){
+      return '<option value="'+escapeMenuText(f.name)+'" data-chica="'+(f.chica?f.chica.id:'')+'" data-grande="'+(f.grande?f.grande.id:'')+'">'+escapeMenuText(f.name)+'</option>';
+    }).join('');
+    return '<article class="pizza-builder" data-pizza-builder><div class="variant-product-copy"><h4>Pizza</h4><p>Elegí el sabor y el tamaño para agregarla a tu comanda</p></div><div class="pizza-fields"><label><span>Sabor</span><select data-pizza-flavor>'+flavorsHtml+'</select></label><label><span>Tamaño</span><select data-pizza-size><option value="chica"'+(size==='chica'?' selected':'')+'>Chica</option><option value="grande"'+(size==='grande'?' selected':'')+'>Grande</option></select></label></div><div class="pizza-choice-foot"><b data-pizza-price>'+money(initial.price)+'</b><button type="button" class="btn btn-accent" data-add="'+initial.id+'">Agregar a la comanda ＋</button></div></article>';
+  }
+  function syncPizzaBuilder(builder){
+    if(!builder)return;
+    var flavor=builder.querySelector('[data-pizza-flavor]'),size=builder.querySelector('[data-pizza-size]');
+    if(!flavor||!size)return;
+    var selected=flavor.options[flavor.selectedIndex],key=size.value,id=selected.getAttribute('data-'+key);
+    if(!id){var alternate=key==='chica'?'grande':'chica';id=selected.getAttribute('data-'+alternate);if(id)size.value=alternate}
+    var item=id&&ALL[id],button=builder.querySelector('[data-add]'),price=builder.querySelector('[data-pizza-price]');
+    if(button){button.setAttribute('data-add',id||'');button.disabled=!item}
+    if(price)price.textContent=item?money(item.price):'Consultar';
+  }
   function optionFamily(title,items,label){
     if(!items.length)return '';
     return '<div class="variant-family"><button type="button" class="variant-family-head" data-variant-toggle aria-expanded="false"><b>'+title+'</b><i>＋</i></button><div class="variant-options">'+items.map(function(i){
@@ -625,6 +731,48 @@ var TOP = [
     {number:'03',name:'Bebidas',sub:'Frías y calientes',cats:['Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos']},
     {number:'04',name:'Postres',sub:'Algo rico',cats:['Pastelería','Tentaciones','Tentaciones heladas']}
   ];
+
+  var DAYPARTS=[
+    {key:'desayuno',title:'Desayuno',subtitle:'Café, medialunas y algo rico para arrancar',
+     categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados'],
+     highlights:[
+      {id:'desayuno-continental',cap:'Un clásico completo',name:'Continental',img:'https://flexwerkplek.nl/storage/3278/conversions/het-koffiepand-food-medium.webp'},
+      {id:'huevos-revueltos',cap:'Para empezar',name:'Huevos revueltos',img:'https://reservandonos-cdn.s3-us-west-2.amazonaws.com/place/5223/gallery/456539194_1052960440167362_7911947374919588664_n.jpg'},
+      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://nuevodiarioweb.com.ar/galeria/fotos/2026/03/23/l_1774317388.png'}
+     ]},
+    {key:'almuerzo',title:'Almuerzo',subtitle:'Platos principales, tartas y pastas',
+     categories:['Entradas','Ensaladas','Tartas','Sandwiches y tostados','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas','Tablas y picadas'],
+     highlights:[
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://cdn.thefork.com/tf-lab/image/upload/w_500%2Ch_500%2Cc_fill%2Cq_auto%2Cf_jpg/restaurant/ea1fe211-69f1-4696-b6e7-63ac08542ad1/b1dcef80-0747-4cc7-8f9a-ad204727fb92.jpg'},
+      {id:'tarta-verdura',cap:'Algo más liviano',name:'Tarta de verdura',img:'https://dojiw2m9tvv09.cloudfront.net/87614/product/F_pastel-de-acelga-delitaller9330.jpg?46=&t=1779603517'},
+      {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://rs-menus-api.roocdn.com/images/2237b741-b33a-461c-912f-48adf482ac64/image.jpeg'}
+     ]},
+    {key:'merienda',title:'Merienda',subtitle:'Café, tostadas y pastelería',
+     categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados','Tentaciones','Tentaciones heladas'],
+     highlights:[
+      {id:'desayuno-tradicional',cap:'Una pausa',name:'Tradicional',img:'https://delivery.devillamercedes.ar/IMG/desayunos-y-meriendas-id388_1-w640-h480-m1.jpg'},
+      {id:'canasta-tostadas',cap:'Para acompañar',name:'Canasta de tostadas',img:'https://media.timeout.com/images/106136361/750/562/image.jpg'},
+      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://afar.brightspotcdn.com/dims4/default/543786e/2147483647/strip/true/crop/728x500%2B36%2B0/resize/660x453%21/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com/brightspot/c2/4c/ad35807a47d9f2daba8392a850aa/original-17-fredo-20fresas-3.jpg'}
+     ]},
+    {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
+     categories:['Entradas','Tablas y picadas','Ensaladas','Pizzas','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Milanesas y supremas','Sandwiches y hamburguesas','Platos veggies','Platos celíacos','Menú infantil','Tartas'],
+     highlights:[
+      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://i.pinimg.com/originals/eb/9d/7a/eb9d7a7192de5a873f57303deaba7481.jpg'},
+      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza',img:'https://prcdn.freetls.fastly.net/release_image/102173/16/102173-16-e645b5fc2b144fc59c8c02d6d07c3798-3000x2000.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400'},
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
+     ]}
+  ];
+  function currentDaypart(){
+    var h=baHour();
+    if(h===null){var n=new Date();h=n.getHours()+n.getMinutes()/60}
+    if(h>=7&&h<11)return DAYPARTS[0];
+    if(h>=11&&h<16)return DAYPARTS[1];
+    if(h>=16&&h<20)return DAYPARTS[2];
+    return DAYPARTS[3];
+  }
+  function escapeMenuText(v){
+    return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});
+  }
   var MENU_FAMILIES=[
     {cat:'Cafetería',title:'Café',ids:['cafe','cafe-doble'],label:function(i){return i.id==='cafe-doble'?'Doble':'Simple'}},
     {cat:'Cafetería',title:'Lágrima',ids:['lagrima','lagrima-doble'],label:function(i){return i.id==='lagrima-doble'?'Doble':'Simple'}},
@@ -632,21 +780,24 @@ var TOP = [
     {cat:'Licuados y batidos',title:'Milkshakes',ids:['milkshake-chocolate','milkshake-ddl','milkshake-americana','milkshake-frutilla'],label:function(i){return i.name.replace(/^Milkshake de /,'')}},
     {cat:'Entradas',title:'Empanadas',ids:['emp-carne','emp-pollo','emp-jq','emp-humita','emp-champignon','emp-cebolla','emp-carne-muzz'],label:function(i){return i.name.replace(/^Empanada de /,'')}}
   ];
+
+  var fullMenuOpen=false;
   function renderMenu(){
-    var q=norm(searchTerm),html='';
-    var groups=MENU_GROUPS.slice(),assigned={};
-    groups.forEach(function(g){g.cats.forEach(function(cat){assigned[cat]=true})});
-    var missingCats=[];
-    MENU.forEach(function(c){if(!assigned[c.cat]&&missingCats.indexOf(c.cat)<0)missingCats.push(c.cat)});
-    if(missingCats.length)groups.push({name:'Otras opciones',sub:'El resto de la carta',cats:missingCats});
+    var q=norm(searchTerm),html='',moment=currentDaypart(),groups;
+    if(!q&&!fullMenuOpen){
+      groups=[{number:'01',name:moment.title,sub:moment.subtitle,cats:moment.categories}];
+      html+='<div class="menu-mode"><div><span>Ahora</span><b>'+moment.title+'</b><small>'+moment.subtitle+'</small></div><button type="button" data-menu-full>Ver carta completa</button></div>';
+    }else{
+      groups=MENU_GROUPS.slice();
+      if(!q)html+='<div class="menu-mode"><div><span>Menú completo</span><b>Toda la carta</b><small>Explorá todas las categorías de Aquiles</small></div><button type="button" data-menu-full>Volver a '+moment.title.toLowerCase()+'</button></div>';
+    }
     var openedSearchGroup=false;
     groups.forEach(function(group){
       var cats=[];
-      MENU.forEach(function(source){
-        if(!group.cats.includes(source.cat))return;
-        var target=cats.find(function(c){return c.cat===source.cat});
-        if(!target){target={cat:source.cat,items:[]};cats.push(target)}
-        target.items=target.items.concat(source.items);
+      group.cats.forEach(function(catName){
+        var source=MENU.find(function(c){return c.cat===catName});
+        if(!source)return;
+        cats.push({cat:source.cat,items:source.items.slice()});
       });
       var groupHtml='',count=0;
       cats.forEach(function(c){
@@ -665,11 +816,14 @@ var TOP = [
           var familyIds=family.map(function(i){return i.id});
           items=items.filter(function(i){return familyIds.indexOf(i.id)<0});
         });
+        if(c.cat==='Tartas'){
+          var tarts=items.slice();items=[];
+          if(tarts.length)rows+=optionFamily('Elegí tu tarta',tarts,function(i){return i.name.replace(/^Tarta de /i,'')});
+        }
         if(c.cat==='Pizzas'){
-          var pizzas=items.filter(function(i){return i.id.indexOf('pizza-')===0}),families={};
-          items=items.filter(function(i){return i.id.indexOf('pizza-')!==0});
-          pizzas.forEach(function(i){var base=i.name.replace(/\s+(chica|grande)$/i,'');(families[base]||(families[base]=[])).push(i)});
-          Object.keys(families).forEach(function(base){rows+=optionFamily(base,families[base],function(i){return /grande$/i.test(i.name)?'Grande':'Chica'})});
+          var pizzas=items.filter(function(i){return /^pizza-/.test(i.id)});
+          items=items.filter(function(i){return !/^pizza-/.test(i.id)});
+          if(pizzas.length)rows+=pizzaBuilder(pizzas);
         }
         if(c.cat==='Vinos'){
           var wines={},plain=[];
@@ -678,15 +832,20 @@ var TOP = [
           Object.keys(wines).forEach(function(v){rows+=optionFamily(v,wines[v],function(i){return i.name})});
         }
         rows+=items.map(function(i){
-          if(ITEM_VARIANTS[i.id])return optionFamily(i.name,ITEM_VARIANTS[i.id],function(option){return option.choice});
-          return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
+          if(ITEM_VARIANTS[i.id])return variantProduct(i,ITEM_VARIANTS[i.id],function(option){return option.choice});
+          return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+escapeMenuText(i.name)+'</h4>'+(i.desc?'<p>'+escapeMenuText(i.desc)+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
         }).join('');
         if(rows)groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
       });
-      if(groupHtml){var isOpen=!!q&&!openedSearchGroup;if(isOpen)openedSearchGroup=true;html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><span class="menu-collection-number">'+group.number+'</span><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>'}
+      if(groupHtml){
+        var isOpen=(!q&&!fullMenuOpen)||(!!q&&!openedSearchGroup);
+        if(q&&isOpen)openedSearchGroup=true;
+        html+='<section class="menu-collection'+(isOpen?' open':'')+'"><button class="menu-collection-head" type="button" aria-expanded="'+isOpen+'"><span class="menu-collection-copy"><span class="menu-collection-number">'+group.number+'</span><b>'+group.name+'</b><small>'+group.sub+'</small></span><span class="menu-collection-meta">'+count+' opciones <i>＋</i></span></button><div class="menu-collection-body">'+groupHtml+'</div></section>';
+      }
     });
     $('#menu').innerHTML=html||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $('[data-ctl]').forEach(drawCtl);
+    $$('[data-pizza-builder]').forEach(syncPizzaBuilder);
   }
   $('#assistant-input').addEventListener('input',function(){
     var value=this.value,query=norm(value).trim();
@@ -694,7 +853,12 @@ var TOP = [
     searchTerm=conversational?'':value;
     renderMenu();
   });
+  $('#menu').addEventListener('change',function(e){
+    if(e.target.matches('[data-pizza-flavor],[data-pizza-size]'))syncPizzaBuilder(e.target.closest('[data-pizza-builder]'));
+  });
   $('#menu').addEventListener('click',function(e){
+    var full=e.target.closest('[data-menu-full]');
+    if(full){fullMenuOpen=!fullMenuOpen;renderMenu();return}
     var variant=e.target.closest('[data-variant-toggle]');if(variant){var family=variant.parentElement;family.classList.toggle('open');variant.setAttribute('aria-expanded',String(family.classList.contains('open')));return}
     var group=e.target.closest('.menu-collection-head');if(group){var card=group.parentElement,opening=!card.classList.contains('open');Array.prototype.slice.call(document.querySelectorAll('.menu-collection')).forEach(function(other){other.classList.remove('open');var head=other.querySelector('.menu-collection-head');if(head)head.setAttribute('aria-expanded','false')});if(opening){card.classList.add('open');group.setAttribute('aria-expanded','true')}return}
     var title=e.target.closest('.cat.vinos>h3');
@@ -821,27 +985,41 @@ var TOP = [
     input.focus();
     input.dispatchEvent(new Event('input',{bubbles:true}));
   });
+
   var assistantPromptPool=[
-    {label:'Para compartir',prompt:'¿Qué opciones tienen para compartir?'},
-    {label:'A la parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},
+    {label:'Compartir',prompt:'¿Qué opciones tienen para compartir?'},
+    {label:'Parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},
     {label:'Pastas',prompt:'¿Qué pastas tienen?'},
-    {label:'Bebidas',prompt:'¿Qué bebidas tienen?'},
-    {label:'Postres',prompt:'¿Qué postres tienen?'},
     {label:'Desayunos',prompt:'¿Qué opciones de desayuno tienen?'},
-    {label:'Opciones veggies',prompt:'¿Qué platos veggies tienen?'}
+    {label:'Postres',prompt:'¿Qué postres tienen?'},
+    {label:'Café',prompt:'¿Qué opciones de cafetería tienen?'},
+    {label:'Milanesas',prompt:'¿Qué milanesas tienen?'},
+    {label:'Pizzas',prompt:'¿Qué sabores de pizza tienen?'}
   ];
-  var assistantPromptOffset=0;
-  function renderAssistantPrompts(){
+  var assistantPromptOffset=0,assistantPromptsRendered=false,assistantPromptTimeout=null;
+  function renderAssistantPrompts(animate){
     var input=$('#assistant-input'),host=$('#assistant-suggestions');
-    if(input&&!input.value)input.placeholder=assistantPromptPool[assistantPromptOffset%assistantPromptPool.length].prompt;
-    var mobile=window.matchMedia('(max-width:560px)').matches,count=mobile?3:5;
-    var chips=[];
-    for(var n=0;n<count;n++)chips.push(assistantPromptPool[(assistantPromptOffset+n)%assistantPromptPool.length]);
-    host.innerHTML=chips.map(function(item){return '<button type="button" data-assistant-prompt="'+item.prompt+'">'+item.label+'</button>'}).join('');
+    if(input&&!input.value)input.placeholder='Preguntá por la carta…';
+    if(!host)return;
+    var mobile=window.matchMedia('(max-width:560px)').matches,count=mobile?3:5,visible=[];
+    for(var n=0;n<count;n++)visible.push(assistantPromptPool[(assistantPromptOffset+n)%assistantPromptPool.length]);
+    function mount(){
+      host.innerHTML=visible.map(function(item,index){return '<button type="button" class="assistant-chip" style="--chip-index:'+index+'" data-assistant-prompt="'+escapeMenuText(item.prompt)+'">'+escapeMenuText(item.label)+'</button>'}).join('');
+      host.classList.remove('is-leaving');host.classList.add('is-entering');
+      if(assistantPromptTimeout)clearTimeout(assistantPromptTimeout);
+      assistantPromptTimeout=setTimeout(function(){host.classList.remove('is-entering')},460);
+      assistantPromptsRendered=true;
+    }
+    if(assistantPromptsRendered&&animate!==false){
+      host.classList.add('is-leaving');
+      if(assistantPromptTimeout)clearTimeout(assistantPromptTimeout);
+      assistantPromptTimeout=setTimeout(mount,190);
+    }else mount();
   }
-  renderAssistantPrompts();
-  setInterval(function(){assistantPromptOffset=(assistantPromptOffset+1)%assistantPromptPool.length;renderAssistantPrompts()},5600);
-  window.addEventListener('resize',renderAssistantPrompts);
+  renderAssistantPrompts(false);
+  setInterval(function(){assistantPromptOffset=(assistantPromptOffset+1)%assistantPromptPool.length;renderAssistantPrompts(true)},5600);
+  window.addEventListener('resize',function(){renderAssistantPrompts(true)});
+
   function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
 
   /* ---------- render: ticket ---------- */
