@@ -7,7 +7,7 @@
 - Pestañas de la carta: primero la sección de la franja horaria (Cafetería de mañana y tarde, Comidas al mediodía y a la noche).
 - Sin aviso flotante al agregar productos; el "+" pasa a "− n +" sin que la fila cambie de alto.
 - Galería del espacio con el mismo formato que los destacados de la carta (título y subtítulo, sin "+").
-- Visitanos: sin el teléfono de delivery; "Reservas e info" abre WhatsApp. En la portada, reservas por WhatsApp.
+- Visitanos: sin la tarjeta de delivery; "Reservas e info" muestra el número de WhatsApp (11 6446-4100) y al tocarlo abre WhatsApp. Igual en la portada.
 - Comanda en el celular: más compacta y separada de los bordes; entra entera sin desplazarse.
 - Extra de la comanda (crema, etc.): se dice una sola vez, selector chico en una línea.
 - Enviar por WhatsApp en el celular abre en la misma pestaña (antes quedaba una pestaña about:blank).
