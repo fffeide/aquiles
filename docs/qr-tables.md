@@ -16,7 +16,7 @@ https://<dominio>/?mesa=XXXX      XXXX = código aleatorio de 4 dígitos de esa 
 
 ## Hoja para imprimir
 
-`https://<dominio>/?imprimir-qr=1`: 30 tarjetas ordenadas por mesa, 12 por hoja A4 (3×4) con línea punteada para recortar. Cada tarjeta: "Aquiles es tu lugar", QR de 36 mm, "Mesa NN", "Escaneá para ver la carta y armar tu pedido" y el código en chico. Botón "Imprimir" arriba (no se imprime).
+`https://<dominio>/?imprimir-qr=1`: 30 tarjetas ordenadas por mesa, 6 por hoja A4 (2×3, 93×88 mm, 5 hojas). Tarjeta oscura como la web, con filete dorado: "Aquiles / es tu lugar", "Mesa NN" grande, QR de 44 mm sobre fondo crema, "Escaneá y mirá la carta · Armá tu pedido y avisale al mozo" y el código en chico. Botón "Imprimir" arriba (no se imprime). **En la ventana de impresión activar "Gráficos de fondo"**, si no las tarjetas salen blancas.
 
 - La imagen del QR sale de `api.qrserver.com` (servicio externo; se le envía la URL de la mesa, sin datos personales).
 - La URL base sale de `location.origin + location.pathname`: **imprimir siempre desde el dominio definitivo**, porque los QR quedan atados a ese dominio.

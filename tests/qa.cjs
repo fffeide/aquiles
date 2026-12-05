@@ -2,6 +2,10 @@
 const { chromium } = require('playwright');
 const base = process.argv[2], out = process.argv[3];
 const results = [];
+async function openDock(p) {
+  await p.evaluate(() => { const c = document.querySelector('#carta'); window.scrollTo({ top: c.getBoundingClientRect().top + scrollY, behavior: 'instant' }); });
+  await p.waitForTimeout(150); await p.click('#dock');
+}
 const check = (name, ok, info = '') => results.push((ok ? 'PASS ' : 'FAIL ') + name + (info ? ' — ' + info : ''));
 
 async function newPage(b, opts = {}) {
@@ -88,7 +92,10 @@ async function newPage(b, opts = {}) {
   check('Dock visible con contador', st.dock && st.dockn === '2');
   check('Total calculado', /^\$/.test(st.total), st.total);
   check('Envío bloqueado sin nombre', st.send && st.err === 'Falta tu nombre.', st.err);
-  await p.click('#dock'); await p.waitForTimeout(200);
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(150);
+  const dockTop = await p.$eval('#dock', e => e.classList.contains('show'));
+  check('En el inicio no se muestra el botón de la comanda (aparece al llegar a la carta)', !dockTop);
+  await openDock(p); await p.waitForTimeout(200);
   check('Abre hoja de comanda en móvil', await p.evaluate(() => document.querySelector('#tkwrap').classList.contains('open')));
   await p.click('#tkitems [data-dec]');
   st = await p.evaluate(id => JSON.parse(sessionStorage.getItem('aq_cart'))[id], simpleId);
@@ -109,7 +116,7 @@ async function newPage(b, opts = {}) {
   await p.reload(); await p.waitForTimeout(300);
   check('Carrito persiste en la pestaña', await p.$eval('#tkitems', e => e.children.length) === 1);
   // eliminar
-  await p.click('#dock'); await p.click('#tkitems [data-dec]');
+  await openDock(p); await p.click('#tkitems [data-dec]');
   check('Eliminar producto vacía comanda', await p.$eval('#tkitems', e => e.children.length) === 0 && !(await p.$eval('#dock', e => e.classList.contains('show'))));
   await p.mouse.click(195, 40); await p.waitForTimeout(200);
   check('Hoja se cierra tocando el fondo', !(await p.evaluate(() => document.querySelector('#tkwrap').classList.contains('open'))));
@@ -118,7 +125,7 @@ async function newPage(b, opts = {}) {
   const pastaBtn = await p.$('#menu [data-add="spaghetti"], #menu [data-add^="option-spaghetti"]');
   if (pastaBtn) {
     await p.evaluate(() => { const b = document.querySelector('#menu [data-add="spaghetti"],#menu [data-add^="option-spaghetti"]'); b.click(); });
-    await p.click('#dock');
+    await openDock(p);
     const sel = await p.$('#tkitems select[data-extra-for]');
     check('Selector de salsa en comanda', !!sel);
     if (sel) {
@@ -157,7 +164,7 @@ async function newPage(b, opts = {}) {
   check('30 mesas con código único de 4 dígitos', codes.length === 30 && new Set(codes.map(c => c[0])).size === 30 && codes.every(([c]) => /^\d{4}$/.test(c)));
   await p.goto(base + '/?mesa=' + code7); await p.waitForTimeout(300);
   await p.evaluate(() => document.querySelector('#menu [data-ctl] [data-add]').click());
-  await p.click('#dock');
+  await openDock(p);
   const mesa = await p.evaluate(() => {
     const vis = s => { const e = document.querySelector(s); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; };
     return { where: document.querySelector('#tkwhere').textContent, help: vis('#table-help'), name: vis('#f-name'), addr: vis('#f-addr'), note: vis('#f-note'), seg: vis('#seg'), send: vis('#send'), total: vis('.tk-total'), dock: document.querySelector('#dock-label').textContent };

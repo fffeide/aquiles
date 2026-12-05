@@ -10,7 +10,10 @@
 - El aviso "agregado" queda arriba del botón de la comanda (y arriba de todo con la comanda abierta).
 - Asistente: los productos sugeridos usan el mismo bloque que la carta (precio, +, − n +, opciones).
 - Portada nueva: foto del frente de fondo, "Aquiles" grande, una línea, "Ver la carta" / "Cómo llegar" y dirección, horario y reservas ordenados. Sin "es tu lugar" ni "Ahora · …"; botones claros en vez de dorados.
-- QA: 94 pruebas.
+- Botón "Ver mi comanda": aparece recién al llegar a la carta; al volver al inicio se esconde.
+- Carta: sin el texto "Primero, lo de la …".
+- Hoja de QR rediseñada: tarjetas oscuras de 6 por A4.
+- QA: 95 pruebas.
 
 ## 2026-12-05 · Colores, carta por horario, asistente y carruseles
 
