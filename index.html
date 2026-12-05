@@ -1118,6 +1118,23 @@ var TOP = [];
   else rv.forEach(function(el){el.classList.add('in')});
   setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
 
+  (function(){
+    var section=$('#interior'),images=$('#interior .interior-photo img');
+    if(!section||!images.length)return;
+    var pending=images.length,loaded=0;
+    function settled(img,ok){
+      if(ok)loaded++;else{var card=img.closest('.interior-photo');if(card)card.hidden=true}
+      pending--;
+      if(pending===0&&loaded===0)section.hidden=true;
+    }
+    images.forEach(function(img){
+      if(img.complete)settled(img,img.naturalWidth>0);
+      else{
+        img.addEventListener('load',function(){settled(img,img.naturalWidth>0)},{once:true});
+        img.addEventListener('error',function(){settled(img,false)},{once:true});
+      }
+    });
+  })();
   renderMomentHighlights();renderMenu();setMode(mode);renderTicket();
 })();
 </script>
