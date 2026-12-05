@@ -22,7 +22,7 @@ html,body{background:#17110d}
 :root{
   --bg:#17110d;--bg2:#1f1610;--bg3:#2a1e15;
   --fg:#f4ead8;--mut:rgba(244,234,216,.64);--faint:rgba(244,234,216,.4);--line:rgba(244,234,216,.13);
-  --accent:#93aa5f;--accent-hi:#7e914f;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
+  --accent:#526b36;--accent-hi:#43582d;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1);--wrap:1240px;--pad:clamp(20px,4.4vw,56px);
 }
@@ -157,7 +157,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .variant-options{display:flex;flex-wrap:wrap;gap:6px}
 .variant-options button{display:inline-flex;align-items:center;gap:8px;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--fg);font:500 11px/1.2 var(--sans);text-align:left}
 .variant-options button:hover{border-color:var(--accent);background:rgba(147,170,95,.07)}
-.variant-options button span{color:var(--mut);font:10px var(--mono);white-space:nowrap}
+.variant-options button span{color:var(--mut);font:10px var(--mono);white-space:nowrap}.variant-options button span b{display:block;color:var(--fg);font:500 12px var(--sans)}.variant-options button span small{display:block;margin-top:3px;color:var(--faint);font:11px/1.35 var(--sans);white-space:normal}.assistant-product-link{display:inline;padding:0;border:0;border-bottom:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .chip{font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid rgba(147,170,95,.55);color:var(--accent)}
 .price{font:500 15px var(--mono);color:var(--fg);white-space:nowrap}
 .step{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--bg3);border:1px solid var(--line)}
@@ -711,7 +711,7 @@ var TOP = [];
 
   function variantProduct(item,options,label){
     if(!options.length)return '';
-    return stagedPicker(item.name,options,'item-variant',item.desc||'Elegí cantidad y opción');
+    return optionFamily(item.name,options,function(i){return i.choice||i.name});
   }
   function stagedPicker(title,items,kind,subtitle){
     if(!items.length)return '';
@@ -763,7 +763,7 @@ var TOP = [];
   function optionFamily(title,items,label){
     if(!items.length)return '';
     return '<div class="variant-family"><button type="button" class="variant-family-head" data-variant-toggle aria-expanded="false"><b>'+title+'</b><i>＋</i></button><div class="variant-options">'+items.map(function(i){
-      return '<button type="button" data-add="'+i.id+'"><span>'+label(i)+'</span><span>'+(i.price!=null?money(i.price):'Consultar')+'</span><i>＋</i></button>';
+      return '<button type="button" data-add="'+i.id+'"><span><b>'+label(i)+'</b>'+(i.desc?'<small>'+escapeMenuText(i.desc)+'</small>':'')+'</span><span>'+(i.price!=null?money(i.price):'Consultar')+'</span><i>＋</i></button>';
     }).join('')+'</div></div>';
   }
   var MENU_GROUPS=[
@@ -865,7 +865,7 @@ var TOP = [];
         MENU_FAMILIES.filter(function(rule){return rule.cat===c.cat}).forEach(function(rule){
           var family=items.filter(function(i){return rule.ids.indexOf(i.id)>-1});
           if(!family.length)return;
-          rows+=rule.title==='Empanadas'?stagedPicker('Empanadas',family,'empanadas'):optionFamily(rule.title,family,rule.label);
+          rows+=optionFamily(rule.title,family,rule.label);
           var familyIds=family.map(function(i){return i.id});
           items=items.filter(function(i){return familyIds.indexOf(i.id)<0});
         });
@@ -876,25 +876,25 @@ var TOP = [];
         if(c.cat==='Pizzas'){
           var pizzas=items.filter(function(i){return /^pizza-/.test(i.id)});
           items=items.filter(function(i){return !/^pizza-/.test(i.id)});
-          if(pizzas.length)rows+=stagedPicker('Pizzas',pizzas,'pizza');
+          if(pizzas.length)rows+=optionFamily('Pizzas',pizzas,function(i){return i.name});
         }
         if(c.cat==='Entradas'){
-          var provos=items.filter(function(i){return /^provoleta/.test(i.id)});items=items.filter(function(i){return !/^provoleta/.test(i.id)});if(provos.length)rows+=stagedPicker('Provoletas',provos,'provoleta');
+          var provos=items.filter(function(i){return /^provoleta/.test(i.id)});items=items.filter(function(i){return !/^provoleta/.test(i.id)});if(provos.length)rows+=optionFamily('Provoletas',provos,function(i){return i.name});
         }
         if(c.cat==='Ensaladas'){
-          var salads=items.filter(function(i){return i.id.indexOf('ensalada-')===0||['caesar','capresse','rucula-parmesano','mixta'].indexOf(i.id)>-1});items=items.filter(function(i){return salads.indexOf(i)<0});if(salads.length)rows+=stagedPicker('Ensaladas',salads,'ensaladas');
+          var salads=items.filter(function(i){return i.id.indexOf('ensalada-')===0||['caesar','capresse','rucula-parmesano','mixta'].indexOf(i.id)>-1});items=items.filter(function(i){return salads.indexOf(i)<0});if(salads.length)rows+=optionFamily('Ensaladas',salads,function(i){return i.name});
         }
         if(c.cat==='Milanesas y supremas'){
-          var milas=items.slice();items=[];if(milas.length)rows+=stagedPicker('Milanesas y supremas',milas,'milanesas');
+          var milas=items.slice();items=[];if(milas.length)rows+=optionFamily('Milanesas y supremas',milas,function(i){return i.name});
         }
         if(c.cat==='Especialidades · Ternera'){
-          var lomos=items.filter(function(i){return i.id.indexOf('lomo-')===0});items=items.filter(function(i){return lomos.indexOf(i)<0});if(lomos.length)rows+=stagedPicker('Lomos',lomos,'lomos');
+          var lomos=items.filter(function(i){return i.id.indexOf('lomo-')===0});items=items.filter(function(i){return lomos.indexOf(i)<0});if(lomos.length)rows+=optionFamily('Lomos',lomos,function(i){return i.name});
         }
         if(c.cat==='Pescados y mariscos'){
-          var salmones=items.filter(function(i){return i.id.indexOf('salmon-')===0});items=items.filter(function(i){return salmones.indexOf(i)<0});if(salmones.length)rows+=stagedPicker('Salmones',salmones,'salmones');
+          var salmones=items.filter(function(i){return i.id.indexOf('salmon-')===0});items=items.filter(function(i){return salmones.indexOf(i)<0});if(salmones.length)rows+=optionFamily('Salmones',salmones,function(i){return i.name});
         }
         if(c.cat==='Sandwiches y hamburguesas'){
-          var lomitos=items.filter(function(i){return i.id.indexOf('lomito-')===0});items=items.filter(function(i){return lomitos.indexOf(i)<0});if(lomitos.length)rows+=stagedPicker('Lomitos',lomitos,'lomitos');
+          var lomitos=items.filter(function(i){return i.id.indexOf('lomito-')===0});items=items.filter(function(i){return lomitos.indexOf(i)<0});if(lomitos.length)rows+=optionFamily('Lomitos',lomitos,function(i){return i.name});
         }
         if(c.cat==='Vinos'){
           var wines={},plain=[];
@@ -919,10 +919,8 @@ var TOP = [];
     $$('[data-pizza-builder]').forEach(syncPizzaBuilder);
   }
   $('#assistant-input').addEventListener('input',function(){
-    var value=this.value,query=norm(value).trim();
-    var conversational=/^(que|quiero|busco|recomiend|somos|hay|tienen|tenes|podemos|algo|donde|cual)\b/.test(query)||query.indexOf('?')>-1;
-    searchTerm=conversational?'':value;
-    renderMenu();
+    if(assistantCount<4){searchTerm='';return;}
+    searchTerm=this.value;renderMenu();
   });
   $('#menu').addEventListener('change',function(e){
     if(e.target.matches('[data-pizza-flavor],[data-pizza-size]'))syncPizzaBuilder(e.target.closest('[data-pizza-builder]'));
@@ -968,7 +966,7 @@ var TOP = [];
       var it=ALL[id],btn=document.createElement('button');
       btn.type='button';
       btn.style.cssText='border:1px solid rgba(147,170,95,.5);background:rgba(147,170,95,.14);color:var(--fg);border-radius:99px;padding:5px 10px;font:500 11.5px var(--mono);cursor:pointer';
-      btn.textContent='+ '+it.name+(it.price!=null?' ('+money(it.price)+')':'');
+      btn.textContent='+ '+it.name;
       btn.addEventListener('click',function(){cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();pulse();btn.textContent='✓ Sumado: '+it.name;btn.disabled=true});
       box.appendChild(btn);
     });
@@ -1130,8 +1128,8 @@ var TOP = [];
   function renderTicket(){
     var ids=Object.keys(cart),n=count(),li=$('#tkitems'),keys=ids.join(',');
     li.innerHTML=ids.map(function(id){
-      var item=ALL[id],extraId=cartExtras[id],extra=extraId&&ALL[extraId];
-      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+(extra?'<small class="line-extra-selected">+ '+extra.name+' · '+money(extra.price*cart[id])+'</small>':'')+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span>'+ticketExtraMarkup(id)+'</li>';
+      var item=ALL[id];
+      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span></li>';
     }).join('');
     lastKeys=keys;
     $('#tkempty').style.display=n?'none':'block';
@@ -1153,18 +1151,26 @@ var TOP = [];
     $$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
     $('#f-name').style.display='block';
     $('#f-addr').style.display=m==='delivery'?'block':'none';
-    var map={retiro:'Para retirar',delivery:'Delivery'};
-    $('#tkwhere').textContent=map[m];
+    var map={retiro:'Para retirar',delivery:'Delivery',mesa:'Mesa '+(tableNumber||'')};
+    $('#tkwhere').textContent=map[m]||'En mesa';
     $('#sendtxt').textContent='Enviar por WhatsApp';
+    $('#seg').style.display=m==='mesa'?'none':'';
+    $('#f-addr').style.display=m==='delivery'?'block':'none';
+    $('#f-note').style.display=m==='mesa'?'none':'';
+    $('#tktotal').parentElement.style.display=m==='mesa'?'none':'';
+    $('#send').style.display=m==='mesa'?'none':'';
     validate()
   }
   function validate(){
+    if(mode==='mesa'){ $('#send').disabled=true;$('#tkerr').textContent='';return; }
     var ok=count()>0,err='';
     if(ok&&!$('#in-name').value.trim()){ok=false;err='Falta tu nombre.'}
     if(ok&&mode==='delivery'&&!$('#in-addr').value.trim()){ok=false;err='Falta la dirección de entrega.'}
     $('#send').disabled=!ok;
     $('#tkerr').textContent=count()>0?err:''
   }
+  var tableNumber=new URLSearchParams(location.search).get('mesa');
+  if(tableNumber&&/^\\d{1,2}$/.test(tableNumber)){tableNumber=String(Math.min(30,Math.max(1,Number(tableNumber)))).padStart(2,'0');mode='mesa';}
   var d=new Date();var DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   $('#tkdate').textContent=DIAS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 
@@ -1234,6 +1240,10 @@ var TOP = [];
       }
     });
   })();
+  if(new URLSearchParams(location.search).get('imprimir-qr')==='1'){
+    var cards=Array.from({length:30},function(_,i){var n=String(i+1).padStart(2,'0'),url=location.origin+location.pathname+'?mesa='+n,qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(url);return '<article class="qr-card"><img src="'+qr+'" alt="QR mesa '+n+'"><b>MESA '+n+'</b><small>Aquiles · Escaneá para ver la carta</small></article>'}).join('');
+    document.body.innerHTML='<main class="qr-sheet"><header><h1>Aquiles</h1><p>Códigos QR · 30 mesas</p></header><section>'+cards+'</section></main><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#17110d;font-family:Arial,sans-serif}.qr-sheet header{text-align:center;margin:0 0 7mm}.qr-sheet h1{font:bold 26px Georgia;margin:0}.qr-sheet p{font-size:11px;margin:3px 0}.qr-sheet section{display:grid;grid-template-columns:repeat(5,1fr);gap:5mm}.qr-card{border:1px solid #bbb;border-radius:5px;padding:3mm 2mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;align-items:center;gap:2mm}.qr-card img{width:29mm;height:29mm}.qr-card b{font-size:10px;letter-spacing:1px}.qr-card small{font-size:6.5px;color:#555}</style>';setTimeout(function(){window.print()},700);return;
+  }
   renderMomentHighlights();renderMenu();setMode(mode);renderTicket();
 })();
 </script>
