@@ -1,40 +1,577 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f1ea"><title>aquiles · basta vale</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script><script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aquiles · Restaurante familiar en Villa Martelli · Carta y pedidos</title>
+<meta name="description" content="Aquiles es tu lugar. Restaurante familiar en Av. Mitre 298, Villa Martelli. Abierto todos los días de 7 a 1. Mirá la carta y armá tu pedido por WhatsApp.">
+<meta name="theme-color" content="#17110d">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Aquiles es tu lugar · Villa Martelli">
+<meta property="og:description" content="Restaurante familiar. Parrilla, picadas y porciones generosas. Armá tu pedido por WhatsApp.">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23ee6a38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"priceRange":"$$","acceptsReservations":true,"telephone":"+541134300731","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.5462728,"longitude":-58.5002215},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
+</script>
 <style>
-:root{--crema:#f5f1ea;--verde:#294a31;--deep:#1a1f1b;--marron:#8b6b4f;--rosa:#f3a5b1}*{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--verde);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer;border:0}.serif{font-family:'Playfair Display',serif}.pink{color:var(--rosa);font-style:italic}.wrap{max-width:1240px;margin:auto;padding:32px 5vw}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8vh}.brand{font-size:13px;letter-spacing:.18em;font-weight:700}.nav small{color:var(--marron)}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;min-height:65vh}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--marron)}h1{font:500 clamp(3.5rem,7vw,6.7rem)/.98 'Playfair Display',serif;letter-spacing:-.055em;margin:24px 0}p{line-height:1.7;color:var(--marron);max-width:480px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{padding:16px 22px;border-radius:999px;font-weight:600}.primary{background:var(--verde);color:var(--crema)}.secondary{background:transparent;color:var(--verde);border:1px solid #c9bbaa}.logo-card{background:var(--verde);border-radius:28px;min-height:390px;display:grid;place-items:center;position:relative;padding:35px;box-shadow:0 25px 70px #294a311c}.logo-card img{width:min(80%,390px);height:auto}.pill{position:absolute;bottom:22px;right:22px;background:var(--rosa);color:var(--verde);padding:10px 15px;border-radius:30px;font-size:12px;font-weight:700}.section{padding:90px 0 30px}.section h2{font:500 3rem 'Playfair Display',serif}.steps,.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step,.filter{border:1px solid #dfd5c8;border-radius:20px;padding:24px;min-height:150px}.step i{width:24px;height:24px}.step b{display:block;margin:25px 0 7px}.step span,.filter span{font-size:13px;color:var(--marron)}.filter{min-height:190px;display:flex;flex-direction:column;justify-content:end;color:var(--crema);border:0}.f1{background:linear-gradient(135deg,#b98a54,#634b36)}.f2{background:linear-gradient(135deg,#f3a5b1,#b66d82)}.f3{background:linear-gradient(135deg,#789276,#294a31)}.f4{background:linear-gradient(135deg,#aaa69b,#4f504b)}.screen{min-height:100vh;background:#111713;color:var(--crema);padding:24px;display:grid;grid-template-columns:1fr 350px;gap:22px}.video-wrap{position:relative;background:#202822;border-radius:24px;overflow:hidden;min-height:60vh;display:grid;place-items:center}.video-wrap video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scaleX(-1)}.count{position:absolute;font:500 15rem 'Playfair Display';text-shadow:0 5px 40px #0008}.side{background:var(--crema);color:var(--verde);border-radius:24px;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.side img{width:130px;margin-bottom:20px}.side canvas{width:190px!important;height:190px!important;background:white;padding:10px;border-radius:14px}.phone{max-width:520px;margin:auto;padding:28px 22px 120px}.phone h1{font-size:3.6rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{height:180px;border-radius:18px;padding:16px;color:white;text-align:left;display:flex;flex-direction:column;justify-content:end;border:3px solid transparent}.choice.selected{border-color:var(--verde);outline:3px solid var(--rosa)}.fixed{position:fixed;bottom:0;left:0;right:0;padding:18px 22px;background:#f5f1eaeF;backdrop-filter:blur(12px)}.fixed button{width:100%;max-width:480px;display:block;margin:auto}.hidden{display:none!important}.strip{width:min(100%,320px);height:auto;box-shadow:0 12px 30px #0002;border-radius:3px}.fish{position:absolute;color:var(--rosa);font-size:42px;opacity:.7}.result{text-align:center}.result h2{font:italic 2.4rem 'Playfair Display'}@media(max-width:760px){.wrap{padding:24px}.nav{margin-bottom:4vh}.hero{grid-template-columns:1fr;gap:35px}.logo-card{min-height:280px}.steps,.filters{grid-template-columns:1fr 1fr}.screen{grid-template-columns:1fr;padding:12px}.video-wrap{min-height:55vh}.side{min-height:270px}.count{font-size:9rem}.section{padding-top:60px}}
-</style></head>
+html,body{background:#17110d}
+:root{
+  --bg:#17110d;--bg2:#1f1610;--bg3:#2a1e15;
+  --fg:#f4ead8;--mut:rgba(244,234,216,.64);--faint:rgba(244,234,216,.4);--line:rgba(244,234,216,.13);
+  --accent:#ee6a38;--accent-hi:#ff8458;--ink:#1a0e08;--paper:#f1e7d3;--paper-ink:#1d140d;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1);--wrap:1240px;--pad:clamp(20px,4.4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;min-height:100dvh}
+::selection{background:rgba(238,106,56,.35);color:var(--fg)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* grano */
+body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 10px 0 24px;border-radius:99px;font:500 14.5px/1 var(--sans);letter-spacing:-.005em;border:1px solid transparent;transition:background .25s var(--soft),border-color .25s var(--soft),transform .2s var(--ease),box-shadow .25s var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--ink)}
+.btn-accent:hover{background:var(--accent-hi);box-shadow:0 10px 28px -10px rgba(238,106,56,.55)}
+.btn-ghost{padding:0 22px;border-color:var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--faint);background:rgba(244,234,216,.05)}
+.btn .arr{width:30px;height:30px;border-radius:50%;background:rgba(26,14,8,.16);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(2px) rotate(-45deg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* mantel (textura de fallback + identidad) */
+.mantel{background-color:var(--bg2);background-image:linear-gradient(rgba(238,106,56,.075) 50%,transparent 50%),linear-gradient(90deg,rgba(238,106,56,.075) 50%,transparent 50%);background-size:30px 30px}
+
+/* foto: el contenedor funciona con o sin imagen */
+.ph{position:relative;overflow:hidden;border-radius:26px;isolation:isolate;margin:0}
+.ph::before{content:attr(data-ghost);position:absolute;inset:0;display:grid;place-items:center;z-index:0;font:italic 400 clamp(90px,16vw,220px)/1 var(--serif);color:rgba(244,234,216,.06);letter-spacing:-.04em;pointer-events:none;overflow:hidden;white-space:nowrap}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--soft),transform 1.4s var(--ease);transform:scale(1.04);z-index:1}
+.ph img.ok{opacity:1;transform:none}
+.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 52%,rgba(12,7,3,.62))}
+.ph figcaption{position:absolute;left:18px;bottom:15px;right:18px;z-index:3;font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,234,216,.82);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
+/* nav */
+.nav{position:fixed;z-index:50;top:14px;left:0;right:0;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.nav-in{pointer-events:auto;width:min(100%,860px);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:7px 7px 7px 20px;border-radius:99px;background:rgba(31,22,16,.74);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 36px -14px rgba(0,0,0,.7);animation:drop .9s var(--ease) both}
+.nav.scrolled .nav-in{box-shadow:0 14px 40px -12px rgba(0,0,0,.85)}
+.logo{font:500 25px/1 var(--serif);letter-spacing:-.035em;display:inline-flex;align-items:baseline;gap:3px}
+.logo i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-1px)}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--mut)}
+.nav-links a{position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:42px;padding:0 6px 0 18px;font-size:13.5px;white-space:nowrap}
+.nav .btn .arr{width:28px;height:28px}
+.mesa-bar{position:fixed;z-index:49;top:76px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--ink);font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px -10px rgba(238,106,56,.6)}
+.has-mesa .mesa-bar{display:flex;animation:drop .8s var(--ease) .4s both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.has-mesa .mesa-bar{animation-name:dropx}
+@keyframes dropx{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:118px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.dot{width:7px;height:7px;border-radius:50%;background:#7bd389;flex:none}
+.status.closed .dot{background:var(--accent)}
+h1{font:500 clamp(74px,12.6vw,196px)/.86 var(--serif);letter-spacing:-.045em;margin:24px 0 0;font-optical-sizing:auto}
+h1 .l{display:block;overflow:hidden;padding:.03em 0 .1em}
+h1 .l>span{display:block;animation:rise 1.05s var(--ease) both}
+h1 .l:nth-child(1)>span{animation-delay:.15s}
+h1 .l:nth-child(2)>span{animation-delay:.3s}
+h1 em{font:italic 400 .52em/1 var(--serif);color:var(--mut);letter-spacing:-.035em}
+@keyframes rise{from{transform:translateY(112%)}to{transform:none}}
+.fade{animation:fadeup .9s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.lede{max-width:33rem;margin-top:30px;font-size:clamp(16px,1.4vw,18.5px);line-height:1.6;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;font:500 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.strip b{font-weight:500;color:var(--mut)}
+.hero-art{position:relative;justify-self:end;width:min(100%,470px)}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 30px 30px;animation:settle 1.7s var(--ease) .2s both}
+.arch::before{font-size:clamp(150px,22vw,320px)}
+@keyframes settle{from{opacity:0;transform:translateY(34px) scale(1.04)}to{opacity:1;transform:none}}
+.mini{position:absolute;left:-36px;bottom:42px;z-index:5;width:200px;padding:14px 16px 20px;background:var(--paper);color:var(--paper-ink);font:400 11px/1.55 var(--mono);transform:rotate(-4deg);box-shadow:0 18px 40px -14px rgba(0,0,0,.7);animation:fadeup 1s var(--ease) 1.2s both}
+.mini::after,.tk::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -6px 0,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -6px 0;background-size:12px 12px;background-repeat:repeat-x}
+.mini b{display:block;letter-spacing:.14em;font-weight:500;font-size:10px;border-bottom:1px dashed rgba(29,20,13,.35);padding-bottom:6px;margin-bottom:6px}
+.mini span{display:flex;justify-content:space-between}
+.mini u{display:block;margin-top:8px;text-decoration:none;color:var(--accent);font-weight:500}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:19px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 46s linear infinite}
+.marq span{font:500 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.marq i{font-style:normal;color:var(--accent);margin-left:46px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* secciones */
+section{position:relative}
+.sec{padding:clamp(86px,11vw,150px) 0}
+.kick{display:inline-flex;align-items:center;gap:14px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.kick::before{content:'';width:32px;height:1px;background:var(--accent)}
+h2{font:500 clamp(40px,5.6vw,84px)/.96 var(--serif);letter-spacing:-.04em;margin-top:22px;text-wrap:balance}
+h2 em{font-style:italic;font-weight:400;color:var(--mut)}
+.sub{margin-top:22px;max-width:34rem;font-size:17px;line-height:1.6;color:var(--mut)}
+.head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* carta + comanda */
+.carta-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:clamp(28px,4vw,64px);align-items:start}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:46px}
+.pick{position:relative}
+.pick .ph{aspect-ratio:4/5;border-radius:24px}
+.pick .ph::before{font-size:clamp(70px,9vw,130px)}
+.pick .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pick h3{font:500 clamp(22px,2.2vw,28px)/1.02 var(--serif);letter-spacing:-.025em;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.pick small{display:block;margin-top:6px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,234,216,.75)}
+.round{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--accent);color:var(--ink);transition:transform .25s var(--ease),background .2s}
+.round:hover{background:var(--accent-hi);transform:scale(1.06)}
+.round:active{transform:scale(.93)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{min-height:40px;padding:0 17px;border-radius:99px;border:1px solid var(--line);font:500 13.5px/1 var(--sans);color:var(--mut);transition:all .2s var(--soft)}
+.tab:hover{color:var(--fg);border-color:var(--faint)}
+.tab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cat{margin-top:34px}
+.cat>h3{display:flex;align-items:center;gap:14px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.cat>h3::after{content:'';flex:1;height:1px;background:var(--line)}
+.item{display:flex;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
+.item .t{flex:1;min-width:0}
+.item h4{margin:0;font:500 clamp(21px,2vw,26px)/1.08 var(--serif);letter-spacing:-.025em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item p{margin-top:5px;font-size:14.5px;color:var(--mut);max-width:34rem}
+.chip{font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid rgba(238,106,56,.55);color:var(--accent)}
+.price{font:500 15px var(--mono);color:var(--fg);white-space:nowrap}
+.step{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--bg3);border:1px solid var(--line)}
+.step button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.step button:hover{background:rgba(244,234,216,.1)}
+.step b{min-width:28px;text-align:center;font:500 15px var(--mono)}
+.add{width:46px;height:46px}
+.note-p{margin-top:30px;font:500 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--faint);max-width:44rem}
+
+/* ticket */
+.tkwrap{position:sticky;top:96px}
+.tk{position:relative;background:var(--paper);color:var(--paper-ink);padding:22px 22px 24px;font:400 13px/1.5 var(--mono);box-shadow:0 30px 60px -24px rgba(0,0,0,.8);margin-bottom:10px;transform:rotate(.6deg)}
+.tk-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px dashed rgba(29,20,13,.4)}
+.tk-head b{font:500 17px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.tk-head span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.tk-meta{display:flex;justify-content:space-between;gap:10px;margin:10px 0 12px;font-size:11px;opacity:.7}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:rgba(29,20,13,.08);margin-bottom:12px}
+.seg button{min-height:38px;border-radius:9px;font:500 11.5px/1.1 var(--mono);letter-spacing:.04em;color:rgba(29,20,13,.7);transition:all .2s var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
+.tk-empty{padding:22px 4px;text-align:center;font-size:12px;opacity:.65;border:1px dashed rgba(29,20,13,.3);border-radius:10px;margin:6px 0}
+.tk-items li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dotted rgba(29,20,13,.3);animation:print .5s var(--ease) both}
+@keyframes print{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.tk-items .q{font-weight:500;min-width:34px}
+.tk-items .n{flex:1;line-height:1.35}
+.tk-items .m{display:inline-flex;gap:2px}
+.tk-items .m button{width:30px;height:30px;border-radius:7px;font-size:16px;line-height:1;color:var(--paper-ink);background:rgba(29,20,13,.08)}
+.tk-items .m button:hover{background:rgba(29,20,13,.18)}
+.fld{display:block;margin-top:10px}
+.fld span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.fld input,.fld textarea{width:100%;font:400 13px/1.4 var(--mono);padding:10px 11px;border-radius:9px;border:1px solid rgba(29,20,13,.28);background:rgba(255,255,255,.45);color:var(--paper-ink);outline:0;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--paper-ink);background:#fff}
+.tk-total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;padding-top:12px;border-top:1px dashed rgba(29,20,13,.4);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tk-total b{font:500 18px var(--serif);text-transform:none;letter-spacing:-.01em}
+.tk .btn{width:100%;padding:0 22px;justify-content:space-between;min-height:52px}
+.tk .btn-accent{background:var(--paper-ink);color:var(--paper)}
+.tk .btn-accent:hover{background:#000;box-shadow:none}
+.tk .btn .arr{background:rgba(241,231,211,.18)}
+.tk-note{margin-top:10px;font-size:10.5px;line-height:1.5;opacity:.6;text-align:center}
+.tk-err{margin-top:8px;font-size:11px;color:#a8331a;min-height:1em}
+.dock{display:none}
+
+/* lugar */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.sp{position:relative;min-height:340px;grid-column:span 6}
+.sp:nth-child(1),.sp:nth-child(4){grid-column:span 7}
+.sp:nth-child(2),.sp:nth-child(3){grid-column:span 5}
+.sp .ph{position:absolute;inset:0;border-radius:28px}
+.sp .ph::before{font-size:clamp(100px,14vw,200px)}
+.sp .in{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 28px}
+.sp .no{font:500 11px/1 var(--mono);letter-spacing:.18em;color:rgba(244,234,216,.7)}
+.sp h3{font:500 clamp(28px,3vw,42px)/1 var(--serif);letter-spacing:-.035em;margin-top:10px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.sp p{margin-top:8px;max-width:26rem;font-size:15px;line-height:1.5;color:rgba(244,234,216,.82);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.perks span{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.perks svg{color:var(--accent)}
+
+/* visitanos */
+.vis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+.addr{font:500 clamp(26px,3vw,40px)/1.08 var(--serif);letter-spacing:-.03em;margin-top:34px}
+.addr small{display:block;margin-top:10px;font:400 15px/1.5 var(--sans);letter-spacing:0;color:var(--mut)}
+.hours{margin-top:30px;display:grid;gap:0;max-width:30rem}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div:first-child{border-top:1px solid var(--line)}
+.hours b{font:500 14px var(--mono);letter-spacing:.04em}
+.cards{display:grid;gap:12px}
+.card{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s var(--soft),transform .35s var(--ease)}
+.card:hover{border-color:rgba(238,106,56,.55);transform:translateY(-2px)}
+.card .ci{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.card small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.card b{display:block;font:500 clamp(21px,2vw,26px)/1.1 var(--serif);letter-spacing:-.025em}
+.card .go{margin-left:auto;color:var(--faint)}
+
+.foot{border-top:1px solid var(--line);padding:38px 0 calc(38px + env(safe-area-inset-bottom))}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;font-size:13px;color:var(--faint)}
+.foot a:hover{color:var(--fg)}
+
+/* ===== responsive ===== */
+@media (max-width:1020px){
+  .carta-grid{grid-template-columns:1fr}
+  .tkwrap{position:fixed;z-index:70;left:0;right:0;bottom:0;top:auto;max-height:90dvh;overflow:auto;padding:0 12px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .55s var(--ease);visibility:hidden}
+  .tkwrap.open{transform:none;visibility:visible}
+  .tk{transform:none;margin-bottom:12px;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+  .scrim{position:fixed;inset:0;z-index:65;background:rgba(8,5,2,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s var(--soft)}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .dock{display:flex;position:fixed;z-index:60;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:58px;padding:7px 7px 7px 22px;align-items:center;justify-content:space-between;border-radius:99px;background:var(--accent);color:var(--ink);font:500 14.5px/1 var(--sans);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transform:translateY(160%);transition:transform .5s var(--ease)}
+  .dock.show{transform:none}
+  .dock .n{width:44px;height:44px;border-radius:50%;background:rgba(26,14,8,.16);display:grid;place-items:center;font:500 15px var(--mono)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero{min-height:0;padding-top:104px}
+  .hero-art{justify-self:start;width:min(100%,440px);margin-top:10px}
+  .vis{grid-template-columns:1fr}
+  .sp:nth-child(n){grid-column:span 6}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .top3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+  .top3::-webkit-scrollbar{display:none}
+  .top3 .pick{flex:0 0 74%;scroll-snap-align:start}
+  .sp:nth-child(n){grid-column:span 12;min-height:300px}
+  .mini{left:-8px;bottom:24px;width:178px}
+}
+@media (max-width:560px){
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:space-between}
+  .hero-cta .btn-ghost{justify-content:center}
+  .item{gap:12px}
+  .mesa-bar{top:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}</style></noscript>
+</head>
 <body>
-<main id="home" class="wrap"><nav class="nav"><div class="brand">BASTA VALE <span style="color:var(--rosa)">✦</span></div><small>un recuerdo para llevar</small></nav><section class="hero"><div><div class="eyebrow">fotocabina · basta vale</div><h1 id="home-title">llevate tu tira de <em class="pink">basta vale</em></h1><p>cuatro fotos, un filtro, una tira para guardar de recuerdo (o tirar al feed). escaneá el qr de la tele y dale.</p><div class="actions"><button class="btn primary" id="open-tv-link">abrir pantalla de la tele ↗</button><button class="btn secondary" id="how-it-works-link">cómo funciona</button></div></div><div class="logo-card" id="home-logo-card"><img src="https://customer-assets.emergentagent.com/job_110bf2d9-a7fc-403a-b302-062b8f872a7d/artifacts/bfd3giv7_logos%20%7C%20basta%20vale%20-%20logo%20%283%29.png" alt="basta vale"><span class="pill">✦ 4 estilos disponibles</span></div></section><section class="section" id="how"><div class="eyebrow">así de fácil</div><h2>¿cómo funciona?</h2><div class="steps"><div class="step"><i data-lucide="tv"></i><b>01 · mirá la tele</b><span>encontrá el qr en pantalla.</span></div><div class="step"><i data-lucide="smartphone"></i><b>02 · escaneá</b><span>conectá tu celular en un toque.</span></div><div class="step"><i data-lucide="camera"></i><b>03 · elegí y posá</b><span>cuatro fotos, cuatro momentos.</span></div><div class="step"><i data-lucide="download"></i><b>04 · guardala</b><span>descargá y compartí tu tira.</span></div></div></section><section class="section"><div class="eyebrow">tu mood, tu filtro</div><h2>cuatro estilos</h2><div class="filters"><div class="filter f1"><b>retro film</b><span>cálido y amarillento</span></div><div class="filter f2"><b>rosado</b><span>suave y romántico</span></div><div class="filter f3"><b>verde jardín</b><span>fresco y natural</span></div><div class="filter f4"><b>vintage</b><span>blanco y negro cálido</span></div></div></section><footer class="section"><small>BASTA VALE · VILLA MARTELLI</small></footer></main>
-<section id="tv" class="screen hidden"><div class="video-wrap"><video id="tv-video" autoplay playsinline muted></video><div id="tv-countdown" class="count hidden"></div><div id="tv-flash" class="hidden" style="position:absolute;inset:0;background:white"></div><div id="tv-camera-help" style="z-index:2;text-align:center"><h2 class="serif">encendé la cámara</h2><button class="btn primary" id="start-camera-button">encender cámara</button></div></div><aside class="side" id="tv-qr-card"><img src="https://customer-assets.emergentagent.com/job_110bf2d9-a7fc-403a-b302-062b8f872a7d/artifacts/rzqs2xa8_logos%20%7C%20basta%20vale%20-%20logo%20%286%29.png" alt="basta vale"><h2 class="serif">escaneá y conectate</h2><canvas id="tv-qr-code"></canvas><p>elegí tu filtro desde el celular y mirá cómo queda en la tele.</p><small id="tv-status">esperando a alguien ✦</small></aside><aside class="side hidden" id="tv-done-card"><h2 class="serif">¡qué divinas!</h2><img id="tv-strip" class="strip" alt="tu tira de fotos"></aside></section>
-<section id="phone" class="hidden"><div class="phone"><div class="brand">BASTA VALE ✦ <span id="connected">conectado</span></div><div id="phone-picker"><h1 class="serif">elegí <em class="pink">tu estilo</em></h1><p id="tv-hint">mirá la tele para ver cómo queda. el filtro se aplica en vivo a la cámara grande mientras vas tocando.</p><div class="grid" id="filter-grid"><button class="choice f1" data-filter="retro-film"><b>retro film</b><span>cálido y amarillento</span></button><button class="choice f2" data-filter="rosado"><b>rosado</b><span>suave y romántico</span></button><button class="choice f3" data-filter="verde-jardin"><b>verde jardín</b><span>fresco y natural</span></button><button class="choice f4" data-filter="vintage"><b>vintage</b><span>blanco y negro cálido</span></button></div></div><div id="phone-capturing" class="hidden result"><h1 class="serif">¡mirá a la tele!</h1><p>tu tira está en camino ✦</p></div><div id="phone-result" class="hidden result"><h2 id="result-title">¡qué fotones!</h2><img id="strip-image" class="strip" alt="tu tira"><p><button class="btn primary" id="download-strip-button">guardar / compartir</button></p><p id="phone-downloaded-banner" class="hidden">¡guardada! la tele se reinicia sola en unos segundos.</p></div><div id="phone-error" class="hidden result"><h2 class="serif">esta sesión expiró.</h2><p>escaneá el qr de la tele otra vez ✦</p></div></div><div class="fixed" id="capture-bar"><button class="btn primary" id="capture-photos-button" disabled>elegí un filtro primero</button></div></section>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#" aria-label="Aquiles, inicio">Aquiles<i></i></a>
+    <nav class="nav-links" aria-label="Principal"><a href="#carta">Carta</a><a href="#lugar">El lugar</a><a href="#visitanos">Visitanos</a></nav>
+    <a class="btn btn-accent" href="#carta" id="navcta">Pedir ahora <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</header>
+<div class="mesa-bar" id="mesabar" role="status"><span class="dot"></span><span id="mesatxt">Estás en la mesa</span></div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status fade" id="status" style="animation-delay:.05s"><span class="dot"></span><span id="statustxt">Todos los días · 07:00 a 01:00</span></div>
+      <h1 aria-label="Aquiles es tu lugar">
+        <span class="l"><span>Aquiles</span></span>
+        <span class="l"><span><em>es tu lugar.</em></span></span>
+      </h1>
+      <p class="lede fade" style="animation-delay:.75s">Restaurante familiar en Villa Martelli. Desayuno, almuerzo, merienda y cena de 7 a 1 de la mañana, con parrilla, picadas y porciones generosas.</p>
+      <div class="hero-cta fade" style="animation-delay:.87s">
+        <a class="btn btn-accent" href="#carta">Armar mi pedido <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=-34.5462728,-58.5002215" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="strip fade" style="animation-delay:.99s"><span>Av. Mitre 298 <b>· Villa Martelli</b></span><span>Reservas <b>11 3430-0731</b></span></div>
+    </div>
+    <div class="hero-art">
+      <figure class="ph arch mantel" data-ghost="A">
+        <img src="fotos/hero.jpg" alt="Fachada y salón de Aquiles en Mitre y Laprida, Villa Martelli" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+        <figcaption>Mitre y Laprida · Villa Martelli</figcaption>
+      </figure>
+      <a class="mini" href="#carta" aria-hidden="true" tabindex="-1"><b>COMANDA</b><span><i style="font-style:normal">2 × Picada</i></span><span><i style="font-style:normal">1 × Bife de chorizo</i></span><u>→ WhatsApp</u></a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Desayunos</span><span><i>✦</i></span><span>Almuerzos</span><span><i>✦</i></span><span>Meriendas</span><span><i>✦</i></span><span>Cenas</span><span><i>✦</i></span><span>Parrilla</span><span><i>✦</i></span><span>Picadas</span><span><i>✦</i></span><span>Pastas</span><span><i>✦</i></span><span>Pizzas</span><span><i>✦</i></span><span>Delivery</span><span><i>✦</i></span>
+  <span>Desayunos</span><span><i>✦</i></span><span>Almuerzos</span><span><i>✦</i></span><span>Meriendas</span><span><i>✦</i></span><span>Cenas</span><span><i>✦</i></span><span>Parrilla</span><span><i>✦</i></span><span>Picadas</span><span><i>✦</i></span><span>Pastas</span><span><i>✦</i></span><span>Pizzas</span><span><i>✦</i></span><span>Delivery</span><span><i>✦</i></span>
+</div></div>
+
+<!-- ============ CARTA + COMANDA ============ -->
+<section class="sec" id="carta">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">[ 01 ] La carta</span>
+      <h2>Elegí lo que <em>se te antoje.</em></h2>
+      <p class="sub">Tocá los platos y tu comanda se arma sola. Al final, se abre WhatsApp con el pedido listo para el restaurante.</p>
+    </div>
+
+    <div class="carta-grid">
+      <div>
+        <div class="top3 rv" id="top3"></div>
+        <div class="tabs rv" id="tabs" role="group" aria-label="Categorías de la carta"></div>
+        <div id="menu" class="rv"></div>
+        <p class="note-p">Carta armada con los platos más pedidos. Si buscás algo que no está acá, consultalo por WhatsApp o en el salón.</p>
+      </div>
+
+      <div class="tkwrap" id="tkwrap">
+        <aside class="tk" id="tk" aria-label="Tu comanda">
+          <div class="tk-head"><b>Aquiles</b><span>Comanda Nº <span id="tkn">0000</span></span></div>
+          <div class="tk-meta"><span id="tkdate">—</span><span id="tkwhere">—</span></div>
+          <div class="seg" role="group" aria-label="Cómo querés recibirlo" id="seg">
+            <button type="button" data-mode="salon" aria-pressed="false">En mesa</button>
+            <button type="button" data-mode="retiro" aria-pressed="false">Retiro</button>
+            <button type="button" data-mode="delivery" aria-pressed="false">Delivery</button>
+          </div>
+          <ul class="tk-items" id="tkitems"></ul>
+          <div class="tk-empty" id="tkempty">Tu comanda está vacía.<br>Sumá algo de la carta.</div>
+
+          <label class="fld" id="f-mesa"><span>N° de mesa</span><input id="in-mesa" inputmode="numeric" autocomplete="off" placeholder="Ej: 7"></label>
+          <label class="fld" id="f-name"><span>Tu nombre</span><input id="in-name" autocomplete="given-name" placeholder="Ej: Lucía"></label>
+          <label class="fld" id="f-addr"><span>Dirección de entrega</span><input id="in-addr" autocomplete="street-address" placeholder="Calle, número, piso/depto"></label>
+          <label class="fld"><span>Aclaraciones (opcional)</span><textarea id="in-note" rows="2" placeholder="Sin sal, punto de la carne, alergias…"></textarea></label>
+
+          <div class="tk-total"><span>Total</span><b id="tktotal">A confirmar</b></div>
+          <button class="btn btn-accent" id="send" type="button" disabled><span id="sendtxt">Enviar por WhatsApp</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <div class="tk-err" id="tkerr" role="alert"></div>
+          <p class="tk-note">Se abre WhatsApp con tu pedido escrito. El restaurante te confirma el total y el tiempo.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="scrim" id="scrim"></div>
+<button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span>Ver mi comanda</span><span class="n" id="dockn">0</span></button>
+
+<!-- ============ EL LUGAR ============ -->
+<section class="sec" id="lugar" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">[ 02 ] El lugar</span>
+      <h2>Un salón para <em>cada ocasión.</em></h2>
+      <p class="sub">Planta baja, primer piso, vereda y terraza. Elegí dónde sentarte, sea un almuerzo de domingo o un festejo.</p>
+    </div>
+    <div class="bento rv">
+      <article class="sp"><figure class="ph mantel" data-ghost="01"><img src="fotos/planta-baja.jpg" alt="Salón de planta baja de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">01 / Planta baja</span><h3>Amplio y luminoso</h3><p>Mesas cómodas para la familia, los amigos o un café a cualquier hora.</p></div></article>
+      <article class="sp"><figure class="ph mantel" data-ghost="02"><img src="fotos/primer-piso.jpg" alt="Salón del primer piso de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">02 / Primer piso</span><h3>Para grupos y festejos</h3><p>Más lugar para cumpleaños y reuniones grandes.</p></div></article>
+      <article class="sp"><figure class="ph mantel" data-ghost="03"><img src="fotos/vereda.jpg" alt="Mesas en la vereda de Aquiles sobre Av. Mitre" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">03 / Vereda</span><h3>Afuera, con calefacción</h3><p>Mesas sobre la avenida, también en invierno.</p></div></article>
+      <article class="sp"><figure class="ph mantel" data-ghost="04"><img src="fotos/terraza.jpg" alt="Terraza de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">04 / Terraza</span><h3>Para los días lindos</h3><p>Aire libre arriba de todo, cuando el clima acompaña.</p></div></article>
+    </div>
+    <div class="perks rv">
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi gratis</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Tarjetas</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 20v-8a6 6 0 0 1 12 0v8M4 20h16"/></svg>Sillitas altas</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservas</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg>Para llevar</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-9H8"/></svg>Delivery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITANOS ============ -->
+<section class="sec" id="visitanos" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap vis">
+    <div class="rv">
+      <span class="kick">[ 03 ] Visitanos</span>
+      <h2>Mitre y <em>Laprida.</em></h2>
+      <p class="addr">Av. Bartolomé Mitre 298<small>Villa Martelli, Vicente López. A pocas cuadras de la General Paz.</small></p>
+      <div class="hours" aria-label="Horarios">
+        <div><span>Lunes a domingo</span><b>07:00 — 01:00</b></div>
+        <div><span>Desayuno, almuerzo, merienda y cena</span><b>Todo el día</b></div>
+        <div><span>Menú ejecutivo de asado</span><b>Viernes</b></div>
+      </div>
+    </div>
+    <div class="cards rv">
+      <a class="card" href="https://www.google.com/maps/dir/?api=1&destination=-34.5462728,-58.5002215" target="_blank" rel="noopener"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Cómo llegar</small><b>Abrir en Google Maps</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="card" href="tel:+541134300731"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Reservas e info</small><b>11 3430-0731</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="card" href="tel:+541164464100"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-9H8"/></svg></span><span><small>Delivery</small><b>11 6446-4100</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="card" href="https://www.instagram.com/aquilesestulugar/" target="_blank" rel="noopener"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M17 7h.01"/></svg></span><span><small>Instagram</small><b>@aquilesestulugar</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <span class="logo">Aquiles<i></i></span>
+  <span>© 2026 Aquiles · Av. Mitre 298, Villa Martelli</span>
+  <span>Sitio por <a href="https://tabora.ar" target="_blank" rel="noopener">Tábora</a></span>
+</div></footer>
+
 <script>
-const $=s=>document.querySelector(s), filters={
-'retro-film':{css:'sepia(.4) contrast(1.1) brightness(1.05) saturate(1.3) hue-rotate(-10deg)',tint:null,vignette:true,label:'retro film'},
-rosado:{css:'sepia(.15) contrast(1.05) saturate(1.2)',tint:'rgba(243,165,177,.22)',label:'rosado'},
-'verde-jardin':{css:'sepia(.1) contrast(1.1) saturate(1.2)',tint:'rgba(41,74,49,.18)',label:'verde jardín'},
-vintage:{css:'grayscale(1) sepia(.35) contrast(1.2) brightness(.95)',label:'vintage'}};
-const names=['que-divinas','salimos-bombones','tira-iconica','modo-diva-on','ay-que-fotones','que-belleza','amo-esta-foto','fotaza-total','salimos-rebien','tira-favorita','que-divass','miradas-de-modelo'];
-let sessionId='',selected='',stream=null,frames=[],phase='idle',stripUrl='',poller=null;
-function route(){let p=location.pathname;if(p==='/tv'){show('tv');startTV()}else if(p.startsWith('/c/')){show('phone');sessionId=p.split('/')[2];pairPhone()}else show('home')}
-function show(id){['home','tv','phone'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id))}
-$('#open-tv-link').onclick=()=>location.href='/tv';$('#how-it-works-link').onclick=()=>$('#how').scrollIntoView({behavior:'smooth'});
-async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});$('#tv-video').srcObject=stream;$('#tv-camera-help').classList.add('hidden')}catch(e){$('#tv-camera-help').classList.remove('hidden');$('#tv-camera-help h2').textContent=e.name==='NotAllowedError'?'permitinos usar la cámara y reintentá':e.name==='NotFoundError'?'no encontramos una cámara conectada':e.name==='NotReadableError'?'la cámara está siendo usada por otra app':'no pudimos encender la cámara';}}
-$('#start-camera-button').onclick=startCamera;
-async function startTV(){await startCamera();sessionId=crypto.randomUUID();await QRCode.toCanvas($('#tv-qr-code'),location.origin+'/c/'+sessionId,{width:220,margin:1});$('#tv-status').textContent='esperando a alguien ✦';poller=setInterval(()=>{const s=localStorage.getItem('aquiles:'+sessionId);if(!s)return;const data=JSON.parse(s);if(data.filter){$('#tv-video').style.filter=filters[data.filter].css;$('#tv-status').textContent='filtro: '+filters[data.filter].label}if(data.phase==='capturing'&&phase!=='capturing')capture();if(data.phase==='done'){phase='done';$('#tv-qr-card').classList.add('hidden');$('#tv-done-card').classList.remove('hidden');$('#tv-strip').src=data.strip;setTimeout(()=>{clearInterval(poller);startTV()},data.downloaded?15000:75000)}},500)}
-function pairPhone(){if(!sessionId){phoneError();return}localStorage.setItem('aquiles:'+sessionId,JSON.stringify({paired:true,phase:'idle'}));setInterval(()=>{const s=localStorage.getItem('aquiles:'+sessionId);if(!s)phoneError()},1500)}
-function phoneError(){$('#phone-picker').classList.add('hidden');$('#phone-error').classList.remove('hidden');$('#capture-bar').classList.add('hidden')}
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{selected=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));$('#capture-photos-button').disabled=false;$('#capture-photos-button').textContent='sacar 4 fotos';localStorage.setItem('aquiles:'+sessionId,JSON.stringify({paired:true,filter:selected,phase:'ready'}))});
-$('#capture-photos-button').onclick=()=>{if(!selected)return;$('#phone-picker').classList.add('hidden');$('#phone-capturing').classList.remove('hidden');$('#capture-bar').classList.add('hidden');localStorage.setItem('aquiles:'+sessionId,JSON.stringify({filter:selected,phase:'capturing'}))};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function captureFrame(video){const c=document.createElement('canvas');c.width=528;c.height=396;const ctx=c.getContext('2d'),vw=video.videoWidth,vh=video.videoHeight,sw=Math.min(vw,vh*4/3),sh=sw*3/4,sx=(vw-sw)/2,sy=(vh-sh)/2;ctx.translate(528,0);ctx.scale(-1,1);ctx.drawImage(video,sx,sy,sw,sh,0,0,528,396);return c}
-async function renderStrip(){await document.fonts.ready;const c=document.createElement('canvas');c.width=600;c.height=1788;const x=c.getContext('2d');x.fillStyle='#f5f1ea';x.fillRect(0,0,600,1788);for(let i=0;i<600;i++){x.fillStyle='rgba(139,107,79,.08)';x.fillRect(Math.random()*600,Math.random()*1788,1,1)}const f=filters[selected];frames.forEach((frame,i)=>{let y=36+i*(396+18);x.save();x.filter=f.css;x.drawImage(frame,36,y,528,396);x.restore();if(f.tint){x.fillStyle=f.tint;x.fillRect(36,y,528,396)}if(f.vignette){let g=x.createRadialGradient(300,y+198,80,300,y+198,370);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(50,30,20,.55)');x.fillStyle=g;x.fillRect(36,y,528,396)}x.strokeStyle='rgba(139,107,79,.35)';x.lineWidth=2;x.strokeRect(36,y,528,396)});const fy=36+4*396+3*18;x.textAlign='center';x.fillStyle='#294a31';x.font='600 28px "DM Sans"';x.fillText('@basta.vale',300,fy+80);x.fillStyle='#8b6b4f';x.font='500 18px "DM Sans"';x.fillText(new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/','.'),300,fy+112);x.fillStyle='#f3a5b1';x.font='24px serif';[[18,24],[582,24],[18,1764],[582,1764]].forEach(([a,b])=>x.fillText('♓',a,b));return c.toDataURL('image/png')}
-async function capture(){if(phase==='capturing')return;phase='capturing';frames=[];const video=$('#tv-video');for(let i=0;i<4;i++){for(let n=3;n>0;n--){$('#tv-countdown').textContent=n;$('#tv-countdown').classList.remove('hidden');await sleep(850)}$('#tv-countdown').classList.add('hidden');frames.push(captureFrame(video));$('#tv-flash').classList.remove('hidden');await sleep(360);$('#tv-flash').classList.add('hidden');await sleep(900)}stripUrl=await renderStrip();localStorage.setItem('aquiles:'+sessionId,JSON.stringify({phase:'done',strip:stripUrl,filter:selected,downloaded:false}));phase='done'}
-$('#download-strip-button').onclick=async()=>{const filename=names[Math.floor(Math.random()*names.length)]+'.png',blob=await(await fetch(stripUrl)).blob(),file=new File([blob],filename,{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'mi tira en basta vale',text:'¡pasamos por basta vale! @basta.vale ✦'})}catch(e){if(e.name==='AbortError')return}}else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}$('#phone-downloaded-banner').classList.remove('hidden');const s=JSON.parse(localStorage.getItem('aquiles:'+sessionId)||'{}');s.downloaded=true;localStorage.setItem('aquiles:'+sessionId,JSON.stringify(s))};
-lucide.createIcons();route();
-</script></body></html>
+/* ================= CONFIGURACIÓN (lo único que hay que tocar) ================= */
+var CONFIG = {
+  whatsapp: '5491164464100',      // número que recibe los pedidos (formato internacional, sin + ni espacios)
+  mesaPorDefecto: true            // si el QR trae ?mesa=7, el pedido arranca "En mesa"
+};
+/* Carta: price en pesos (número) o null si todavía no se cargó. Si todos los platos de un pedido tienen precio, la comanda suma el total. */
+var MENU = [
+  {cat:'Para picar', items:[
+    {id:'picada', name:'Picada', desc:'Medallones, papas fritas, mozzarella y cebolla.', price:null},
+    {id:'rabas', name:'Rabas', desc:'En canasta, tiernas.', price:null},
+    {id:'empanadas', name:'Empanadas', desc:'Fritas de carne cortada a cuchillo, o de pollo al horno.', price:null}
+  ]},
+  {cat:'Parrilla', items:[
+    {id:'bife', name:'Bife de chorizo', desc:'Con papas rejilla.', price:null},
+    {id:'ribs', name:'Ribs a la barbacoa', desc:'Costillas con salsa barbacoa.', price:null},
+    {id:'bondiola', name:'Bondiola a la pimienta', desc:'', price:null},
+    {id:'matambre', name:'Matambre con mostaza y miel', desc:'Con papas rústicas.', price:null},
+    {id:'asado', name:'Menú ejecutivo de asado', desc:'', price:null, tag:'Viernes'}
+  ]},
+  {cat:'Pescados', items:[
+    {id:'trucha', name:'Trucha a la manteca negra', desc:'Con timbal de arroz.', price:null},
+    {id:'salmon', name:'Salmón rosado', desc:'Con guarnición.', price:null}
+  ]},
+  {cat:'Pastas y pizzas', items:[
+    {id:'sorrentinos', name:'Sorrentinos de bondiola braseada', desc:'', price:null},
+    {id:'noquis', name:'Ñoquis', desc:'', price:null},
+    {id:'pizzas', name:'Pizzas', desc:'', price:null}
+  ]},
+  {cat:'Dulce y café', items:[
+    {id:'helado', name:'Helado', desc:'En copa.', price:null},
+    {id:'cafe', name:'Café', desc:'', price:null},
+    {id:'te', name:'Té con algo dulce', desc:'Para la merienda.', price:null}
+  ]},
+  {cat:'Para tomar', items:[
+    {id:'chopp', name:'Chopp', desc:'Choppera bien fría en la mesa.', price:null},
+    {id:'tragos', name:'Tragos', desc:'', price:null}
+  ]}
+];
+var TOP = [
+  {id:'picada', cap:'La de siempre', img:'picada', ghost:'P'},
+  {id:'bife', cap:'A la parrilla', img:'bife', ghost:'B'},
+  {id:'ribs', cap:'Para compartir', img:'ribs', ghost:'R'}
+];
+/* ============================================================================== */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var ALL={}; MENU.forEach(function(c){c.items.forEach(function(i){i.cat=c.cat;ALL[i.id]=i})});
+  var money=function(n){return '$'+n.toLocaleString('es-AR')};
+
+  /* ---------- estado abierto / cerrado (hora de Buenos Aires) ---------- */
+  function baHour(){try{var p=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var h=+p.filter(function(x){return x.type==='hour'})[0].value%24,m=+p.filter(function(x){return x.type==='minute'})[0].value;return h+m/60}catch(e){return null}}
+  (function(){var h=baHour();if(h===null)return;var open=(h>=7||h<1);var st=$('#status');$('#statustxt').textContent=open?'Abierto ahora · hasta la 1 AM':'Cerrado ahora · abre a las 7:00';st.classList.toggle('closed',!open)})();
+
+  /* ---------- nav ---------- */
+  var nav=$('#nav');addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>80)},{passive:true});
+
+  /* ---------- mesa (?mesa=7) ---------- */
+  var qs=new URLSearchParams(location.search), mesaQ=(qs.get('mesa')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,4);
+  if(mesaQ){document.body.classList.add('has-mesa');$('#mesatxt').textContent='Estás en la mesa '+mesaQ;$('#navcta').childNodes[0].nodeValue='Pedir a la mesa '}
+
+  /* ---------- estado de la comanda ---------- */
+  var cart={}, mode=(mesaQ&&CONFIG.mesaPorDefecto)?'salon':'retiro';
+  try{var s=JSON.parse(sessionStorage.getItem('aq_cart')||'{}');Object.keys(s).forEach(function(k){if(ALL[k]&&s[k]>0)cart[k]=s[k]})}catch(e){}
+  var num=(function(){try{var n=sessionStorage.getItem('aq_n');if(!n){n=String(Math.floor(100+Math.random()*900)).padStart(4,'0');sessionStorage.setItem('aq_n',n)}return n}catch(e){return '0427'}})();
+  $('#tkn').textContent=num;
+  var save=function(){try{sessionStorage.setItem('aq_cart',JSON.stringify(cart))}catch(e){}};
+  var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};
+
+  /* ---------- render: más pedidos + carta ---------- */
+  var plus='<svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>';
+  $('#top3').innerHTML=TOP.map(function(t){var it=ALL[t.id];return '<article class="pick"><figure class="ph mantel" data-ghost="'+t.ghost+'"><img src="fotos/'+t.img+'.jpg" alt="'+it.name+'" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+it.name+'</h3><small>'+t.cap+'</small></div><button class="round" type="button" data-add="'+it.id+'" aria-label="Agregar '+it.name+'">'+plus+'</button></div></article>'}).join('');
+  var cur='Todo';
+  var tabs=['Todo'].concat(MENU.map(function(c){return c.cat}));
+  $('#tabs').innerHTML=tabs.map(function(t){return '<button class="tab" type="button" data-tab="'+t+'" aria-pressed="'+(t===cur)+'">'+t+'</button>'}).join('');
+  function renderMenu(){
+    $('#menu').innerHTML=MENU.filter(function(c){return cur==='Todo'||c.cat===cur}).map(function(c){
+      return '<div class="cat"><h3>'+c.cat+'</h3>'+c.items.map(function(i){
+        return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+(i.tag?'<span class="chip">'+i.tag+'</span>':'')+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>'}).join('')+'</div>'}).join('');
+    $$('[data-ctl]').forEach(drawCtl);
+  }
+  function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
+
+  /* ---------- render: ticket ---------- */
+  var lastKeys='';
+  function renderTicket(){
+    var ids=Object.keys(cart), n=count();
+    var li=$('#tkitems');
+    var keys=ids.join(',');
+    li.innerHTML=ids.map(function(id){var i=ALL[id];return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+i.name+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span></li>'}).join('');
+    lastKeys=keys;
+    $('#tkempty').style.display=n?'none':'block';
+    var priced=ids.length>0&&ids.every(function(id){return ALL[id].price!=null});
+    $('#tktotal').textContent=priced?money(ids.reduce(function(a,id){return a+ALL[id].price*cart[id]},0)):'A confirmar';
+    $$('[data-ctl]').forEach(drawCtl);
+    $('#dockn').textContent=n;$('#dock').classList.toggle('show',n>0);
+    validate();
+  }
+  function setMode(m){mode=m;$$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
+    $('#f-mesa').style.display=m==='salon'?'block':'none';
+    $('#f-name').style.display=m==='salon'?'none':'block';
+    $('#f-addr').style.display=m==='delivery'?'block':'none';
+    var map={salon:mesaQ?'Mesa '+mesaQ:'En el salón',retiro:'Para retirar',delivery:'Delivery'};$('#tkwhere').textContent=map[m];
+    if(mesaQ)$('#in-mesa').value=mesaQ;
+    $('#sendtxt').textContent=m==='salon'?'Pedir a la mesa':'Enviar por WhatsApp';
+    validate()}
+  function validate(){var ok=count()>0,err='';
+    if(ok&&mode==='salon'&&!$('#in-mesa').value.trim()){ok=false;err='Falta el número de mesa.'}
+    if(ok&&mode!=='salon'&&!$('#in-name').value.trim()){ok=false;err='Falta tu nombre.'}
+    if(ok&&mode==='delivery'&&!$('#in-addr').value.trim()){ok=false;err='Falta la dirección de entrega.'}
+    $('#send').disabled=!ok;$('#tkerr').textContent=count()>0?err:''}
+  var d=new Date();var DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  $('#tkdate').textContent=DIAS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+
+  /* ---------- eventos ---------- */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-add]'),dc=e.target.closest('[data-dec]'),tb=e.target.closest('[data-tab]'),md=e.target.closest('#seg [data-mode]');
+    if(a){var id=a.getAttribute('data-add');cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();if(innerWidth>1020&&!document.querySelector('.tk-items li'))return;pulse()}
+    else if(dc){var id2=dc.getAttribute('data-dec');cart[id2]=(cart[id2]||0)-1;if(cart[id2]<=0)delete cart[id2];save();renderTicket()}
+    else if(tb){cur=tb.getAttribute('data-tab');$$('.tab').forEach(function(t){t.setAttribute('aria-pressed',String(t===tb))});renderMenu()}
+    else if(md){setMode(md.getAttribute('data-mode'))}
+  });
+  function pulse(){var t=$('#tk');t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)'}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
+  ['#in-mesa','#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',validate)});
+
+  /* ---------- enviar por WhatsApp ---------- */
+  $('#send').addEventListener('click',function(){
+    var ids=Object.keys(cart);if(!ids.length)return;
+    var L=[];
+    L.push('*Pedido para Aquiles* · Comanda Nº '+num);
+    if(mode==='salon')L.push('*En mesa:* '+($('#in-mesa').value.trim()));
+    if(mode==='retiro'){L.push('*Para retirar*');L.push('Nombre: '+$('#in-name').value.trim())}
+    if(mode==='delivery'){L.push('*Delivery*');L.push('Nombre: '+$('#in-name').value.trim());L.push('Dirección: '+$('#in-addr').value.trim())}
+    L.push('');
+    ids.forEach(function(id){var i=ALL[id];L.push(cart[id]+' × '+i.name+(i.price!=null?' ('+money(i.price*cart[id])+')':''))});
+    var note=$('#in-note').value.trim();if(note){L.push('');L.push('Aclaraciones: '+note)}
+    L.push('');L.push('Total: '+$('#tktotal').textContent);
+    window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
+  });
+
+  /* ---------- comanda como hoja en mobile ---------- */
+  var wrap=$('#tkwrap'),scrim=$('#scrim');
+  function openSheet(o){wrap.classList.toggle('open',o);scrim.classList.toggle('on',o);document.body.style.overflow=o?'hidden':''}
+  $('#dock').addEventListener('click',function(){openSheet(true)});
+  scrim.addEventListener('click',function(){openSheet(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')openSheet(false)});
+  addEventListener('resize',function(){if(innerWidth>1020)openSheet(false)});
+  $('#send').addEventListener('click',function(){if(innerWidth<=1020)setTimeout(function(){openSheet(false)},300)});
+
+  /* ---------- reveal ---------- */
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}
+  else rv.forEach(function(el){el.classList.add('in')});
+  setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
+
+  renderMenu();setMode(mode);renderTicket();
+})();
+</script>
+</body>
+</html>
