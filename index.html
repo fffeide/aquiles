@@ -1011,7 +1011,7 @@ var TOP = [];
     if(matches.length)return {reply:'Encontré estas opciones en la carta. Podés sumarlas a tu comanda:',ids:matches.slice(0,4).map(function(i){return i.id}),act:'none'};
     return {reply:'No tengo esa información confirmada en la carta disponible. Consultá directamente con Aquiles.',ids:[],act:'none'};
   }
-  var assistantCount=0,assistantHistory=[];
+  var assistantCount=0;
   var thinkingMessages=[
     'Cocinando una respuesta…',
     'Buscando el condimento justo…',
@@ -1055,7 +1055,7 @@ var TOP = [];
       var local=matchLocalIntent(v);
       if(local){await wait(350);result=local}
       else{
-        var payload={message:v,history:assistantHistory.slice(-8)};
+        var payload={message:v};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json();
         if(res.status===429){assistantCount=4;result={reply:'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
@@ -1064,8 +1064,7 @@ var TOP = [];
       }
       stopThinking();
       await assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
-      assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});
-      assistantHistory=assistantHistory.slice(-8);
+
     }catch(error){
       result={reply:'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.',ids:[],act:'none'};
       stopThinking();
