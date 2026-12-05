@@ -966,8 +966,8 @@ var TOP = [];
       var it=ALL[id],btn=document.createElement('button');
       btn.type='button';
       btn.style.cssText='border:1px solid rgba(147,170,95,.5);background:rgba(147,170,95,.14);color:var(--fg);border-radius:99px;padding:5px 10px;font:500 11.5px var(--mono);cursor:pointer';
-      btn.textContent='+ '+it.name;
-      btn.addEventListener('click',function(){cart[id]=Math.min(20,(cart[id]||0)+1);save();renderTicket();pulse();btn.textContent='✓ Sumado: '+it.name;btn.disabled=true});
+      btn.textContent=it.name;
+      btn.addEventListener('click',function(){var target=document.querySelector('#menu [data-add="'+id+'"]');if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true});}});
       box.appendChild(btn);
     });
     if(act==='reserva'){
@@ -1153,6 +1153,7 @@ var TOP = [];
     $('#f-addr').style.display=m==='delivery'?'block':'none';
     var map={retiro:'Para retirar',delivery:'Delivery',mesa:'Mesa '+(tableNumber||'')};
     $('#tkwhere').textContent=map[m]||'En mesa';
+    if(m==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+' · '+($('#in-name').value.trim()||'Sin nombre');
     $('#sendtxt').textContent='Enviar por WhatsApp';
     $('#seg').style.display=m==='mesa'?'none':'';
     $('#f-addr').style.display=m==='delivery'?'block':'none';
@@ -1182,7 +1183,7 @@ var TOP = [];
     else if(md){setMode(md.getAttribute('data-mode'))}
   });
   function pulse(){var t=$('#tk');t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)'}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
-  ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',validate)});
+  ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',function(){validate();if(mode==='mesa')$('#tkwhere').textContent='Mesa '+(tableNumber||'')+' · '+($('#in-name').value.trim()||'Sin nombre')})});
 
   /* ---------- enviar por WhatsApp ---------- */
   $('#send').addEventListener('click',function(){
