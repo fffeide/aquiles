@@ -686,6 +686,12 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
 .hero-vid.on{opacity:1}
 .hero-bg::after{z-index:1}
 @media(prefers-reduced-motion:reduce){.hero-vid{display:none}}
+/* Celular: el video vertical ocupa toda la pantalla; el texto queda abajo sobre un degradé */
+@media(max-width:1020px){
+  .hero-bg{inset:0;height:auto;width:100%}
+  .hero-bg img,.hero-vid{object-position:50% 40%}
+  .hero-bg::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(23,17,13,.9) 30%,rgba(23,17,13,.55) 50%,rgba(23,17,13,.08) 72%,rgba(23,17,13,.3) 100%)}
+}
 </style>
 </head>
 <body>
@@ -938,9 +944,12 @@ var TOP = [];
   /* ---------- mesa (?mesa=7) ---------- */
   /* ---------- estado de la comanda ---------- */
   var cart={},cartExtras={},mode='retiro';
+  // La comanda guardada vence a las 3 horas sin cambios: en una visita nueva (otro día, o del almuerzo a la cena) arranca vacía.
+  var CART_TTL=3*60*60*1000;
+  try{var savedAt=Number(sessionStorage.getItem('aq_cart_t'))||0;if(!savedAt||Date.now()-savedAt>CART_TTL){sessionStorage.removeItem('aq_cart');sessionStorage.removeItem('aq_extras');sessionStorage.removeItem('aq_cart_t')}}catch(e){}
   try{var savedCart=JSON.parse(sessionStorage.getItem('aq_cart')||'{}');Object.keys(savedCart).forEach(function(k){if(ALL[k]&&!EXTRA_ITEM_IDS.has(k)&&savedCart[k]>0)cart[k]=savedCart[k]})}catch(e){}
   try{var savedExtras=JSON.parse(sessionStorage.getItem('aq_extras')||'{}');Object.keys(savedExtras).forEach(function(k){if(cart[k]&&ALL[savedExtras[k]])cartExtras[k]=savedExtras[k]})}catch(e){}
-  var save=function(){try{sessionStorage.setItem('aq_cart',JSON.stringify(cart));sessionStorage.setItem('aq_extras',JSON.stringify(cartExtras))}catch(e){}};
+  var save=function(){try{sessionStorage.setItem('aq_cart',JSON.stringify(cart));sessionStorage.setItem('aq_extras',JSON.stringify(cartExtras));sessionStorage.setItem('aq_cart_t',String(Date.now()))}catch(e){}};
   var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};
 
   /* ---------- render: más pedidos + carta ---------- */
