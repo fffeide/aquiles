@@ -1,0 +1,30 @@
+# Changelog
+
+## 2026-12-05 · Recuperación del sitio y versionado del Worker
+
+**Estado de producción encontrado:** el Worker publicado era idéntico al `index.html` de `main` (commit `ecd6efb`), y ese HTML tenía un error de sintaxis en `pulse()`. Resultado: en producción no se veía la carta, ni los destacados, ni funcionaban la comanda, el asistente ni el modo mesa. Solo se veía el HTML estático.
+
+### Corregido (`index.html`)
+- `pulse()`: comilla sin cerrar → SyntaxError que apagaba todo el script.
+- `renderTicket()` y `setMode()`: `$(...).forEach` (TypeError) → `$$(...)`. Rompía el dock, la validación del botón de envío y el modo mesa.
+- `norm()`: regex con doble escape eliminaba las letras f/u y los dígitos y no quitaba acentos. Rompía el buscador.
+- `matchLocalIntent()`: `\\b` con doble escape nunca matcheaba; reservas/horario/dirección/pagos se mandaban a Gemini gastando cuota.
+- Extras en la comanda: el `<select>` de salsas/adicionales se había perdido en `15e4218` (el total y WhatsApp lo seguían contemplando). Restaurado, también para variantes.
+- Selector de extras se salía del ticket en mobile.
+- Modo mesa mostraba "Mesa 07 · Sin nombre" con el campo de nombre oculto.
+- Galería: si fallan todas las fotos se oculta la sección (antes quedaba el título solo).
+
+### Agregado
+- `worker/worker.js`: lógica del Worker tal como estaba publicada.
+- `scripts/build-worker.mjs`: genera `dist/worker.js` (verificado byte a byte contra lo publicado).
+- `tests/serve.mjs`, `tests/qa.cjs`: harness local con Gemini simulado y QA con Playwright (55/56).
+- `docs/`, `README.md`, este archivo.
+
+## Anterior (resumen del historial de git)
+- `ecd6efb` Errores de la API del asistente visibles en el chat.
+- `1ffa20f` Página 404 con marca.
+- `99ba99e` Inicialización de `fullMenuOpen` y espaciado del título.
+- `cde27f7` Comanda de mesa para mostrar al mozo.
+- `28986c1` Galería no bloquea por imágenes lazy.
+- `2e24a36` Sin historial de conversación en la IA.
+- `15e4218` 30 QR de mesa (en este commit se perdió el selector de extras).
