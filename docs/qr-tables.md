@@ -2,27 +2,35 @@
 
 ## Estado
 
-Verificado en navegador (harness local): `?mesa=7` → "Mesa 07", ayuda "Llamá al mozo y mostrá esta comanda para confirmar tu pedido.", dock "Mostrar comanda al mozo", sin nombre/dirección/aclaraciones/total/botón de WhatsApp/selector retiro-delivery. **Pendiente:** escanear un QR impreso real contra producción.
+Verificado en navegador (harness local): `?mesa=<código de la mesa 7>` → "Mesa 07", ayuda "Estás en la mesa — Cuando termines de elegir, avisale al mozo y mostrale esta comanda para confirmar tu pedido.", dock "Mostrar comanda al mozo", sin nombre/dirección/aclaraciones/total/botón de WhatsApp/selector retiro-delivery. **Pendiente:** escanear un QR impreso real contra producción.
 
-## Formato del QR (no cambiar sin migrar los impresos)
+## Formato del QR (no cambiar sin reimprimir)
 
 ```
-https://<dominio>/?mesa=NN      NN = 01..30
+https://<dominio>/?mesa=XXXX      XXXX = código aleatorio de 4 dígitos de esa mesa
 ```
 
-Generado en `?imprimir-qr=1` (l. 1240): 30 tarjetas en grilla A4 5×6, imagen del QR desde `api.qrserver.com` (servicio externo; la URL de la mesa se le envía a ese tercero; no contiene datos personales). La URL base sale de `location.origin + location.pathname`, así que **imprimir siempre desde `https://<dominio>/?imprimir-qr=1` con el dominio definitivo**: los QR impresos quedan atados a ese dominio.
+- Los códigos están en `CONFIG.mesas` (al principio del script de `index.html`): `{"código": número de mesa}`, 30 mesas.
+- El QR lleva el **código**, no el número de mesa: así no se puede pasar a la mesa de otro cambiando un número en el link (`?mesa=7` no hace nada).
+- Si se cambia el código de una mesa, hay que reimprimir **solo** ese QR. Para agregar una mesa, sumar una entrada nueva con un código de 4 dígitos que no exista.
 
-## Interpretación (l. 1185)
+## Hoja para imprimir
 
-- Acepta 1 o 2 dígitos: `7`, `07`, `30`. Fuera de rango se acota: `0` → 01, `31`/`99` → 30.
-- Cualquier otra cosa (`abc`, `007`) → modo normal (retiro).
+`https://<dominio>/?imprimir-qr=1`: 30 tarjetas ordenadas por mesa, 12 por hoja A4 (3×4) con línea punteada para recortar. Cada tarjeta: "Aquiles es tu lugar", QR de 36 mm, "Mesa NN", "Escaneá para ver la carta y armar tu pedido" y el código en chico. Botón "Imprimir" arriba (no se imprime).
+
+- La imagen del QR sale de `api.qrserver.com` (servicio externo; se le envía la URL de la mesa, sin datos personales).
+- La URL base sale de `location.origin + location.pathname`: **imprimir siempre desde el dominio definitivo**, porque los QR quedan atados a ese dominio.
+
+## Interpretación
+
+- Solo 4 dígitos que existan en `CONFIG.mesas` activan el modo mesa.
+- Cualquier otra cosa (`7`, `07`, `0000`, `abc`) → modo normal (retiro).
 - El modo mesa no se guarda: depende del parámetro en la URL.
 
 ## Flujo
 
-Escanear → carta → agregar → ver comanda (dock "Mostrar comanda al mozo") → llamar al mozo → el personal confirma y carga. **No se envía nada a WhatsApp ni a ningún servidor.**
+Escanear → carta → agregar → ver comanda (dock "Mostrar comanda al mozo") → avisar al mozo → el personal confirma y carga. **No se envía nada a WhatsApp ni a ningún servidor.** La comanda no tiene número (no hay base de datos que lo respalde).
 
 ## Riesgos
 
-- Cualquiera puede escribir `?mesa=5` a mano: es solo una etiqueta visual, no autentica nada. Correcto para este flujo (el mozo confirma).
-- El acotado 0→01 / 31→30 puede mostrar una mesa que no es la del cliente si alguien tipea mal; los QR impresos siempre traen 01–30.
+- El código es una etiqueta, no una contraseña: quien estuvo sentado en una mesa conoce su código. Alcanza para este flujo porque el mozo confirma cada pedido en la mesa.

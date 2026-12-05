@@ -23,7 +23,7 @@ Auditoría 2026-12-05 sobre el código (repo + Worker publicado), siguiendo la g
 - Cookie `HttpOnly; Secure; SameSite=Lax; Path=/api/assistant`, firmada con HMAC y comparación en tiempo constante.
 - La respuesta de la IA se pinta con `textContent`; los IDs se validan contra la carta en el servidor y `act` contra una lista cerrada.
 - Datos del usuario (nombre, dirección, aclaraciones) solo van al link de WhatsApp con `encodeURIComponent`. No se envían a ningún servidor propio. El modo mesa no manda nada.
-- `?mesa=` validado por regex.
+- `?mesa=` solo acepta los códigos de 4 dígitos de `CONFIG.mesas`; el número de mesa a mano no activa el modo mesa.
 - `x-frame-options: DENY` + `frame-ancestors 'none'`, HSTS, `nosniff`, `referrer-policy`, `permissions-policy`.
 - `innerHTML` solo con datos internos (`MENU`, constantes) y textos escapados.
 

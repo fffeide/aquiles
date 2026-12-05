@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-05 · Mesas con código, portada nueva y asistente con bloques de la carta
+
+- Mesas: el QR lleva un código aleatorio de 4 dígitos por mesa (`CONFIG.mesas`), no el número. `?mesa=7` ya no activa el modo mesa.
+- Hoja de QR (`?imprimir-qr=1`): 12 tarjetas por A4 con línea de corte, código visible y botón "Imprimir".
+- Modo mesa: "Estás en la mesa — avisale al mozo y mostrale esta comanda".
+- Comanda sin número inventado (no hay base de datos que lo respalde); el WhatsApp dice "Pedido para Aquiles".
+- Productos simples: la cantidad se ve una sola vez (sin "En tu comanda · n" al lado del − n +).
+- El aviso "agregado" queda arriba del botón de la comanda (y arriba de todo con la comanda abierta).
+- Asistente: los productos sugeridos usan el mismo bloque que la carta (precio, +, − n +, opciones).
+- Portada nueva: foto del frente de fondo, "Aquiles" grande, una línea, "Ver la carta" / "Cómo llegar" y dirección, horario y reservas ordenados. Sin "es tu lugar" ni "Ahora · …"; botones claros en vez de dorados.
+- QA: 94 pruebas.
+
 ## 2026-12-05 · Colores, carta por horario, asistente y carruseles
 
 - Colores: el verde se reemplaza por el dorado de las arañas del salón (`#c9995a`), sacado de las fotos del local.
