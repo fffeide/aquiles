@@ -304,6 +304,12 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .assistant-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .assistant-actions button{border:1px solid rgba(238,106,56,.5);background:rgba(238,106,56,.12);color:var(--fg);border-radius:99px;padding:7px 11px;font:500 11.5px var(--mono);cursor:pointer}
 .assistant-actions a{display:inline-flex;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:7px 12px;font:600 11.5px var(--sans);text-decoration:none}
+.variant-family{margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.variant-family-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;text-align:left;background:rgba(255,255,255,.018);font:500 13px var(--sans);color:var(--fg)}
+.variant-family-head i{font:18px var(--sans);font-style:normal;color:var(--accent);transition:transform .25s}
+.variant-family.open .variant-family-head i{transform:rotate(45deg)}
+.variant-family .variant-options{display:none;padding:0 12px 12px}
+.variant-family.open .variant-options{display:grid;animation:collection-reveal .3s ease both}
 .menu-collection{margin:16px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.018)}
 .menu-collection-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;text-align:left;background:linear-gradient(110deg,rgba(238,106,56,.12),rgba(255,255,255,.015));cursor:pointer}
 .menu-collection-copy{display:flex;flex-direction:column;gap:6px}
@@ -668,7 +674,7 @@ var TOP = [
   var DRINK_CATS=['Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos'];
   function optionFamily(title,items,label){
     if(!items.length)return '';
-    return '<div class="variant-family"><h4>'+title+'</h4><div class="variant-options">'+items.map(function(i){
+    return '<div class="variant-family"><button type="button" class="variant-family-head" data-variant-toggle aria-expanded="false"><b>'+title+'</b><i>＋</i></button><div class="variant-options">'+items.map(function(i){
       return '<button type="button" data-add="'+i.id+'">'+label(i)+'<span>'+(i.price!=null?money(i.price):'Consultar')+'</span></button>';
     }).join('')+'</div></div>';
   }
@@ -718,6 +724,7 @@ var TOP = [
     $('#assistant-input').value='';searchTerm='';this.hidden=true;renderMenu();$('#assistant-input').focus();
   });
   $('#menu').addEventListener('click',function(e){
+    var variant=e.target.closest('[data-variant-toggle]');if(variant){var family=variant.parentElement;family.classList.toggle('open');variant.setAttribute('aria-expanded',String(family.classList.contains('open')));return}
     var group=e.target.closest('.menu-collection-head');if(group){var card=group.parentElement;card.classList.toggle('open');group.setAttribute('aria-expanded',String(card.classList.contains('open')));return}
     var title=e.target.closest('.cat.vinos>h3');
     if(title){var section=title.parentElement;section.classList.toggle('open');title.setAttribute('aria-expanded',String(section.classList.contains('open')))}
