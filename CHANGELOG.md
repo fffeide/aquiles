@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 · Lo'uxury en "El espacio"
+
+- La tarjeta de la terraza pasa a ser Lo'uxury, la terraza VIP que abre de noche, con el video nuevo (14 s, mudo, en loop, se carga al verse).
+
 ## 2026-12-05 · Espacio con dos videos y carruseles más prolijos
 
 - "El espacio": video del salón, Noches de salón, video de la terraza y La esquina.
