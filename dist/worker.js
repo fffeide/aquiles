@@ -28,7 +28,7 @@ const RESPONSE_SCHEMA = {
   type: "OBJECT",
   properties: {
     r: { type: "STRING", description: "Respuesta directa, sin saludo, máximo 180 caracteres." },
-    ids: { type: "ARRAY", items: { type: "STRING" }, description: "Hasta 4 IDs exactos de la carta." },
+    ids: { type: "ARRAY", items: { type: "STRING" }, description: "Hasta 6 IDs exactos de la carta." },
     act: { type: "STRING", enum: ["none", "reserva", "delivery"] }
   },
   required: ["r", "ids", "act"]
@@ -170,7 +170,7 @@ const SYSTEM_BASE = [
   "La categoría Platos celíacos identifica las opciones marcadas así en la carta. No garantices ausencia de contaminación cruzada ni declares aptos otros productos.",
   "Si piden una recomendación muy amplia, sugerí 2 o 3 opciones concretas de los resultados en lugar de hacer preguntas.",
   "Datos del local (solo si los preguntan): Av. Bartolomé Mitre 298, Villa Martelli. Todos los días de 07:00 a 01:00. Reservas al 11 3430-0731.",
-  "En ids poné hasta 4 IDs exactos de los productos que mencionás, en el mismo orden. act: 'reserva' si quieren reservar, 'delivery' si preguntan por envío, si no 'none'.",
+  "En ids poné hasta 6 IDs exactos de los productos que mencionás (si piden varias cosas, al menos uno de cada una), en el mismo orden. act: 'reserva' si quieren reservar, 'delivery' si preguntan por envío, si no 'none'.",
   "Ejemplos de tono (no copies los productos):",
   "Pregunta: algo para compartir → r: 'Para compartir, la Gran Picada Román o la Tabla Aquiles, que trae rabas, aros de cebolla y milanesitas de muzzarella.'",
   "Pregunta: tienen milanesas? → r: 'Sí: con guarnición, napolitana, a la suiza o a la Maryland, de ternera o suprema.'",
@@ -290,7 +290,7 @@ async function handleAssistant(request, env) {
   const geminiBody = JSON.stringify({
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents,
-    generationConfig: { temperature: 0.3, maxOutputTokens: 120, responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA }
+    generationConfig: { temperature: 0.3, maxOutputTokens: 320, responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA }
   });
   // Un reintento ante saturación o fallas pasajeras de Gemini (429/500/503), que son la causa más común de "la IA no anda".
   let upstream, data;
@@ -322,7 +322,7 @@ async function handleAssistant(request, env) {
   const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
   let parsed;
   try { parsed = JSON.parse(raw); } catch (e) { return json({ error: "No pude preparar una respuesta. Probá de nuevo.", remaining: SESSION_LIMIT - nextCount }, 502, { "set-cookie": cookie }); }
-  const validIds = Array.isArray(parsed.ids) ? parsed.ids.filter(id => MENU.some(c => c.items.some(i => i.id === id))).slice(0, 4) : [];
+  const validIds = Array.isArray(parsed.ids) ? parsed.ids.filter(id => MENU.some(c => c.items.some(i => i.id === id))).slice(0, 6) : [];
   const act = ["none", "reserva", "delivery"].includes(parsed.act) ? parsed.act : "none";
   return json({ reply: stripGreeting(parsed.r || "No pude procesar la consulta, probá buscando en la carta.").slice(0, 260), ids: validIds, act, remaining: SESSION_LIMIT - nextCount }, 200, { "set-cookie": cookie });
 }
