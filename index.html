@@ -131,6 +131,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+/* Fallback: el contenido nunca depende del observer para ser visible */
+.js .rv{opacity:1;transform:none}
 
 /* carta + comanda */
 .carta-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:clamp(28px,4vw,64px);align-items:start}
