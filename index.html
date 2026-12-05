@@ -271,37 +271,44 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   .js .rv{opacity:1;transform:none}
 }
 
-/* buscador y asistente de carta */
-.carta-tools{display:grid;gap:18px;margin:0 0 28px}
-.menu-search{display:flex;align-items:center;gap:12px;padding:0 18px;min-height:62px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
-.menu-search svg{flex:none;color:var(--accent)}
-.menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px var(--sans)}
-.menu-search input::placeholder{color:var(--faint)}
-.menu-search button{color:var(--mut);font-size:13px}
-.assistant{border:1px solid rgba(238,106,56,.28);border-radius:20px;background:linear-gradient(135deg,rgba(238,106,56,.09),rgba(31,22,16,.88));overflow:hidden}
-.assistant-head{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line)}
-.assistant-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:var(--ink);font:600 17px var(--serif)}
-.assistant-head b{display:block;font:500 19px var(--serif)}
-.assistant-head small{display:block;color:var(--mut);font-size:12px}
-.assistant-messages{display:grid;gap:10px;padding:16px 18px;max-height:270px;overflow:auto}
-.assistant-msg{max-width:88%;padding:11px 14px;border-radius:14px;background:var(--bg3);font-size:14px;line-height:1.5;color:var(--fg);white-space:pre-line}
-.assistant-msg.user{justify-self:end;background:var(--paper);color:var(--paper-ink)}
-.assistant-form{display:flex;gap:8px;padding:0 14px 14px}
-.assistant-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;background:rgba(0,0,0,.18);padding:12px 16px;color:var(--fg);font:14px var(--sans);outline:0}
-.assistant-form button{padding:0 18px;border-radius:99px;background:var(--accent);color:var(--ink);font-weight:600}
-.assistant-hints{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 15px}
-.assistant-hints button{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--mut);font-size:11px}
-.cat{border-bottom:1px solid var(--line);margin-top:0;padding:15px 0}
-.cat summary{list-style:none;cursor:pointer}
-.cat summary::-webkit-details-marker{display:none}
-.cat summary h3{display:flex;align-items:center;gap:12px;margin:0;padding:5px 0 12px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
-.cat summary h3:after{content:'＋';font:16px var(--sans);color:var(--accent);margin-left:auto}
-.cat[open] summary h3:after{content:'−'}
-.cat .cat-items{padding-top:2px}
-.search-empty{padding:25px 0;color:var(--mut);font-size:14px}
-@media(max-width:700px){.assistant-msg{max-width:96%}.assistant-form button{padding:0 14px}}
-
-\n.assistant-hints button:disabled,.assistant-form button:disabled{opacity:.4;pointer-events:none}\n</style>
+/* Buscador inteligente de la carta */
+.carta-tools{display:grid;gap:12px;margin:0 0 28px}
+.assistant{border:1px solid rgba(238,106,56,.3);border-radius:18px;background:var(--bg2);overflow:hidden;padding:12px}
+.assistant-form{display:flex;align-items:center;gap:12px;min-height:48px}
+.assistant-form svg{flex:none;color:var(--accent)}
+.assistant-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px var(--sans);padding:10px 0}
+.assistant-form input::placeholder{color:var(--faint)}
+.assistant-form button{width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent);color:var(--ink);font-size:20px;font-weight:600}
+.assistant-form button:disabled{opacity:.45;cursor:wait}
+.assistant-form #clear-search{background:transparent;color:var(--mut);font-size:22px}
+.assistant-hints{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 2px}
+.assistant-hints button{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--mut);font-size:12px;transition:border-color .2s,color .2s}
+.assistant-hints button:hover{border-color:var(--accent);color:var(--fg)}
+.assistant-result{margin-top:12px;padding:14px 15px;border-top:1px solid var(--line);color:var(--fg);font-size:14px;line-height:1.55}
+.assistant-result[hidden]{display:none}
+.assistant-answer-text{white-space:pre-line}
+.assistant-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.assistant-actions button{border:1px solid rgba(238,106,56,.5);background:rgba(238,106,56,.12);color:var(--fg);border-radius:99px;padding:7px 11px;font:500 11.5px var(--mono);cursor:pointer}
+.assistant-actions a{display:inline-flex;align-items:center;background:var(--accent);color:var(--ink);border-radius:99px;padding:7px 12px;font:600 11.5px var(--sans);text-decoration:none}
+.menu-group-title{margin:48px 0 12px;font:500 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.menu-group-title:first-child{margin-top:0}
+.cat{margin:28px 0 0;padding:0;border:0}
+.cat>h3{display:flex;align-items:center;gap:14px;margin:0 0 5px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.cat>h3:after{content:'';flex:1;height:1px;background:var(--line)}
+.cat.vinos{border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.cat.vinos>h3{cursor:pointer}
+.cat.vinos>h3:after{content:'＋';flex:0;color:var(--accent);font:16px var(--sans)}
+.cat.vinos.open>h3:after{content:'−'}
+.cat.vinos .cat-items{display:none}
+.cat.vinos.open .cat-items{display:block}
+.empanadas-family{padding:14px 0 17px;border-bottom:1px solid var(--line)}
+.empanadas-family h4{margin:0 0 11px;font:500 21px/1.1 var(--serif)}
+.empanada-variants{display:flex;flex-wrap:wrap;gap:8px}
+.empanada-variants button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--fg);font:500 11px/1.35 var(--sans);text-align:left}
+.empanada-variants button:hover{border-color:var(--accent)}
+.empanada-variants button span{display:block;color:var(--mut);font:10px var(--mono);margin-top:3px}
+@media(max-width:700px){.assistant{padding:10px}.assistant-hints{gap:6px}.assistant-hints button{font-size:11px;padding:7px 10px}.empanada-variants button{font-size:10.5px}}
+</style>
 <noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}</style></noscript>
 </head>
 <body>
@@ -362,17 +369,19 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
         <div class="top3 rv" id="top3"></div>
         
         <div class="carta-tools rv">
-          <label class="menu-search" aria-label="Buscar en la carta">
-            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-            <input id="menu-search" type="search" placeholder="Buscá un plato, ingrediente o antojo…" autocomplete="off">
-            <button id="clear-search" type="button" hidden>Limpiar</button>
-          </label>
-          <section class="assistant" aria-label="Asistente para elegir qué comer">
-            <div class="assistant-head"><span class="assistant-mark">A</span><span><b>Te ayudamos a elegir</b><small>Recomendaciones según la carta · hasta 4 mensajes por visita.</small></span></div>
-            <div class="assistant-limit" id="assistant-limit" aria-live="polite" style="padding:0 18px 8px;color:var(--faint);font:500 10px var(--mono);letter-spacing:.08em">Te quedan 4 de 4 mensajes</div>
-            <div class="assistant-messages" id="assistant-messages" aria-live="polite"><div class="assistant-msg">¡Hola! ¿Qué plan tenés hoy? Puedo ayudarte a encontrar algo para compartir, opciones para chicos o un plato según lo que tengas ganas de comer.</div></div>
-            <div class="assistant-hints"><button type="button" data-prompt="Vine con mi familia, ¿qué nos recomendás?">Vine en familia</button><button type="button" data-prompt="Quiero algo para compartir">Para compartir</button><button type="button" data-prompt="Busco algo vegetariano">Algo vegetariano</button></div>
-            <form class="assistant-form" id="assistant-form"><input id="assistant-input" placeholder="Ej: somos 4 y queremos comer pastas…" autocomplete="off"><button type="submit">Enviar</button></form>
+          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
+            <form class="assistant-form" id="assistant-form">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="assistant-input" type="search" placeholder="¿Qué te gustaría comer hoy?" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
+              <button id="assistant-submit" type="submit" aria-label="Consultar">→</button>
+              <button id="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+            </form>
+            <div class="assistant-hints" id="assistant-hints" aria-label="Preguntas sugeridas">
+              <button type="button" data-prompt="¿Qué podemos compartir entre varios?">¿Qué podemos compartir?</button>
+              <button type="button" data-prompt="¿Qué opciones vegetarianas tienen?">Opciones vegetarianas</button>
+              <button type="button" data-prompt="¿Qué me recomendás para una cena?">Algo para cenar</button>
+            </div>
+            <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
           </section>
         </div>
         <div id="menu" class="rv"></div>
@@ -489,15 +498,13 @@ var MENU = [
   ]},
   {cat:'Entradas',items:[
     ['croquetas-osobuco','Croquetas de osobuco braseado',11000,'Con corazón de muzzarella y salsa ranchera.'],['bunuelos','Buñuelos de espinaca',10000,'Con alioli.'],['milanesas-muzzarella','Milanesas de muzzarella',12000],['tequenos','Tequeños',11000,'Con alioli o BBQ.'],['rabas','Rabas',25000],['aros-cebolla','Aros de cebolla rebozados',10000],['langostinos','Langostinos empanados',23000,'Con salsa tártara.'],['gambas','Gambas al ajillo',23000,'Con papas españolas.'],['provoleta','Provoleta',13000],['provoleta-rucula','Provoleta con rúcula',15000,'Tomates secos y cebolla caramelizada.'],['provoleta-peras','Provoleta con rúcula y peras',15000,'Peras grilladas y pimientos asados.'],['mollejitas','Mollejitas a la crema de verdeo',23000],['papas-guerreras','Papas Guerreras',13000,'Muzzarella, cheddar, cebolla morada, bacon y huevos revueltos.'],['papas-cheddar','Papas con cheddar',13000,'Cheddar, bacon y verdeo.'],['papas-aquiles','Papas Aquiles',13000,'Salsa cuatro quesos y panceta.']
+    ['emp-carne','Empanada de carne cortada a cuchillo',1800],['emp-pollo','Empanada de pollo',1800],['emp-jq','Empanada de jamón y queso',2000],['emp-humita','Empanada de humita',2000],['emp-champignon','Empanada de champignon y muzzarella',2500],['emp-cebolla','Empanada de cebolla caramelizada, panceta y muzzarella',2500],['emp-carne-muzz','Empanada de carne cortada a cuchillo y muzzarella',2500]
   ]},
   {cat:'Ensaladas',items:[
     ['caesar','Ensalada Caesar',16000],['ensalada-atun','Ensalada de atún',16000,'Hojas verdes, atún, olivas, cherrys, cebolla morada y cubos de queso.'],['ensalada-luxury','Ensalada Lo’uxury',24000,'Rúcula, salmón ahumado, queso brie, cebolla caramelizada, palta, sésamo y aderezo de maracuyá.'],['ensalada-aquiles','Ensalada Aquiles',16000,'Hojas verdes, tomate, jamón y queso, pollo rebozado, ananá dorada y aderezo de limón.'],['capresse','Ensalada Capresse',16000],['rucula-parmesano','Ensalada de rúcula y parmesano',13000],['mixta','Ensalada mixta',12000],['adicional-simple','Adicionales simples',4000,'Lechuga, tomate, cebolla, zanahoria, huevo, papa, arroz, remolacha o arvejas.'],['adicional-especial','Adicionales especiales',5000,'Atún, cherrys, jamón, queso, frutos secos, champignon, roquefort, palmitos o palta.']
   ]},
   {cat:'Tortillas y omelettes',items:[
     ['tortilla-papa','Tortilla de papa',11000],['tortilla-acelga','Tortilla de acelga',11000],['tortilla-espanola','Tortilla española',13000],['omelette-jq','Omelette de jamón y queso',12000],['omelette-napolitano','Omelette napolitano',12000],['omelette-4quesos','Omelette cuatro quesos',12000],['omelette-champignon','Omelette de champignon y cebolla caramelizada',12000]
-  ]},
-  {cat:'Empanadas',items:[
-    ['emp-carne','Empanada de carne cortada a cuchillo',1800],['emp-pollo','Empanada de pollo',1800],['emp-jq','Empanada de jamón y queso',2000],['emp-humita','Empanada de humita',2000],['emp-champignon','Empanada de champignon y muzzarella',2500],['emp-cebolla','Empanada de cebolla caramelizada, panceta y muzzarella',2500],['emp-carne-muzz','Empanada de carne cortada a cuchillo y muzzarella',2500]
   ]},
   {cat:'Tartas',items:[
     ['tarta-jq','Tarta de jamón y queso',12000],['tarta-verdura','Tarta de verdura',12000],['tarta-calabaza','Tarta de calabaza, puerros, choclo y queso',12000]
@@ -576,28 +583,35 @@ var MENU = [
   {cat:'Whisky',items:[
     ['jim-beam','Jim Beam',9500],['jameson','Jameson',9000],['chivas','Chivas Regal',13000],['jack-honey','Jack Daniel’s Honey',15000],['jack-daniels','Jack Daniel’s',15000],['johnnie-black','Johnnie Walker Black Label',16000],['johnnie-red','Johnnie Walker Red Label',9500]
   ]},
-  {cat:'Vinos · Malbec',items:[
+  {cat:'Vinos',items:[
     ['malbec-salentein-375','Salentein Reserva 375',16000],['malbec-salentein','Salentein Reserva',24000],['malbec-numina','Salentein Numina',29000],['malbec-alamos','Álamos',22000],['malbec-alamos-res','Álamos Reserva',24000],['malbec-sf','Saint Felicien',30000],['malbec-dv','D.V. Catena',58000],['malbec-dv-cm','D.V. Catena Cabernet-Malbec',40000],['malbec-angelica','Angélica Zapata Alta',75000],['malbec-lalinda','La Linda',24000],['malbec-lbosca','Luigi Bosca',33000],['malbec-trumpeter','Trumpeter',24000],['malbec-trumpeter-res','Trumpeter Reserva',28000],['malbec-rutini','Rutini',46000],['malbec-rutini-cm','Rutini Cabernet-Malbec',35000],['malbec-postales','Postales Roble',19000],['malbec-poderosa','La Poderosa',22000],['malbec-newen','Newen',18000],['malbec-fdm','Fin del Mundo',18000],['malbec-fdm-res','Reserva Fin del Mundo',23000],['malbec-organic','FDM Organic Vineyard',25000],['malbec-gran','Gran Reserva Fin del Mundo',30000],['malbec-fin','Fin',60000],['malbec-novecento','Novecento',19000],['malbec-dante','Dante Robino',22000],['malbec-legado','Dante R. Legado',24000]
   ]},
-  {cat:'Vinos · Cabernet Sauvignon',items:[
+  {cat:'Vinos',items:[
     ['cab-salentein','Salentein Reserva',24000],['cab-alamos','Álamos',22000],['cab-dv','D.V. Catena',40000],['cab-lbosca','Luigi Bosca',33000],['cab-novecento','Novecento',19000],['cab-raices','Novecento Raíces',19000],['cab-dante','Dante Robino',22000],['cab-legado','Dante R. Legado',24000],['cab-postales','Postales Roble',18000],['cab-poderosa','La Poderosa',18000],['cab-newen','Newen',19000],['cab-fin','Fin',60000],['cab-terrazas','Terrazas Reserva',30000],['cab-altos','Altos del Plata',20000]
   ]},
-  {cat:'Vinos · Cabernet Franc',items:[
+  {cat:'Vinos',items:[
     ['franc-numina','Salentein Numina',30000],['franc-angelica','Angélica Zapata Alta',58000],['franc-fin','Fin del Mundo Fin',63000]
   ]},
-  {cat:'Vinos · Sauvignon Blanc',items:[
+  {cat:'Vinos',items:[
     ['sauv-newen','Newen',18000],['sauv-lbosca','Luigi Bosca',35000],['sauv-salentein','Salentein Reserva',24000],['sauv-alamos','Álamos',22000],['sauv-rutini','Rutini',35000]
   ]},
-  {cat:'Vinos · Chardonnay',items:[
+  {cat:'Vinos',items:[
     ['chard-novecento','Novecento Raíces',19000],['chard-dante','Dante Robino',19000],['chard-postales','Postales Roble',20000],['chard-lalinda','La Linda',26000],['chard-numina','Salentein Numina',29000],['chard-salentein','Salentein Reserva',24000],['chard-alamos','Álamos',22000],['chard-sf','Saint Felicien',29000],['chard-angelica','Angélica Zapata Alta',57000],['chard-rutini','Rutini',39000],['chard-altos','Altos del Plata',22000]
   ]},
-  {cat:'Vinos · Pinot Noir',items:[
+  {cat:'Vinos',items:[
     ['pinot-lbosca','Luigi Bosca Pinot Noir',40000],['pinot-fin','Fin del Mundo Pinot Noir',65000]
   ]},
-  {cat:'Vinos · Blancos dulces',items:[
+  {cat:'Vinos',items:[
     ['dulce-poderosa','La Poderosa Viognier',20000],['dulce-rosado','La Poderosa Dulce Natural Rosado',20000],['dulce-lalinda','La Linda Sweet Viognier',26000],['dulce-cosecha','Cosecha Tardía Norton',null,'Dulce. Precio no indicado en la carta compartida.']
   ]}
 ].map(function(c){return {cat:c.cat,items:c.items.map(function(x){return {id:x[0],name:x[1],price:x[2],desc:x[3]||''}})}});
+// Reunir todas las etiquetas de vinos en una sola categoría.
+MENU = MENU.reduce(function(out,cat){
+  var existing=out.find(function(x){return x.cat===cat.cat});
+  if(existing)existing.items=existing.items.concat(cat.items);
+  else out.push({cat:cat.cat,items:cat.items.slice()});
+  return out;
+},[]);
 var TOP = [
   {id:'picada', cap:'Para compartir', img:"https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'P'},
   {id:'bife', cap:'A la parrilla', img:"https://images.unsplash.com/photo-1774921676942-90c6cfe9d541?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'B'},
@@ -633,20 +647,52 @@ var TOP = [
   $('#top3').innerHTML=TOP.map(function(t){var it=ALL[t.id];return '<article class="pick"><figure class="ph mantel" data-ghost="'+t.ghost+'"><img src="'+t.img+'" alt="'+it.name+'" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+it.name+'</h3><small>'+t.cap+'</small></div><button class="round" type="button" data-add="'+it.id+'" aria-label="Agregar '+it.name+'">'+plus+'</button></div></article>'}).join('');
 
   var searchTerm='';
-  function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+  var DRINK_CATS=['Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos'];
   function renderMenu(){
-    var q=norm(searchTerm);
-    $('#menu').innerHTML=MENU.map(function(c,ci){
-      var items=c.items.filter(function(i){return !q||norm([i.name,i.desc,c.cat].join(' ')).indexOf(q)>-1});
-      if(!items.length)return '';
-      return '<details class="cat" '+(q?'open':'')+'><summary><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+items.length+')</span></h3></summary><div class="cat-items">'+items.map(function(i){
-        return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+(i.tag?'<span class="chip">'+i.tag+'</span>':'')+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>'}).join('')+'</div></details>';
-    }).join('')||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
+    var q=norm(searchTerm), groups=[{name:'Comidas',drink:false},{name:'Bebidas',drink:true}], html='';
+    groups.forEach(function(group){
+      var cats=MENU.filter(function(c){return DRINK_CATS.includes(c.cat)===group.drink});
+      var groupHtml='';
+      cats.forEach(function(c){
+        var items=c.items.filter(function(i){return !q||norm([i.name,i.desc,c.cat].join(' ')).indexOf(q)>-1});
+        var isEmp=c.cat==='Entradas';
+        var emp= isEmp ? c.items.filter(function(i){return i.id.indexOf('emp-')===0 && (!q||norm([i.name,i.desc,'empanadas'].join(' ')).indexOf(q)>-1)}) : [];
+        items=items.filter(function(i){return i.id.indexOf('emp-')!==0});
+        if(!items.length&&!emp.length)return;
+        var rows=items.map(function(i){
+          return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+(i.tag?'<span class="chip">'+i.tag+'</span>':'')+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
+        }).join('');
+        if(emp.length){
+          rows+='<div class="empanadas-family"><h4>Empanadas</h4><div class="empanada-variants">'+emp.map(function(i){
+            return '<button type="button" data-add="'+i.id+'">'+i.name.replace(/^Empanada de /,'')+'<span>'+money(i.price)+'</span></button>';
+          }).join('')+'</div></div>';
+        }
+        var categoryClass=c.cat==='Vinos'?' vinos':'';
+        if(c.cat==='Vinos'){
+          groupHtml+='<section class="cat'+categoryClass+'"><h3 role="button" tabindex="0" aria-expanded="false">'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+items.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
+        }else{
+          groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+(items.length+(emp.length?1:0))+')</span></h3><div class="cat-items">'+rows+'</div></section>';
+        }
+      });
+      if(groupHtml)html+='<h2 class="menu-group-title">'+group.name+'</h2>'+groupHtml;
+    });
+    $('#menu').innerHTML=html||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
     $('[data-ctl]').forEach(drawCtl);
   }
-  $('#menu-search').addEventListener('input',function(){searchTerm=this.value;$('#clear-search').hidden=!searchTerm;renderMenu()});
-  $('#clear-search').addEventListener('click',function(){$('#menu-search').value='';searchTerm='';this.hidden=true;renderMenu()});
-
+  $('#assistant-input').addEventListener('input',function(){
+    searchTerm=this.value;$('#clear-search').hidden=!searchTerm;renderMenu();
+  });
+  $('#clear-search').addEventListener('click',function(){
+    $('#assistant-input').value='';searchTerm='';this.hidden=true;renderMenu();$('#assistant-input').focus();
+  });
+  $('#menu').addEventListener('click',function(e){
+    var title=e.target.closest('.cat.vinos>h3');
+    if(title){var section=title.parentElement;section.classList.toggle('open');title.setAttribute('aria-expanded',String(section.classList.contains('open')))}
+  });
+  $('#menu').addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches('.cat.vinos>h3')){e.preventDefault();e.target.click()}
+  });
   function buildAssistantActions(ids, act) {
     var validIds = (ids || []).filter(function(id){return !!ALL[id]});
     if (!validIds.length && act !== 'reserva') return null;
@@ -670,9 +716,10 @@ var TOP = [
     return box;
   }
   function assistantSay(message,who,actionsEl){
-    var el=document.createElement('div');el.className='assistant-msg'+(who==='user'?' user':'');el.textContent=message;
-    if(actionsEl)el.appendChild(actionsEl);
-    $('#assistant-messages').appendChild(el);$('#assistant-messages').scrollTop=$('#assistant-messages').scrollHeight;
+    var box=$('#assistant-result');box.innerHTML='';
+    var text=document.createElement('div');text.className='assistant-answer-text';text.textContent=message;box.appendChild(text);
+    if(actionsEl){actionsEl.className='assistant-actions';box.appendChild(actionsEl)}
+    box.hidden=false;
   }
   function matchLocalIntent(raw){
     var q=norm(raw);
@@ -697,38 +744,48 @@ var TOP = [
   }
   var assistantCount=0,assistantHistory=[];
   try{assistantCount=Number(sessionStorage.getItem('aq_assistant_count')||0);assistantHistory=JSON.parse(sessionStorage.getItem('aq_assistant_history')||'[]');if(!Array.isArray(assistantHistory))assistantHistory=[]}catch(e){}
-  function updateAssistantLimit(){
-    var left=Math.max(0,4-assistantCount),el=$('#assistant-limit');
-    if(el)el.textContent=left?'Te quedan '+left+' de 4 mensajes':'Llegaste al límite de 4 mensajes de esta visita.';
-    $('#assistant-input').disabled=left===0;$('#assistant-form button').disabled=left===0;
-    $('.assistant-hints button').forEach(function(btn){btn.disabled=left===0});
-  }
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v)return;
-    if(assistantCount>=4){assistantSay('Ya usaste los 4 mensajes de esta visita. Podés seguir explorando la carta con el buscador.','bot');updateAssistantLimit();return}
-    assistantSay(v,'user');$('#assistant-input').value='';
+    if(assistantCount>=4){assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
     var local=matchLocalIntent(v);
-    if(local){assistantSay(local.reply,'bot',buildAssistantActions(local.ids,local.act));return}
+    if(local){assistantSay(local.reply,null,buildAssistantActions(local.ids,local.act));return}
     assistantCount++;try{sessionStorage.setItem('aq_assistant_count',String(assistantCount))}catch(e){}
-    updateAssistantLimit();
-    var send=$('#assistant-form button');send.disabled=true;send.textContent='…';
+    var send=$('#assistant-submit');send.disabled=true;send.textContent='…';
     var result;
     try{
       var payload={message:v,history:assistantHistory.slice(-4)};
       var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       var data=await res.json();
-      if(res.status===429){assistantCount=4;try{sessionStorage.setItem('aq_assistant_count','4')}catch(e){}result={reply:data.error||'Llegaste al límite de mensajes de esta visita.',ids:[],act:'none'}}
+      if(res.status===429){assistantCount=4;try{sessionStorage.setItem('aq_assistant_count','4')}catch(e){}result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
       else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
       else result=answerAssistant(v);
     }catch(e){result=answerAssistant(v)}
-    assistantSay(result.reply,'bot',buildAssistantActions(result.ids,result.act));
+    assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
     assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});assistantHistory=assistantHistory.slice(-4);
     try{sessionStorage.setItem('aq_assistant_history',JSON.stringify(assistantHistory))}catch(e){}
-    send.textContent='Enviar';updateAssistantLimit();
+    send.textContent='→';send.disabled=false;
   }
   $('#assistant-form').addEventListener('submit',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
-  $('.assistant-hints button').forEach(function(btn){btn.addEventListener('click',function(){sendAssistant(btn.getAttribute('data-prompt'))})});
-  updateAssistantLimit();
+  var rotatingPrompts=[
+    '¿Qué podemos compartir entre varios?',
+    '¿Qué opciones vegetarianas tienen?',
+    '¿Qué me recomendás para una cena?',
+    '¿Qué hay rico para merendar?',
+    '¿Tienen algo sin TACC?'
+  ];
+  var promptIndex=0;
+  function rotatePrompts(){
+    var box=$('#assistant-hints');
+    var visible=[0,1,2].map(function(offset){return rotatingPrompts[(promptIndex+offset)%rotatingPrompts.length]});
+    box.innerHTML=visible.map(function(p){return '<button type="button" data-prompt="'+p.replace(/"/g,'&quot;')+'">'+p.replace(/^¿|\?$/g,'')+'</button>'}).join('');
+    $('#assistant-input').placeholder=rotatingPrompts[promptIndex];
+    promptIndex=(promptIndex+1)%rotatingPrompts.length;
+  }
+  $('#assistant-hints').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-prompt]');if(!btn)return;
+    var prompt=btn.getAttribute('data-prompt');$('#assistant-input').value=prompt;searchTerm=prompt;$('#clear-search').hidden=false;renderMenu();sendAssistant(prompt);
+  });
+  rotatePrompts();setInterval(rotatePrompts,4500);
 
   function drawCtl(el){var id=el.getAttribute('data-ctl'),q=cart[id]||0;el.innerHTML=q?'<div class="step"><button type="button" data-dec="'+id+'" aria-label="Quitar uno"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14"/></svg></button><b>'+q+'</b><button type="button" data-add="'+id+'" aria-label="Agregar uno">'+plus+'</button></div>':'<button class="round add" type="button" data-add="'+id+'" aria-label="Agregar '+ALL[id].name+'">'+plus+'</button>'}
 
