@@ -1119,13 +1119,21 @@ var TOP = [];
   setTimeout(function(){rv.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1600);
 
   (function(){
-    var section=$('#interior'),images=$('#interior .interior-photo img');
-    if(!section||!images.length)return;
+    var section=$('#interior');
+    if(!section)return;
+    var cards=$$('#interior .interior-photo'),images=$$('#interior .interior-photo img');
+    cards.forEach(function(card){if(!card.querySelector('img'))card.hidden=true});
+    if(!images.length){section.hidden=true;return}
     var pending=images.length,loaded=0;
     function settled(img,ok){
-      if(ok)loaded++;else{var card=img.closest('.interior-photo');if(card)card.hidden=true}
+      var card=img.closest('.interior-photo');
+      if(ok){loaded++;img.classList.add('ok')}
+      else if(card)card.hidden=true;
       pending--;
-      if(pending===0&&loaded===0)section.hidden=true;
+      if(pending===0){
+        cards.forEach(function(item){if(!item.querySelector('img.ok'))item.hidden=true});
+        if(loaded===0)section.hidden=true;
+      }
     }
     images.forEach(function(img){
       if(img.complete)settled(img,img.naturalWidth>0);
