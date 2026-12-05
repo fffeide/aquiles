@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-05 · Consentimiento de IA, seguridad del Worker y fotos
+
+### Agregado
+- Aviso de cookie técnica antes de la primera consulta a la IA ("Aceptar y preguntar" / "Ahora no"). Las respuestas locales (horario, dirección, reservas, pagos) no lo necesitan.
+- Worker: exige `consent:true`; límite por IP (40/día) y global (400/día) con KV `AI_LIMITS` (opcional); CSP; `HEAD`; cuerpo máx. 2 KB; `SESSION_SECRET` opcional; try/catch global con log estructurado; errores de Gemini genéricos para el cliente.
+- QA: 63 pruebas (consentimiento, límites, CSP, HEAD).
+
+### Cambiado
+- Fotos de destacados: todas de Unsplash, específicas del plato (ver `docs/photos.md`).
+- Galería "El espacio" oculta hasta tener fotos reales.
+
+### Corregido
+- 1 px de scroll horizontal a 320 px en Visitanos.
+
 ## 2026-12-05 · Recuperación del sitio y versionado del Worker
 
 **Estado de producción encontrado:** el Worker publicado era idéntico al `index.html` de `main` (commit `ecd6efb`), y ese HTML tenía un error de sintaxis en `pulse()`. Resultado: en producción no se veía la carta, ni los destacados, ni funcionaban la comanda, el asistente ni el modo mesa. Solo se veía el HTML estático.

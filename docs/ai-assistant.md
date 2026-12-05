@@ -13,12 +13,14 @@
 ## Flujo
 
 1. Usuario escribe o toca un chip sugerido (el chip solo completa el input; enviar es explícito).
-2. `matchLocalIntent` (frontend): si es reserva/horario/dirección/pago, responde local. 0 tokens.
-3. Si no, `POST /api/assistant {message}`.
-4. Worker: método POST, `Origin` igual al propio (si viene), secreto presente, JSON válido, `message` recortado a 240 chars, no vacío.
-5. Lee la cookie de cuota; si ya hay 4 → 429.
+2. `matchLocalIntent` (frontend): si es reserva/horario/dirección/pago, responde local. 0 tokens, sin cookie.
+3. Si no y el usuario todavía no aceptó (`localStorage.aq_ai_consent`), se muestra el aviso de cookie técnica con "Aceptar y preguntar" / "Ahora no". Aceptar guarda el consentimiento y manda la pregunta pendiente. "Ahora no" no llama a nada.
+4. `POST /api/assistant {message, consent:true}`.
+5. Worker: método POST, `Origin` igual al propio (si viene), secreto presente, cuerpo ≤ 2 KB, JSON válido, `consent === true` (si no, 403 `consent_required` y el frontend vuelve a mostrar el aviso), `message` recortado a 240 chars, no vacío.
+6. Lee la cookie de cuota; si ya hay 4 → 429.
 6. `findRelevantMenu` (l. 49): normaliza, detecta intenciones por regex → categorías preferidas, puntúa productos por términos, devuelve **máx. 8** con `id, name, category, price` (+ `description` solo si la pregunta pide ingredientes/alérgenos).
 7. **Si no hay coincidencias: responde sin llamar a Gemini y sin consumir cuota.**
+7b. Límites del servidor por IP y por día (KV `AI_LIMITS`, ver `backend.md`) → 429 si se pasan.
 8. Llama a Gemini: `systemInstruction` (reglas + productos encontrados), un solo turno de usuario (sin historial), `temperature 0.3`, `maxOutputTokens 120`, salida JSON con schema `{r, ids, act}`.
 9. Incrementa la cuota solo si Gemini respondió OK. Loguea uso de tokens (`aquiles_gemini_usage` en los logs del Worker).
 10. Filtra `ids` a los que existen en la carta (máx. 4), `act` a `none|reserva|delivery`, `reply` a 260 chars.
@@ -36,7 +38,7 @@ Después de publicar el Worker corregido:
 
 1. Abrir `https://aquiles.tabora.ar` en una ventana de incógnito.
 2. Preguntar: "¿Qué tienen para compartir?". Esperado: respuesta breve con productos reales y 1–4 botones de producto.
-3. Si falla, el mensaje del servidor se muestra tal cual (ej. "Gemini API (404): …" indica modelo inexistente; "(400) API key not valid" indica clave).
+3. Aceptar la cookie cuando aparezca el aviso. Si falla, el chat muestra un mensaje genérico con el código (ej. "(404)" suele ser modelo inexistente, "(400)" clave inválida). El detalle completo queda en los logs como `aquiles_gemini_error`.
 4. Revisar en Cloudflare → Workers → aquiles → Logs la línea `aquiles_gemini_usage` (tokens reales).
 5. Preguntar "¿Tienen algo sin TACC?" y verificar que no garantice aptitud.
 
@@ -44,4 +46,4 @@ Después de publicar el Worker corregido:
 
 - Enlaces dentro del texto: hoy los productos son botones debajo de la respuesta; el traspaso pide que los nombres en el texto sean clicables. No implementado.
 - Botón de producto: hace scroll al `data-add` pero si el grupo de la carta está cerrado o la franja no lo muestra, no lo encuentra (no pasa nada). Ver backlog.
-- Cuota evadible sin cookie (ver `security.md`).
+- La cookie sola es evadible; por eso existe el límite por IP/día en KV (ver `security.md`, S1).

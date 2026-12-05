@@ -3,6 +3,11 @@ import http from 'node:http';
 const [,, workerPath, port='8787'] = process.argv;
 const worker = (await import(workerPath)).default;
 const env = { GEMINI_API_KEY: process.env.FAKE_KEY || '' };
+// KV=1 simula el binding AI_LIMITS en memoria (límites por IP y diarios)
+if (process.env.KV === '1') {
+  const store = new Map();
+  env.AI_LIMITS = { get: async k => store.has(k) ? store.get(k) : null, put: async (k, v) => { store.set(k, String(v)); } };
+}
 // Optional fake upstream for Gemini so no real tokens are spent
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {

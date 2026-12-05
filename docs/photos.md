@@ -1,8 +1,30 @@
-# Fotografías · estado y propuesta (requiere aprobación)
+# Fotografías
 
-**No se reemplazó ninguna imagen.** Este documento describe lo que hay y propone qué va en cada lugar. Nada se integra sin tu OK.
+## Estado 2026-12-05: aplicado
 
-## Lo que hay en el código hoy
+A pedido (fotos genéricas pero **específicas del plato**), los destacados ahora usan solo fotos de `images.unsplash.com` con licencia libre (IDs `photo-…`, no `premium_photo-…`), revisadas una por una para que muestren el plato y nada más.
+
+| Franja | Destacados |
+|---|---|
+| Desayuno | Café con leche · Medialunas · Exprimido de naranja |
+| Almuerzo | Napolitana · Spaghettis (ya era una foto solo de spaghetti) · Ribs a la barbacoa |
+| Merienda | Capuccino · Medialunas · Cheesecake |
+| Cena | Parrillada · Pizza muzzarella · Bife de chorizo |
+| Toda la carta | Gran Picada Román · Napolitana · Bife de chorizo |
+
+Cambios de plato donde no había una foto exacta del producto: Continental → Café con leche, Huevos revueltos (la foto tenía tostadas) → Exprimido, Tarta de verdura → Ribs, Tradicional → Capuccino, Canasta de tostadas → Medialunas. La foto de milanesa con pasta era la Napolitana vieja (de TheFork, de otro restaurante); se reemplazó.
+
+Portada: se mantiene la de Unsplash (`photo-1765953502963…`, una picada).
+
+Galería "El espacio": **oculta** (`hidden` en `#interior`) hasta tener fotos reales del salón. Para mostrarla: conseguir las fotos, ponerlas en `fotos/` con los nombres que usa el HTML y quitar `hidden`.
+
+Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
+
+---
+
+## Historial: relevamiento inicial (antes del cambio)
+
+### Lo que había en el código
 
 | Lugar | Imagen actual | Estado |
 |---|---|---|

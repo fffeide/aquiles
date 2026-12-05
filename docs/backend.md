@@ -6,33 +6,41 @@ Fuente: `worker/worker.js` (líneas de ese archivo). El script publicado es `dis
 
 | Nombre | Tipo | Uso |
 |---|---|---|
-| `GEMINI_API_KEY` | Secret | Llamar a Gemini **y** como clave HMAC de la cookie de cuota (ver riesgos) |
+| `GEMINI_API_KEY` | Secret | Llamar a Gemini. También firma la cookie si no existe `SESSION_SECRET` |
+| `SESSION_SECRET` | Secret (opcional) | Clave HMAC de la cookie de cuota. Si no está, usa `GEMINI_API_KEY` |
+| `AI_LIMITS` | KV (namespace `aquiles-ai-sessions`) | Contadores por IP (hasheada) y por día. **Opcional**: sin el binding el Worker funciona igual, solo con el límite de la cookie, y loguea `aquiles_ai_limits_unbound` |
 
-No hay otros bindings referenciados. Si en el panel de Cloudflare aparecen otros (KV, etc.), no los usa este código; no borrarlos sin revisar.
+No borrar bindings que aparezcan en el panel sin revisar.
 
-## Rutas (`fetch`, l. 116)
+## Rutas (`handle`)
 
 | Método + ruta | Respuesta |
 |---|---|
 | `POST /api/assistant` | JSON. Ver `ai-assistant.md` |
 | otro método en `/api/assistant` | 405 `{"error":"Método no permitido."}` |
-| `GET /robots.txt` | texto inline (igual al `robots.txt` del repo) |
-| `GET /sitemap.xml` | XML inline (**lastmod hardcodeado en el Worker**, no en el repo) |
-| `GET /` y `GET /index.html` | `html`, `cache-control: no-cache` |
+| `GET`/`HEAD /robots.txt` | texto inline (igual al `robots.txt` del repo) |
+| `GET`/`HEAD /sitemap.xml` | XML inline (**lastmod hardcodeado en el Worker**, no en el repo) |
+| `GET`/`HEAD /` y `/index.html` | `html`, `cache-control: no-cache`, con CSP |
 | cualquier otra cosa | `404.html`, **status 404**, `cache-control: no-store` |
 
 Verificado en harness local: `/nope` → 404 con la página de marca. **Pendiente:** verificar en producción (`curl -I https://aquiles.tabora.ar/nope`).
 
-Nota: `HEAD /` devuelve 404 (solo se acepta GET). Algunos monitores de uptime y crawlers usan HEAD. Ver backlog.
+`HEAD` responde igual que `GET` sin cuerpo. Cualquier excepción no prevista se captura y devuelve 500 JSON genérico, con el detalle en los logs (`aquiles_unhandled`).
 
 ## Headers (l. 17, en todas las respuestas)
 
-`strict-transport-security: max-age=31536000; includeSubDomains`, `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`, `permissions-policy: camera=(), microphone=(), geolocation=()`. **No hay Content-Security-Policy** (ver `security.md`).
+`strict-transport-security: max-age=31536000; includeSubDomains`, `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`, `permissions-policy: camera=(), microphone=(), geolocation=()`. Las respuestas HTML suman `content-security-policy` (ver `security.md`).
 
 ## Sesión de cuota (l. 76–104)
 
-Cookie `aq_ai_session=<count>.<expires>.<hmac>`; `Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax`. HMAC-SHA256 con `GEMINI_API_KEY`, comparación en tiempo constante, rechaza count fuera de 0–4, vencida o con vencimiento más allá de 12 h + 1 min. Una cookie inválida se trata como sesión nueva.
+Cookie `aq_ai_session=<count>.<expires>.<hmac>`; `Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax`. HMAC-SHA256 con `SESSION_SECRET` (o `GEMINI_API_KEY`), comparación en tiempo constante, rechaza count fuera de 0–4, vencida o con vencimiento más allá de 12 h + 1 min. Una cookie inválida se trata como sesión nueva.
 
 ## Riesgos
 
-Ver `security.md`. El más importante: la cuota se basa solo en la cookie, así que **un cliente que no la manda obtiene consultas ilimitadas**.
+## Límites del servidor (`checkServerLimits`)
+
+Solo si está el binding `AI_LIMITS`. Antes de llamar a Gemini: máx. **40 consultas por IP por día** (alto a propósito: el Wi-Fi del local comparte IP) y **400 por día en total**. La IP se guarda como hash SHA-256 con el secreto, nunca en claro. Claves `ip:<fecha>:<hash>` y `day:<fecha>`, con fecha de Buenos Aires y vencimiento a 2 días. KV es eventualmente consistente: con ráfagas muy rápidas se pueden colar unas pocas consultas de más, pero acota el gasto.
+
+## Riesgos
+
+Ver `security.md`.

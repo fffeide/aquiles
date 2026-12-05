@@ -19,10 +19,10 @@ El segundo comando es el que habría detectado el error de `pulse()`.
 ## 2. Worker local con Gemini simulado
 
 ```bash
-FAKE_KEY=no-es-real node tests/serve.mjs ./dist/worker.js 8788
+KV=1 FAKE_KEY=no-es-real node tests/serve.mjs $PWD/dist/worker.js 8788
 ```
 
-`tests/serve.mjs` ejecuta el `fetch` del Worker en Node e **intercepta** las llamadas a `generativelanguage.googleapis.com` con una respuesta fija (incluye un ID inventado para probar el filtro). No usa la clave real ni gasta tokens. `FAKE_KEY` solo sirve para firmar cookies.
+`tests/serve.mjs` ejecuta el `fetch` del Worker en Node e **intercepta** las llamadas a `generativelanguage.googleapis.com` con una respuesta fija (incluye un ID inventado para probar el filtro). No usa la clave real ni gasta tokens. `FAKE_KEY` solo sirve para firmar cookies. `KV=1` simula en memoria el binding `AI_LIMITS` (límites por IP y diarios). La ruta del Worker tiene que ser absoluta.
 
 ## 3. QA funcional
 
@@ -32,7 +32,7 @@ node tests/qa.cjs http://localhost:8788 /tmp
 
 Cubre: 8 bordes de franja horaria, retiro, delivery, WhatsApp, extras, pizza, variantes, persistencia, hoja mobile, modo mesa y parámetros inválidos, 30 QR, intenciones locales, IA simulada, filtro de IDs, cuota y persistencia tras recarga, cookie, buscador sin acentos, desbordes a 320/375/390/430/768/1280 px. Deja capturas en el directorio indicado.
 
-Resultado 2026-12-05: **55/56**. Falla conocida: 0,9 px de scroll horizontal a 320 px (sección Visitanos), fuera del mínimo pedido (375 px).
+Resultado 2026-12-05 (segunda tanda): **63/63**. Incluye: aviso de cookie antes de la IA (sin llamar a la API), "Ahora no", 403 sin consentimiento, 413 por cuerpo grande, Origin ajeno, CSP presente y sin violaciones en consola, `HEAD /` 200, límite por IP (40 sin cookie → la 41 da 429) y que otra IP siga pudiendo.
 
 ## Lo que estas pruebas NO cubren
 

@@ -113,51 +113,136 @@ const SYSTEM_BASE = [
   "Máximo 240 caracteres. Devolvé únicamente JSON con r, ids (hasta 4 IDs exactos) y act (none, reserva o delivery)."
 ].join(String.fromCharCode(10));
 
-export default {async fetch(request,env){
-  const url=new URL(request.url);
-  if(url.pathname==="/api/assistant"){
-    if(request.method!=="POST")return json({error:"Método no permitido."},405);
-    const origin=request.headers.get("Origin");
-    if(origin&&origin!==url.origin)return json({error:"Origen no permitido."},403);
-    if(!env.GEMINI_API_KEY)return json({error:"El asistente con IA todavía está en configuración."},503);
-    let body;try{body=await request.json();}catch(e){return json({error:"Solicitud inválida."},400);}
-    const message=String(body.message||"").trim().slice(0,240);
-    if(!message)return json({error:"Escribí qué te gustaría comer."},400);
-    let session;
-    try{session=await readSession(request,env.GEMINI_API_KEY);}catch(e){return json({error:"No pudimos validar la sesión del asistente."},500);}
-    if(session.count>=SESSION_LIMIT)return json({error:"Llegaste al límite de 4 consultas de IA de esta visita.",remaining:0},429);
-    const menuContext=findRelevantMenu(message);
-    if(!menuContext.length){
-      return json({reply:"No encontré una coincidencia clara en la carta. ¿Me decís qué plato, ingrediente o tipo de comida estás buscando?",ids:[],act:"none",remaining:SESSION_LIMIT-session.count});
-    }
-    const systemPrompt=SYSTEM_BASE+"\n\nResultados concretos encontrados en la carta oficial:\n"+JSON.stringify(menuContext);
-    const contents=[{role:"user",parts:[{text:message}]}];
-    let upstream;
-    try{
-      upstream=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
-        body:JSON.stringify({
-          systemInstruction:{parts:[{text:systemPrompt}]},
-          contents,
-          generationConfig:{temperature:0.3,maxOutputTokens:120,responseMimeType:"application/json",responseSchema:RESPONSE_SCHEMA}
-        })
-      });
-    }catch(e){return json({error:"No pudimos conectar con Gemini. Probá de nuevo en un ratito."},502);}
-    let data;try{data=await upstream.json();}catch(e){return json({error:"Gemini devolvió una respuesta inválida."},502);}
-    if(!upstream.ok)return json({error:"Gemini API ("+upstream.status+"): "+String(data.error?.message||"El asistente no está disponible por el momento.").slice(0,180)},502);
-    const nextCount=session.count+1;
-    const cookie=await sessionCookie(nextCount,session.expires,env.GEMINI_API_KEY);
-    const usage=data.usageMetadata||{};
-    console.log(JSON.stringify({event:"aquiles_gemini_usage",promptTokens:usage.promptTokenCount||0,candidateTokens:usage.candidatesTokenCount||0,totalTokens:usage.totalTokenCount||0,menuChars:JSON.stringify(menuContext).length,menuItems:menuContext.length}));
-    const raw=(data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();
-    let parsed;try{parsed=JSON.parse(raw);}catch(e){return json({error:"No pude preparar una respuesta. Probá de nuevo.",remaining:SESSION_LIMIT-nextCount},502,{"set-cookie":cookie});}
-    const validIds=Array.isArray(parsed.ids)?parsed.ids.filter(id=>MENU.some(c=>c.items.some(i=>i.id===id))).slice(0,4):[];
-    const act=["none","reserva","delivery"].includes(parsed.act)?parsed.act:"none";
-    return json({reply:String(parsed.r||"No pude procesar la consulta, probá buscando en la carta.").slice(0,260),ids:validIds,act,remaining:SESSION_LIMIT-nextCount},200,{"set-cookie":cookie});
+// ---------- Límites del lado del servidor (además de la cookie de 4 consultas) ----------
+// Requieren el binding KV "AI_LIMITS" (namespace aquiles-ai-sessions). Sin binding, el Worker
+// funciona igual pero solo con el límite de la cookie (y lo avisa en los logs).
+const IP_DAILY_LIMIT = 40;      // consultas a Gemini por IP por día (alto: el Wi-Fi del local comparte IP)
+const GLOBAL_DAILY_LIMIT = 400; // tope total de consultas a Gemini por día, para acotar el costo
+const MAX_BODY_BYTES = 2048;
+const DAY_TTL = 2 * 24 * 60 * 60;
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function baDate() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+}
+// Devuelve null si se puede seguir, o una Response 429. Incrementa los contadores antes de llamar a Gemini.
+async function checkServerLimits(request, env, secret) {
+  if (!env.AI_LIMITS) {
+    console.warn(JSON.stringify({ event: "aquiles_ai_limits_unbound" }));
+    return null;
   }
-  if(request.method==="GET"&&url.pathname==="/robots.txt")return new Response("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://aquiles.tabora.ar/sitemap.xml\n",{headers:{...SECURITY_HEADERS,"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
-  if(request.method==="GET"&&url.pathname==="/sitemap.xml")return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://aquiles.tabora.ar/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>',{headers:{...SECURITY_HEADERS,"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
-  if(request.method==="GET"&&(url.pathname==="/"||url.pathname==="/index.html"))return new Response(html,{headers:{...SECURITY_HEADERS,"content-type":"text/html; charset=utf-8","cache-control":"no-cache"}});
-  return new Response(notFoundHtml,{status:404,headers:{...SECURITY_HEADERS,"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
-}};
+  const day = baDate();
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ipKey = "ip:" + day + ":" + (await sha256Hex(secret + "|" + ip)).slice(0, 32); // la IP no se guarda en claro
+  const dayKey = "day:" + day;
+  const [ipCount, dayCount] = (await Promise.all([env.AI_LIMITS.get(ipKey), env.AI_LIMITS.get(dayKey)])).map(v => Number(v) || 0);
+  if (dayCount >= GLOBAL_DAILY_LIMIT) {
+    console.warn(JSON.stringify({ event: "aquiles_ai_global_limit", day, dayCount }));
+    return json({ error: "El asistente alcanzó el máximo de consultas de hoy. Podés seguir usando el buscador de la carta.", remaining: 0 }, 429);
+  }
+  if (ipCount >= IP_DAILY_LIMIT) return json({ error: "Llegaste al límite de consultas de IA de hoy. Podés seguir usando el buscador de la carta.", remaining: 0 }, 429);
+  await Promise.all([
+    env.AI_LIMITS.put(ipKey, String(ipCount + 1), { expirationTtl: DAY_TTL }),
+    env.AI_LIMITS.put(dayKey, String(dayCount + 1), { expirationTtl: DAY_TTL })
+  ]);
+  return null;
+}
+
+// CSP: el sitio usa scripts/estilos inline y onload/onerror en <img>, por eso 'unsafe-inline'.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests"
+].join("; ");
+const HTML_HEADERS = { ...SECURITY_HEADERS, "content-security-policy": CSP, "content-type": "text/html; charset=utf-8" };
+
+async function handleAssistant(request, env) {
+  if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) return json({ error: "Origen no permitido." }, 403);
+  if (!env.GEMINI_API_KEY) return json({ error: "El asistente con IA todavía está en configuración." }, 503);
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return json({ error: "La consulta es demasiado larga." }, 413);
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ error: "La consulta es demasiado larga." }, 413);
+    body = JSON.parse(raw);
+  } catch (e) { return json({ error: "Solicitud inválida." }, 400); }
+  if (!body || typeof body !== "object") return json({ error: "Solicitud inválida." }, 400);
+  if (body.consent !== true) return json({ error: "Para usar el asistente con IA tenés que aceptar la cookie técnica.", code: "consent_required" }, 403);
+  const message = String(body.message || "").trim().slice(0, 240);
+  if (!message) return json({ error: "Escribí qué te gustaría comer." }, 400);
+  const secret = env.SESSION_SECRET || env.GEMINI_API_KEY;
+  let session;
+  try { session = await readSession(request, secret); } catch (e) { return json({ error: "No pudimos validar la sesión del asistente." }, 500); }
+  if (session.count >= SESSION_LIMIT) return json({ error: "Llegaste al límite de 4 consultas de IA de esta visita.", remaining: 0 }, 429);
+  const menuContext = findRelevantMenu(message);
+  if (!menuContext.length) {
+    return json({ reply: "No encontré una coincidencia clara en la carta. ¿Me decís qué plato, ingrediente o tipo de comida estás buscando?", ids: [], act: "none", remaining: SESSION_LIMIT - session.count });
+  }
+  const limited = await checkServerLimits(request, env, secret);
+  if (limited) return limited;
+  const systemPrompt = SYSTEM_BASE + "\n\nResultados concretos encontrados en la carta oficial:\n" + JSON.stringify(menuContext);
+  const contents = [{ role: "user", parts: [{ text: message }] }];
+  let upstream;
+  try {
+    upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: { temperature: 0.3, maxOutputTokens: 120, responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA }
+      })
+    });
+  } catch (e) { return json({ error: "No pudimos conectar con Gemini. Probá de nuevo en un ratito." }, 502); }
+  let data;
+  try { data = await upstream.json(); } catch (e) { return json({ error: "Gemini devolvió una respuesta inválida." }, 502); }
+  if (!upstream.ok) {
+    console.error(JSON.stringify({ event: "aquiles_gemini_error", status: upstream.status, message: String(data.error?.message || "").slice(0, 300) }));
+    return json({ error: "El asistente no está disponible por el momento (" + upstream.status + "). Probá de nuevo más tarde o buscá en la carta." }, 502);
+  }
+  const nextCount = session.count + 1;
+  const cookie = await sessionCookie(nextCount, session.expires, secret);
+  const usage = data.usageMetadata || {};
+  console.log(JSON.stringify({ event: "aquiles_gemini_usage", promptTokens: usage.promptTokenCount || 0, candidateTokens: usage.candidatesTokenCount || 0, totalTokens: usage.totalTokenCount || 0, menuChars: JSON.stringify(menuContext).length, menuItems: menuContext.length }));
+  const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch (e) { return json({ error: "No pude preparar una respuesta. Probá de nuevo.", remaining: SESSION_LIMIT - nextCount }, 502, { "set-cookie": cookie }); }
+  const validIds = Array.isArray(parsed.ids) ? parsed.ids.filter(id => MENU.some(c => c.items.some(i => i.id === id))).slice(0, 4) : [];
+  const act = ["none", "reserva", "delivery"].includes(parsed.act) ? parsed.act : "none";
+  return json({ reply: String(parsed.r || "No pude procesar la consulta, probá buscando en la carta.").slice(0, 260), ids: validIds, act, remaining: SESSION_LIMIT - nextCount }, 200, { "set-cookie": cookie });
+}
+
+async function handle(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/assistant") return handleAssistant(request, env);
+  const read = request.method === "GET" || request.method === "HEAD";
+  const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
+  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://aquiles.tabora.ar/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://aquiles.tabora.ar/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(html, { headers: { ...HTML_HEADERS, "cache-control": "no-cache" } });
+  return out(notFoundHtml, { status: 404, headers: { ...HTML_HEADERS, "cache-control": "no-store" } });
+}
+
+export default {
+  async fetch(request, env) {
+    try {
+      return await handle(request, env);
+    } catch (error) {
+      console.error(JSON.stringify({ event: "aquiles_unhandled", message: String(error && error.message || error), path: new URL(request.url).pathname }));
+      return json({ error: "Error interno. Probá de nuevo en un ratito." }, 500);
+    }
+  }
+};

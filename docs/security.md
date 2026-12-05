@@ -1,48 +1,44 @@
 # Seguridad
 
-Auditoría inicial 2026-12-05 sobre el código (repo + Worker desplegado). No incluye la configuración del panel de Cloudflare (DNS, SSL, WAF), que no es visible desde el conector de solo lectura.
+Auditoría 2026-12-05 sobre el código (repo + Worker publicado), siguiendo la guía `workers-best-practices` de Cloudflare. No incluye la configuración del panel (DNS, SSL, WAF), que no es visible desde acá.
 
-## Hallazgos
+## Hallazgos y estado
 
-| # | Severidad | Hallazgo | Evidencia | Recomendación |
-|---|---|---|---|---|
-| S1 | **Alta (costo)** | La cuota de 4 consultas depende solo de la cookie. Sin cookie, cada request arranca en 0: un script puede hacer consultas ilimitadas a Gemini con nuestra clave. El chequeo de `Origin` no frena a `curl` (si no hay header, pasa). | 3 requests seguidos sin cookie → los 3 con contador `1` | Agregar límite por IP en el Worker con el binding de Rate Limiting de Cloudflare (ej. 8/min y 20/12h por IP) además de la cookie. Requiere agregar el binding en el panel. Alternativa: KV por IP+día. |
-| S2 | Media | La clave HMAC de la cookie es `GEMINI_API_KEY`. Rotar la clave invalida cuotas (aceptable) pero acopla dos secretos. | `worker.js` l. 127, 150 | Secreto aparte `SESSION_SECRET`, con fallback a `GEMINI_API_KEY` para no romper. |
-| S3 | Media | No hay Content-Security-Policy. | headers l. 17 | CSP propuesta abajo. Probar primero como `Content-Security-Policy-Report-Only`. |
-| S4 | Baja | Errores de Gemini se devuelven al cliente con su mensaje original (`Gemini API (400): …`). Puede revelar detalles (ej. "API key not valid"). Fue una decisión deliberada para diagnosticar. | l. 148 | Cuando la IA esté verificada, devolver mensaje genérico y loguear el detalle. |
-| S5 | Baja | `request.json()` sin límite de tamaño propio (el mensaje se recorta a 240). | l. 123 | Rechazar `content-length` > 2 KB antes de parsear. |
-| S6 | Baja | Fotos de destacados cargadas desde 10+ dominios de terceros (hotlinking). Riesgo de privacidad (el tercero ve IP y referer) y de derechos. | `DAYPARTS` | Ver `photos.md`. |
-| S7 | Info | `HEAD /` → 404. | harness | Responder HEAD igual que GET sin body. |
+| # | Severidad | Hallazgo | Estado |
+|---|---|---|---|
+| S1 | **Alta (costo)** | La cuota de 4 consultas dependía solo de la cookie: sin cookie, consultas ilimitadas a Gemini con nuestra clave. | **Mitigado en código**: límite por IP (40/día, IP hasheada) y global (400/día) en KV `AI_LIMITS`. **Requiere agregar el binding en el panel** (ver `deployment.md`). Sin binding, sigue el riesgo. |
+| S2 | Media | La clave HMAC de la cookie era `GEMINI_API_KEY`. | **Resuelto**: usa `SESSION_SECRET` si existe, con fallback a `GEMINI_API_KEY`. Crear `SESSION_SECRET` es opcional. |
+| S3 | Media | Sin Content-Security-Policy. | **Resuelto**: CSP en todas las respuestas HTML (abajo). Probada en local sin violaciones. |
+| S4 | Baja | Los errores de Gemini llegaban al cliente con el mensaje original. | **Resuelto**: el cliente ve un mensaje genérico con el código; el detalle va a los logs (`aquiles_gemini_error`). |
+| S5 | Baja | Sin límite de tamaño del cuerpo. | **Resuelto**: > 2 KB → 413. |
+| S6 | Baja | Fotos de destacados desde 10+ dominios de terceros, varias de otros restaurantes. | **Resuelto**: todas desde `images.unsplash.com` (licencia libre). La CSP solo permite ese dominio para fotos. |
+| S7 | Info | `HEAD /` → 404. | **Resuelto**: 200 sin cuerpo. |
+| S8 | Media | Excepciones no capturadas devolvían el error genérico de Cloudflare. | **Resuelto**: try/catch global → 500 JSON + log `aquiles_unhandled`. |
+| S9 | Info | Observabilidad: la guía recomienda Workers Logs **y** Traces activados. | **Pendiente de revisar en el panel** (Settings → Observability). Los logs ya son JSON estructurado. |
+| S10 | Info | Consentimiento: la IA solo se usa después de aceptar la cookie técnica (frontend + `consent:true` exigido en el servidor). | **Hecho**. Aclaración: el consentimiento es una cuestión de transparencia, **no** frena a un script (puede mandar `consent:true`). Lo que frena el abuso es S1. |
 
 ## Lo que está bien
 
 - Secreto solo en el entorno del Worker. Revisado: ninguna clave en el repo ni en el HTML.
-- Cookie `HttpOnly; Secure; SameSite=Lax; Path=/api/assistant`, firmada con HMAC y comparación en tiempo constante; no se puede falsificar ni extender (vencimiento acotado).
-- La respuesta de la IA se pinta con `textContent`; los IDs se validan contra la carta en el servidor y el `act` contra una lista cerrada.
-- Datos del usuario (nombre, dirección, aclaraciones) solo van al link de WhatsApp con `encodeURIComponent` y a `textContent`. No se envían a ningún servidor propio.
-- `?mesa=` validado por regex antes de usarse.
-- `x-frame-options: DENY`, HSTS, `nosniff`, `referrer-policy`, `permissions-policy`.
-- `innerHTML` se usa solo con datos internos (`MENU`, constantes) y textos escapados con `escapeMenuText`.
+- Cookie `HttpOnly; Secure; SameSite=Lax; Path=/api/assistant`, firmada con HMAC y comparación en tiempo constante.
+- La respuesta de la IA se pinta con `textContent`; los IDs se validan contra la carta en el servidor y `act` contra una lista cerrada.
+- Datos del usuario (nombre, dirección, aclaraciones) solo van al link de WhatsApp con `encodeURIComponent`. No se envían a ningún servidor propio. El modo mesa no manda nada.
+- `?mesa=` validado por regex.
+- `x-frame-options: DENY` + `frame-ancestors 'none'`, HSTS, `nosniff`, `referrer-policy`, `permissions-policy`.
+- `innerHTML` solo con datos internos (`MENU`, constantes) y textos escapados.
 
-## CSP propuesta (no aplicada)
-
-El sitio usa scripts y estilos inline y atributos `onload`/`onerror` en `<img>`, así que hoy necesita `'unsafe-inline'` en `script-src`. Paso previo para sacarlo: mover los `onload/onerror` inline a JS y usar hashes para los 3 `<script>`.
+## CSP aplicada
 
 ```
-default-src 'self';
-script-src 'self' 'unsafe-inline';
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src https://fonts.gstatic.com;
-img-src 'self' data: https:;
-connect-src 'self';
-frame-ancestors 'none';
-base-uri 'self';
-form-action 'self';
-object-src 'none'
+default-src 'self'; script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;
+img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com;
+connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';
+upgrade-insecure-requests
 ```
 
-`img-src https:` es amplio por las fotos de terceros; se puede cerrar cuando las fotos estén aprobadas y alojadas en un solo lugar.
+`'unsafe-inline'` sigue siendo necesario por los scripts inline y los `onload`/`onerror` de las `<img>`. Para sacarlo: mover esos handlers a JS y usar hashes. `api.qrserver.com` es para la hoja de QR de mesas; `raw.githubusercontent.com` para las fotos del salón cuando existan. **Si se agrega una foto de otro dominio, hay que sumarlo a `img-src` en `worker/worker.js`**, si no, no carga.
 
-## Pruebas hechas (harness local)
+## Pruebas hechas (harness local, `tests/qa.cjs`)
 
-JSON malformado → 400. GET → 405. Origin ajeno → 403. Mensaje vacío → 400. Sin coincidencias → no llama a Gemini. IDs inventados por el modelo → filtrados. 5ª consulta con cookie → 429. Recarga → el límite persiste.
+JSON malformado → 400. GET → 405. Origin ajeno → 403. Sin consentimiento → 403. Cuerpo > 2 KB → 413. Sin coincidencias → no llama a Gemini. IDs inventados → filtrados. 5ª consulta con cookie → 429. 41ª consulta sin cookie desde la misma IP → 429; otra IP sigue pudiendo. CSP presente y sin violaciones en consola.

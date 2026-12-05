@@ -217,7 +217,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .hours div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .hours div:first-child{border-top:1px solid var(--line)}
 .hours b{font:500 14px var(--mono);letter-spacing:.04em}
-.cards{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card>span:not(.ci){min-width:0;overflow-wrap:anywhere}
 .card{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s var(--soft),transform .35s var(--ease)}
 .card:hover{border-color:rgba(147,170,95,.55);transform:translateY(-2px)}
 .card .ci{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
@@ -243,7 +244,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   .hero-grid{grid-template-columns:1fr}
   .hero{min-height:0;padding-top:104px}
   .hero-art{justify-self:start;width:min(100%,440px);margin-top:10px}
-  .vis{grid-template-columns:1fr}
+  .vis{grid-template-columns:minmax(0,1fr)}
   .sp:nth-child(n){grid-column:span 6}
 }
 @media (max-width:760px){
@@ -289,6 +290,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(147,170,95,0)}100%{box-shadow:0 0 0 0 rgba(147,170,95,0)}}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
+.assistant-consent p{margin:0 0 10px;color:var(--mut);font-size:13.5px;line-height:1.5}
 .item.in-ticket{background:rgba(147,170,95,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
 .item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#b8cc8b;font:500 10px var(--mono)}
 #cart-feedback{position:fixed;z-index:120;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9eddf;color:#1a2413;border-radius:99px;padding:10px 16px;box-shadow:0 8px 28px #0005;font:600 12px var(--sans);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -556,7 +558,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 <button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span id="dock-label">Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
 <!-- ============ FOTOS DEL ESPACIO ============ -->
-<section class="sec" id="interior" style="padding-top:clamp(40px,6vw,80px)">
+<!-- Oculta hasta tener fotos reales del salón (ver docs/photos.md). Quitar "hidden" para mostrarla. -->
+<section class="sec" id="interior" style="padding-top:clamp(40px,6vw,80px)" hidden>
   <div class="wrap">
     <div class="head rv">
       <span class="kick">El espacio</span>
@@ -792,37 +795,37 @@ var TOP = [];
     {key:'desayuno',title:'Desayuno',subtitle:'Café, medialunas y algo rico para arrancar',
      categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados'],
      highlights:[
-      {id:'desayuno-continental',cap:'Un clásico completo',name:'Continental',img:'https://flexwerkplek.nl/storage/3278/conversions/het-koffiepand-food-medium.webp'},
-      {id:'huevos-revueltos',cap:'Para empezar',name:'Huevos revueltos',img:'https://reservandonos-cdn.s3-us-west-2.amazonaws.com/place/5223/gallery/456539194_1052960440167362_7911947374919588664_n.jpg'},
-      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://nuevodiarioweb.com.ar/galeria/fotos/2026/03/23/l_1774317388.png'}
+      {id:'cafe-leche',cap:'Para arrancar',name:'Café con leche',img:'https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'exprimido',cap:'Recién exprimido',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'almuerzo',title:'Almuerzo',subtitle:'Platos principales, tartas y pastas',
      categories:['Entradas','Ensaladas','Tartas','Sandwiches y tostados','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas','Tablas y picadas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
      highlights:[
-      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://cdn.thefork.com/tf-lab/image/upload/w_500%2Ch_500%2Cc_fill%2Cq_auto%2Cf_jpg/restaurant/ea1fe211-69f1-4696-b6e7-63ac08542ad1/b1dcef80-0747-4cc7-8f9a-ad204727fb92.jpg'},
-      {id:'tarta-verdura',cap:'Algo más liviano',name:'Tarta de verdura',img:'https://dojiw2m9tvv09.cloudfront.net/87614/product/F_pastel-de-acelga-delitaller9330.jpg?46=&t=1779603517'},
-      {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&fm=webp&q=65&w=640'}
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'ribs',cap:'A las brasas',name:'Ribs a la barbacoa',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'merienda',title:'Merienda',subtitle:'Café, tostadas y pastelería',
      categories:['Desayunos y meriendas','Cafetería','Pastelería','Licuados y batidos','Sandwiches y tostados','Tentaciones','Tentaciones heladas'],
      highlights:[
-      {id:'desayuno-tradicional',cap:'Una pausa',name:'Tradicional',img:'https://delivery.devillamercedes.ar/IMG/desayunos-y-meriendas-id388_1-w640-h480-m1.jpg'},
-      {id:'canasta-tostadas',cap:'Para acompañar',name:'Canasta de tostadas',img:'https://media.timeout.com/images/106136361/750/562/image.jpg'},
-      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://afar.brightspotcdn.com/dims4/default/543786e/2147483647/strip/true/crop/728x500%2B36%2B0/resize/660x453%21/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com/brightspot/c2/4c/ad35807a47d9f2daba8392a850aa/original-17-fredo-20fresas-3.jpg'}
+      {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'medialunas',cap:'Para acompañar',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
      categories:['Entradas','Tablas y picadas','Ensaladas','Pizzas','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Milanesas y supremas','Sandwiches y hamburguesas','Platos veggies','Platos celíacos','Menú infantil','Tartas','Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos','Pastelería','Tentaciones','Tentaciones heladas'],
      highlights:[
-      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://i.pinimg.com/originals/eb/9d/7a/eb9d7a7192de5a873f57303deaba7481.jpg'},
-      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza',img:'https://prcdn.freetls.fastly.net/release_image/102173/16/102173-16-e645b5fc2b144fc59c8c02d6d07c3798-3000x2000.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400'},
-      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
+      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'todo',title:'Toda la carta',subtitle:'De madrugada, tenés todas las opciones disponibles',
      categories:MENU.map(function(category){return category.cat}),
      highlights:[
-      {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100'},
-      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://cdn.thefork.com/tf-lab/image/upload/w_500%2Ch_500%2Cc_fill%2Cq_auto%2Cf_jpg/restaurant/ea1fe211-69f1-4696-b6e7-63ac08542ad1/b1dcef80-0747-4cc7-8f9a-ad204727fb92.jpg'},
-      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Flarge-97717364321b39f45f8c.jpg&w=3840'}
+      {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]}
   ];
   function currentDaypart(){
@@ -1040,8 +1043,23 @@ var TOP = [];
   function stopThinking(){clearInterval(thinkingTimer);thinkingTimer=null}
   function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
   var assistantSending=false;
+  function hasAiConsent(){try{return localStorage.getItem('aq_ai_consent')==='1'}catch(e){return false}}
+  function setAiConsent(on){try{if(on)localStorage.setItem('aq_ai_consent','1');else localStorage.removeItem('aq_ai_consent')}catch(e){}}
+  function askAiConsent(question){
+    var box=$('#assistant-result');box.innerHTML='';
+    var wrap=document.createElement('div');wrap.className='assistant-consent';
+    var p=document.createElement('p');
+    p.textContent='Para responderte con IA usamos una cookie técnica que cuenta tus consultas (hasta 4 cada 12 horas). No la usamos para publicidad ni guardamos tu conversación.';
+    var actions=document.createElement('div');actions.className='assistant-actions';
+    var ok=document.createElement('button');ok.type='button';ok.className='assistant-action';ok.setAttribute('data-consent','accept');ok.textContent='Aceptar y preguntar';
+    var no=document.createElement('button');no.type='button';no.className='assistant-action';no.setAttribute('data-consent','decline');no.textContent='Ahora no';
+    ok.addEventListener('click',function(){setAiConsent(true);sendAssistant(question)});
+    no.addEventListener('click',function(){box.innerHTML='';var t=document.createElement('div');t.className='assistant-answer-text';t.textContent='Listo. Podés seguir usando el buscador de la carta, o preguntarme por horarios, dirección, reservas y formas de pago.';box.appendChild(t)});
+    actions.appendChild(ok);actions.appendChild(no);wrap.appendChild(p);wrap.appendChild(actions);box.appendChild(wrap);box.hidden=false;ok.focus();
+  }
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v||assistantSending)return;
+    if(!matchLocalIntent(v)&&!hasAiConsent()){askAiConsent(v);return}
     if(assistantCount>=4){await assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
     var input=$('#assistant-input');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
     var resultBox=$('#assistant-result');if(resultBox){resultBox.hidden=true;resultBox.innerHTML='';}
@@ -1052,10 +1070,11 @@ var TOP = [];
       var local=matchLocalIntent(v);
       if(local){await wait(350);result=local}
       else{
-        var payload={message:v};
+        var payload={message:v,consent:true};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json().catch(function(){return {}});
-        if(res.status===429){assistantCount=4;result={reply:'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
+        if(res.status===403&&data.code==='consent_required'){setAiConsent(false);stopThinking();askAiConsent(v);return}
+        if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
         else if(res.ok&&data.reply){assistantCount=4-(Number(data.remaining)||0);result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
         else throw new Error(data.error||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');
       }
