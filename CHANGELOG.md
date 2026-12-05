@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-05 · Carta rediseñada y cookies con elección
+
+- Carta: 4 secciones en pestañas (Cafetería, Comidas, Bebidas, Postres) y categorías plegables que muestran cantidad y "desde $". Cerrada ocupa ~1.100 px en el celular (antes ~8.300).
+- Reorganización (mismos productos y precios): todas las milanesas juntas (al plato, especiales, en sándwich); sándwiches, lomitos y hamburguesas juntos; parrilla en una categoría (parrilladas, cortes, achuras); platos de cocina por ternera / cerdo / pollo; cocktails, espumantes y vinos con subgrupos; postres y helados ordenados por tipo.
+- Filas de una línea con precio visible. Productos con opciones (ternera/suprema, pan, sabores): el + despliega las opciones. Pizzas, café, lágrima y té: un botón por tamaño.
+- Salsas y adicionales listados con su precio al pie de cada categoría.
+- Los botones del asistente llevan al producto (cambian de sección y abren la categoría).
+- Se borró el código viejo de la carta (familias, picker por pasos, constructor de pizza).
+- Aviso de cookies con **Aceptar** / **Rechazar** y animación al entrar y salir. "Cookies" en el pie lo vuelve a abrir. Rechazar: el asistente funciona sin guardar la cookie.
+- QA: 78 pruebas.
+
 ## 2026-12-05 · Portada, galería y aviso de cookies
 
 - Portada: foto del frente del local (Mitre y Laprida) en lugar de la picada de stock.
