@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 · Video más largo y comanda que vence
+
+- Portada: el video ahora dura 19 s (la terraza y después el salón con las arañas, con fundido). En el celular ocupa toda la pantalla en vez de un recorte cuadrado.
+- La comanda guardada vence a las 3 horas sin cambios: en una visita nueva arranca vacía. Antes duraba mientras la pestaña siguiera abierta.
+
 ## 2026-12-05 · Portada en video y fotos reales
 
 - Portada: video del local (12 s, mudo, en loop) con su primer cuadro como respaldo. No se reproduce con "reducir movimiento" ni con ahorro de datos, y se pausa cuando la portada no se ve.

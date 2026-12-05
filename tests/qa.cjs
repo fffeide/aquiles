@@ -319,6 +319,13 @@ async function newPage(b, opts = {}) {
       const cm = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
       const m = await cm.newPage(); await m.goto(base + '/'); await m.waitForTimeout(300);
       const v = await m.evaluate(() => { const v = document.querySelector('.hero-bg video'); return v && { src: v.querySelector('source').getAttribute('src'), muted: v.muted, inline: v.playsInline, loop: v.loop, poster: v.getAttribute('poster') }; });
+      await m.evaluate(() => { sessionStorage.setItem('aq_cart', JSON.stringify({ 'cafe-leche': 2 })); sessionStorage.setItem('aq_cart_t', String(Date.now() - 4 * 3600e3)); });
+      await m.reload(); await m.waitForTimeout(300);
+      const viejo = await m.evaluate(() => sessionStorage.getItem('aq_cart'));
+      await m.evaluate(() => { sessionStorage.setItem('aq_cart', JSON.stringify({ 'cafe-leche': 2 })); sessionStorage.setItem('aq_cart_t', String(Date.now() - 60e3)); });
+      await m.reload(); await m.waitForTimeout(300);
+      const reciente = await m.evaluate(() => JSON.parse(sessionStorage.getItem('aq_cart') || '{}')['cafe-leche']);
+      check('Comanda de hace más de 3 h se borra; la reciente se mantiene', !viejo && reciente === 2, JSON.stringify({ viejo, reciente }));
       check('Portada: video mudo, en loop y dentro de la página (iPhone)', v && v.src === '/fotos/portada.mp4' && v.muted && v.inline && v.loop && v.poster === '/fotos/portada-poster.webp', JSON.stringify(v));
       await cm.close();
     }
