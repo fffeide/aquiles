@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05 · Espacio con video, buscador más grande y respuesta que se achica
+
+- "El espacio": solo el lugar. Noches de salón, video del salón (8 s, mudo, se carga al verse), la esquina y la terraza. Se sacaron las fotos de comida.
+- Buscador de la carta: letra de 16–17 px (el iPhone ya no hace zoom al tocarlo) y sugerencias más grandes.
+- Al mandar una pregunta se cierra el teclado y se borra el texto; la misma pregunta dos veces seguidas no se vuelve a mandar (ahorra consultas).
+- La respuesta de la IA se puede achicar a una línea ("Ver respuesta" para abrirla) y se achica sola al bajar a la carta.
+- "Ver la carta" de la portada en naranja.
+
 ## 2026-12-05 · Galería solo con fotos propias
 
 - "El espacio" muestra solo las 4 fotos que mandó el dueño del sitio (salón con el mozo, parrillada, hamburguesa, desayuno). Se sacaron los cuadros tomados de los videos.

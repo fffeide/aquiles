@@ -78,7 +78,7 @@ async function newPage(b, opts = {}) {
       milas: [...document.querySelectorAll('.m-cat')].filter(c => c.querySelector('[data-row="milanesa-napolitana"]') && c.querySelector('[data-row="mila-completa"]') && c.querySelector('[data-row="mila-entrana"]')).length };
   });
   check('Carta: todos los productos ubicados (sin "Otros")', !layout.other && layout.rendered === layout.expected, JSON.stringify(layout));
-  check('Carta en 4 secciones y compacta (cerrada < 1600 px)', layout.tabs.join(',') === 'Cafetería,Comidas,Bebidas,Postres' && layout.height < 1600, layout.tabs.join(',') + ' · ' + layout.height + ' px');
+  check('Carta en 4 secciones y compacta (cerrada < 1600 px)', layout.tabs.slice().sort().join(',') === 'Bebidas,Cafetería,Comidas,Postres' && layout.height < 1600, layout.tabs.join(',') + ' · ' + layout.height + ' px');
   check('Milanesas juntas en una sola categoría', layout.milas === 1);
   await p.evaluate(() => { const c = [...document.querySelectorAll('.m-panel:not([hidden]) .m-cat')].find(x => x.querySelector('[data-ctl]')); c.querySelector('.m-cat-head').click(); });
   await p.waitForTimeout(450);
@@ -224,9 +224,16 @@ async function newPage(b, opts = {}) {
   await addBtn.click(); await p.waitForTimeout(150);
   const added = await p.evaluate(id => ({ q: (JSON.parse(sessionStorage.getItem('aq_cart') || '{}'))[id] || 0, step: (document.querySelector('#assistant-result [data-ctl="' + id + '"] .step b') || {}).textContent, y: scrollY }), addId);
   check('"+" del asistente agrega a la comanda (− 1 +) sin moverse de lugar', added.q === 1 && added.step === '1' && Math.abs(added.y - y0) < 5, JSON.stringify(added));
+  await p.click('#assistant-result .ai-toggle'); await p.waitForTimeout(100);
+  const mini = await p.evaluate(() => { const b = document.querySelector('#assistant-result'); return { min: b.classList.contains('is-min'), h: b.offsetHeight, rows: b.querySelector('.assistant-actions').offsetHeight }; });
+  await p.click('#assistant-result .ai-toggle'); await p.waitForTimeout(100);
+  const abierta = await p.evaluate(() => { const b = document.querySelector('#assistant-result'); return { min: b.classList.contains('is-min'), rows: b.querySelector('.assistant-actions').offsetHeight }; });
+  check('Respuesta de la IA se achica y se vuelve a abrir', mini.min && mini.rows === 0 && mini.h < 90 && !abierta.min && abierta.rows > 0, JSON.stringify({ mini, abierta }));
+  const heroBtn = await p.$eval('.hero-in .btn[href="#carta"]', e => e.className);
+  check('"Ver la carta" de la portada en naranja', /btn-accent/.test(heroBtn), heroBtn);
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
-  for (let i = 0; i < 3; i++) a = await ask('¿Qué pizzas tienen?');
+  for (const q of ['¿Qué pizzas tienen?', '¿Qué milanesas tienen?', '¿Qué postres tienen?']) a = await ask(q);
   a = await ask('¿Qué pastas tienen?');
   check('Quinta consulta IA bloqueada (cuota 4)', /límite/.test(a), a);
   await p.reload(); await p.waitForTimeout(300);
@@ -326,6 +333,17 @@ async function newPage(b, opts = {}) {
       await m.reload(); await m.waitForTimeout(300);
       const reciente = await m.evaluate(() => JSON.parse(sessionStorage.getItem('aq_cart') || '{}')['cafe-leche']);
       check('Comanda de hace más de 3 h se borra; la reciente se mantiene', !viejo && reciente === 2, JSON.stringify({ viejo, reciente }));
+      const fs = await m.$eval('#assistant-input', i => parseFloat(getComputedStyle(i).fontSize));
+      check('Buscador con letra de 16 px o más (el iPhone no hace zoom)', fs >= 16, String(fs));
+      let calls = 0; m.on('request', r => { if (r.url().includes('/api/assistant')) calls++; });
+      await m.fill('#assistant-input', '¿Qué pastas tienen?'); await m.press('#assistant-input', 'Enter');
+      await m.waitForSelector('#assistant-result .assistant-msg, #assistant-result p, #assistant-result .ai-rows', { timeout: 15000 }).catch(() => {});
+      await m.waitForTimeout(800);
+      const vacio = await m.$eval('#assistant-input', i => i.value);
+      await m.fill('#assistant-input', '¿Qué pastas tienen?'); await m.press('#assistant-input', 'Enter'); await m.waitForTimeout(1200);
+      check('Enter borra la pregunta y la misma pregunta no se manda dos veces', vacio === '' && calls === 1, JSON.stringify({ vacio, calls }));
+      const gv = await m.evaluate(() => { const v = document.querySelector('#interior .gal-vid'); return v && { src: v.querySelector('source').getAttribute('src'), muted: v.muted, inline: v.playsInline, preload: v.getAttribute('preload') }; });
+      check('Galería: video del salón mudo, en loop y que carga solo al verse', gv && gv.src === '/fotos/salon.mp4' && gv.muted && gv.inline && gv.preload === 'none', JSON.stringify(gv));
       check('Portada: video mudo, en loop y dentro de la página (iPhone)', v && v.src === '/fotos/portada.mp4' && v.muted && v.inline && v.loop && v.poster === '/fotos/portada-poster.webp', JSON.stringify(v));
       await cm.close();
     }

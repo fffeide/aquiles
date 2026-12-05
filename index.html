@@ -693,6 +693,31 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
   .hero-bg::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(23,17,13,.9) 30%,rgba(23,17,13,.55) 50%,rgba(23,17,13,.08) 72%,rgba(23,17,13,.3) 100%)}
 }
 </style>
+
+<style id="aquiles-round10">
+/* Video dentro de la galería del espacio */
+.ph .gal-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .6s var(--soft);pointer-events:none}
+.ph .gal-vid.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.ph .gal-vid{display:none}}
+/* Buscador de la carta: 16 px o más, así el iPhone no hace zoom al tocarlo */
+.assistant-form input,.assistant-form input::placeholder{font-size:17px!important}
+.assistant-suggestions button{font-size:13px!important}
+@media(max-width:760px){
+  .assistant-form input,.assistant-form input::placeholder{font-size:16px!important}
+  .assistant-suggestions button{font-size:12.5px!important;min-height:38px}
+  .assistant-suggestions{height:auto}
+}
+</style>
+
+<style id="aquiles-round11">
+.assistant-result{position:relative}
+.ai-toggle{float:right;display:inline-flex;align-items:center;gap:6px;margin:-4px -4px 4px 10px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:rgba(244,234,216,.04);color:var(--mut);font:500 12px var(--sans);cursor:pointer}
+.ai-toggle i{font-style:normal;font-size:10px}
+.ai-toggle:hover{color:var(--fg);border-color:rgba(201,153,90,.6)}
+.assistant-result.is-min{padding-top:10px;padding-bottom:10px}
+.assistant-result.is-min .assistant-actions{display:none}
+.assistant-result.is-min .assistant-answer-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75;cursor:pointer}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
@@ -717,7 +742,7 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
     <h1 aria-label="Aquiles"><span class="l"><span>Aquiles</span></span></h1>
     <p class="lede fade" style="animation-delay:.45s">Café, cocina y parrilla en Villa Martelli. Mirá la carta y armá tu pedido.</p>
     <div class="hero-cta fade" style="animation-delay:.55s">
-      <a class="btn btn-light" href="#carta">Ver la carta <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn-accent" href="#carta">Ver la carta <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
     <dl class="hero-info fade" style="animation-delay:.7s">
@@ -802,9 +827,9 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
     </div>
     <div class="top3 interior-gallery rv">
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="N"><img src="/fotos/noche.webp" alt="Mozo de Aquiles llevando platos en el salón lleno" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Noches de salón</h3><small>De la cocina a tu mesa</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="P"><img src="/fotos/plato-parrillada.webp" alt="Parrillada de Aquiles servida en tabla" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La parrilla</h3><small>A las brasas</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="H"><img src="/fotos/plato-hamburguesa.webp" alt="Hamburguesa doble cheddar de Aquiles" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Hamburguesas</h3><small>Doble cheddar</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="D"><img src="/fotos/plato-desayuno.webp" alt="Desayuno en Aquiles: café, medialunas, waffle y exprimido sobre el individual de la casa" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Desayunos</h3><small>Café, medialunas y exprimido</small></div></div></article>
+      <article class="pick interior-photo interior-video"><figure class="ph mantel" data-ghost="S"><img src="/fotos/salon-poster.webp" alt="Salón de Aquiles con arañas de cristal y techo de estrellas" width="480" height="600" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><video class="gal-vid" muted loop playsinline preload="none" poster="/fotos/salon-poster.webp" aria-hidden="true" tabindex="-1" width="480" height="600"><source src="/fotos/salon.mp4" type="video/mp4"></video></figure><div class="cap"><div><h3>El salón</h3><small>Arañas y cielo de estrellas</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="E"><img src="/fotos/fachada.webp" alt="Frente de Aquiles en la esquina de Mitre y Laprida" width="335" height="418" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La esquina</h3><small>Mitre y Laprida</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="T"><img src="/fotos/terraza.webp" alt="Terraza de Aquiles de día, con guirnaldas de luces y mesas junto al ventanal" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La terraza</h3><small>Bajo las luces</small></div></div></article>
     </div>
   </div>
 </section>
@@ -1325,6 +1350,24 @@ var TOP = [];
     if(choice){var r=choice.closest('.m-row'),p=r.querySelector('[data-pick]');r.querySelector('.m-choices').hidden=true;r.classList.remove('picking');if(p){p.setAttribute('aria-expanded','false');p.focus({preventScroll:true})}}
   }
   $('#assistant-result').addEventListener('click',rowClick);
+  // Respuesta de la IA: se puede achicar (queda una línea) y volver a abrir. Si bajás a la carta, se achica sola.
+  function setAiMin(min,keepView){
+    var box=$('#assistant-result');if(!box||box.hidden||box.classList.contains('is-min')===min)return;
+    var r0=box.getBoundingClientRect(),h0=r0.height;
+    box.classList.toggle('is-min',min);
+    var t=box.querySelector('.ai-toggle');
+    if(t){t.setAttribute('aria-expanded',String(!min));t.innerHTML=min?'<span>Ver respuesta</span><i aria-hidden="true">▾</i>':'<span>Achicar</span><i aria-hidden="true">▴</i>'}
+    // Si la respuesta quedó arriba (fuera de la pantalla), compensar para que la página no salte.
+    if(keepView&&r0.bottom<0)window.scrollBy({top:box.getBoundingClientRect().height-h0,behavior:'instant'});
+  }
+  $('#assistant-result').addEventListener('click',function(e){
+    var box=$('#assistant-result');
+    if(e.target.closest('[data-ai-toggle]')){setAiMin(!box.classList.contains('is-min'));return}
+    if(box.classList.contains('is-min')&&e.target.closest('.assistant-answer-text'))setAiMin(false);
+  });
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+    var e=es[0];if(!e.isIntersecting&&e.boundingClientRect.bottom<0&&!$('#assistant-result .is-typing'))setAiMin(true,true);
+  }).observe($('#assistant-result'));
   // Productos que sugiere el asistente: nombre, precio y botón para sumarlo a la comanda ahí mismo.
   // Productos que sugiere el asistente: el mismo bloque que en la carta (nombre, descripción, precio y +).
   function buildAssistantActions(ids, act) {
@@ -1346,7 +1389,8 @@ var TOP = [];
     return box;
   }
   async function assistantSay(message,who,actionsEl){
-    var box=$('#assistant-result');box.innerHTML='';
+    var box=$('#assistant-result');box.innerHTML='';box.classList.remove('is-min');
+    var tog=document.createElement('button');tog.type='button';tog.className='ai-toggle';tog.setAttribute('data-ai-toggle','');tog.setAttribute('aria-expanded','true');tog.innerHTML='<span>Achicar</span><i aria-hidden="true">▴</i>';box.appendChild(tog);
     var text=document.createElement('div');text.className='assistant-answer-text is-typing';text.textContent='';box.appendChild(text);box.hidden=false;
     var value=String(message||'');
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){text.textContent=value}
@@ -1454,11 +1498,19 @@ var TOP = [];
       stopThinking();send.textContent='→';send.disabled=false;assistantSending=false;
     }
   }
+  var lastAssistantQ='';
   $('#assistant-form').addEventListener('submit',function(e){
     e.preventDefault();
     var input=$('#assistant-input'),question=input.value;
+    // Cerrar el teclado primero: en iPhone, si la palabra sigue "en edición" del autocorrector, vuelve a aparecer.
+    input.blur();
+    setTimeout(function(){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))},0);
+    if(assistantSending)return;
+    var key=norm(question);
+    // La misma pregunta dos veces seguidas no se vuelve a mandar (ahorra consultas): queda la respuesta que ya está.
+    if(key&&key===lastAssistantQ&&!$('#assistant-result').hidden)return;
+    lastAssistantQ=key;
     sendAssistant(question);
-    input.focus();
   });
   $('#assistant-suggestions').addEventListener('click',function(e){
     var button=e.target.closest('[data-assistant-prompt]');
@@ -1704,6 +1756,18 @@ window.addEventListener('load',function(){setTimeout(function(){var m=document.g
   var p=v.play();if(p&&p.catch)p.catch(function(){});
   // Pausar cuando la portada no se ve (ahorra batería y datos)
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause()}).observe(v);
+})();
+</script>
+
+<script>
+(function(){
+  // Video del salón en la galería: se carga y reproduce solo cuando se ve.
+  var v=document.querySelector('.gal-vid');if(!v)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window)){v.remove();return}
+  v.addEventListener('playing',function(){v.classList.add('on')});
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause();
+  },{threshold:.25}).observe(v);
 })();
 </script>
 </body>
