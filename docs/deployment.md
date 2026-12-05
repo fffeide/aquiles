@@ -4,7 +4,7 @@
 
 - Worker `aquiles` en Cloudflare, sirviendo el dominio del sitio (configurado en Settings → Domains & Routes).
 - Un solo módulo `worker.js` con el HTML embebido. Secreto `GEMINI_API_KEY`.
-- **No hay despliegue automático desde GitHub.** Hacer push no publica nada.
+- **Despliegue automático desde GitHub**: cada push a `main` corre la verificación y, si pasa, publica (ver abajo).
 
 ## Bindings que necesita esta versión
 
@@ -16,7 +16,31 @@
 
 Agregar KV en el panel: Workers & Pages → aquiles → Settings → Bindings → Add → KV namespace → nombre de variable `AI_LIMITS`, namespace `aquiles-ai-sessions` → Deploy.
 
-## Publicar
+
+## Despliegue automático (GitHub Actions)
+
+Workflow `.github/workflows/check.yml`:
+
+1. **verificar** (en cada push): build con validaciones + QA completo con Gemini simulado.
+2. **publicar** (solo en `main` y solo si "verificar" pasó): `node scripts/deploy.mjs` sube `dist/worker.js` por la API de Cloudflare.
+   - Conserva todos los bindings del panel (`keep_bindings`: secretos, variables, KV).
+   - No toca dominios ni rutas.
+   - Reutiliza la `compatibility_date` actual del Worker.
+3. **Prueba en vivo**: consulta `SITE_URL/api/health` y la página. Si falla, el workflow queda en rojo; hacer rollback desde Cloudflare → Deployments.
+
+Configuración una sola vez, en GitHub → Settings → Secrets and variables → Actions:
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Token de Cloudflare con permiso **Account → Workers Scripts → Edit** (y Read de Account Settings). Crear en My Profile → API Tokens → plantilla "Edit Cloudflare Workers". |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | ID de la cuenta (se ve en Workers & Pages, columna derecha) |
+| Variable | `SITE_URL` | `https://<dominio>` (para la prueba en vivo) |
+
+Sin esos secrets, el workflow verifica pero no publica (deja un aviso).
+
+Al transferir el sitio: el nuevo dueño carga **sus** secrets en **su** repositorio. Los nuestros se borran.
+
+## Publicar a mano (alternativa)
 
 1. `node scripts/build-worker.mjs` → `dist/worker.js`.
 2. `node --check dist/worker.js` y QA local (`testing.md`).
