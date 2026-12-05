@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 · Carta reordenada
+
+- Sin sección "Guarniciones": las papas fritas pasan a Entradas › Papas y el resto (papas al natural y a la crema, puré, ensalada de verdes, arroces) a Entradas › Guarniciones.
+- Menú infantil solo con los platos: las medialunas y tostadas x 2 pasan a Cafetería › Desayunos y meriendas › Merienda infantil, y la torta de dulce de leche y chocolate a Postres › Clásicos.
+- "Un vistazo a Aquiles" pasa a "Así es Aquiles". La tarjeta de WhatsApp en Visitanos dice solo "WhatsApp".
+
 ## 2026-12-05 · Lo'uxury en "El espacio"
 
 - La tarjeta de la terraza pasa a ser Lo'uxury, la terraza VIP que abre de noche, con el video nuevo (14 s, mudo, en loop, se carga al verse).
