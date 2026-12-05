@@ -14,6 +14,7 @@ Sitio del restaurante Aquiles (Av. Bartolomé Mitre 298, Villa Martelli): carta,
 | `dist/worker.js` | Script listo para publicar en el Worker (generado, no editar a mano). |
 | `tests/` | Harness local del Worker (con Gemini simulado) y suite de QA con Playwright. |
 | `fotos/` | Fotos del local. Las `*.webp` (nombres en minúscula, sin espacios) se publican en `/fotos/`. Ver `docs/photos.md`. |
+| `.claude/` | Hook de Claude Code que avisa en la tele al terminar una tarea. Ver `docs/notificaciones-tv.md`. |
 | `docs/` | Documentación técnica. Empezar por `docs/architecture.md`. Estabilidad y monitoreo: `docs/estabilidad.md`. |
 
 ## Flujo de cambio
