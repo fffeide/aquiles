@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 · Portada, galería y aviso de cookies
+
+- Portada: foto del frente del local (Mitre y Laprida) en lugar de la picada de stock.
+- Galería: 2 fotos cuadradas sin recorte (salón y luces), sin el margen que las achicaba.
+- Ya no se pide aceptar la cookie antes de usar la IA: es técnica/necesaria. En su lugar, un aviso chico al entrar con "Entendido".
+- Worker: ya no exige `consent:true`.
+
 ## 2026-12-05 · Estabilidad y fotos del local
 
 ### Corregido (causas de las caídas, ver `docs/estabilidad.md`)

@@ -15,7 +15,7 @@ Actualizado 2026-12-05.
 - [x] Galería: se oculta si no hay ninguna foto.
 - [x] Código del Worker versionado + build reproducible + harness y QA.
 - [x] Documentación técnica (`docs/`).
-- [x] Aviso de cookie técnica antes de usar la IA (frontend + validación en el servidor).
+- [x] Aviso de cookies informativo al entrar (la cookie de la IA es técnica/necesaria: no requiere aceptación).
 - [x] Límite por IP y diario para la IA (KV `AI_LIMITS`, opcional).
 - [x] CSP, `HEAD /` 200, error genérico de Gemini, límite de 2 KB, `SESSION_SECRET`, try/catch global.
 - [x] Fotos de destacados específicas por plato, todas de Unsplash con licencia libre.

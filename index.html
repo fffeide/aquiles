@@ -17,7 +17,7 @@
 <meta property="og:description" content="Aquiles es tu lugar. Consultá la carta y armá tu pedido por WhatsApp.">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=webp&q=68&w=900" fetchpriority="high">
+<link rel="preload" as="image" href="/fotos/fachada.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
@@ -291,7 +291,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
 .menu-fallback{padding:22px;border:1px solid var(--line);border-radius:16px;color:var(--fg)}.menu-fallback a{color:var(--accent)}
-.assistant-consent p{margin:0 0 10px;color:var(--mut);font-size:13.5px;line-height:1.5}
+.cookie-note{position:fixed;z-index:70;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:340px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(22,16,12,.94);color:var(--mut);font:400 12.5px/1.45 var(--sans);box-shadow:0 14px 34px -14px rgba(0,0,0,.8)}
+.cookie-note[hidden]{display:none}
+.cookie-note button{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:99px;background:var(--accent);color:var(--ink);font:500 12.5px var(--sans);cursor:pointer}
+.cookie-note button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media(max-width:760px){.cookie-note{right:14px;max-width:none}body:has(.dock.show) .cookie-note{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .item.in-ticket{background:rgba(147,170,95,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
 .item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#b8cc8b;font:500 10px var(--mono)}
 #cart-feedback{position:fixed;z-index:120;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9eddf;color:#1a2413;border-radius:99px;padding:10px 16px;box-shadow:0 8px 28px #0005;font:600 12px var(--sans);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -363,14 +367,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 
 </style></noscript>
 <style id="aquiles-gallery">
-.interior-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.interior-photo{position:relative;min-height:210px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(147,170,95,.11),rgba(255,255,255,.025))}
+.interior-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.interior-photo{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(147,170,95,.11),rgba(255,255,255,.025))}
 .interior-photo:before{content:attr(data-ghost);position:absolute;inset:auto 14px 44px auto;font:500 clamp(42px,6vw,76px)/1 var(--mono);letter-spacing:-.08em;color:rgba(147,170,95,.24)}
 .interior-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
 .interior-photo img.ok{opacity:1}
 .interior-photo figcaption{position:absolute;z-index:1;left:14px;bottom:13px;color:var(--fg);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:760px){.interior-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.interior-photo{min-height:165px}.interior-photo:first-child{grid-column:1/-1;aspect-ratio:4/3}}
-@media(max-width:560px){.interior-photo{min-height:140px}}
+@media(max-width:760px){.interior-gallery{gap:10px}}
 .interior-photo:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(16,11,8,.78));pointer-events:none}
 .interior-photo figcaption{z-index:2}
 </style>
@@ -491,8 +494,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
     </div>
     <div class="hero-art">
       <figure class="ph arch mantel" data-ghost="A">
-        <img src="https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=webp&q=68&w=900" alt="Picada" width="900" height="1125" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
-        <figcaption>Carta de Aquiles</figcaption>
+        <img src="/fotos/fachada.webp" alt="Frente de Aquiles de noche, en la esquina de Mitre y Laprida" width="880" height="1100" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+        <figcaption>Mitre y Laprida</figcaption>
       </figure>
       
     </div>
@@ -560,6 +563,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   </div>
 </section>
 <div class="scrim" id="scrim"></div>
+<div class="cookie-note" id="cookie-note" role="region" aria-label="Aviso de cookies" hidden><span>Usamos solo una cookie técnica para limitar las consultas al asistente. Sin publicidad ni seguimiento.</span><button type="button" id="cookie-ok">Entendido</button></div>
 <button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span id="dock-label">Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
 <!-- ============ FOTOS DEL ESPACIO ============ -->
@@ -570,9 +574,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
       <h2>Un vistazo a <em>Aquiles.</em></h2>
     </div>
     <div class="interior-gallery rv">
-      <figure class="interior-photo" data-ghost="01"><img src="/fotos/salon.webp" alt="Salón de Aquiles con arañas de cristal y mesas ocupadas" width="447" height="447" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>El salón</figcaption></figure>
-      <figure class="interior-photo" data-ghost="02"><img src="/fotos/terraza.webp" alt="Mesas de Aquiles bajo guirnaldas de luces" width="225" height="225" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Bajo las luces</figcaption></figure>
-      <figure class="interior-photo" data-ghost="03"><img src="/fotos/fachada.webp" alt="Fachada de Aquiles de noche, en la esquina de Mitre y Laprida" width="554" height="554" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>La esquina</figcaption></figure>
+      <figure class="interior-photo" data-ghost="01"><img src="/fotos/salon.webp" alt="Salón de Aquiles con arañas de cristal y mesas ocupadas" width="800" height="800" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>El salón</figcaption></figure>
+      <figure class="interior-photo" data-ghost="02"><img src="/fotos/terraza.webp" alt="Mesas de Aquiles bajo guirnaldas de luces" width="560" height="560" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Bajo las luces</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1046,23 +1049,14 @@ var TOP = [];
   function stopThinking(){clearInterval(thinkingTimer);thinkingTimer=null}
   function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
   var assistantSending=false;
-  function hasAiConsent(){try{return localStorage.getItem('aq_ai_consent')==='1'}catch(e){return false}}
-  function setAiConsent(on){try{if(on)localStorage.setItem('aq_ai_consent','1');else localStorage.removeItem('aq_ai_consent')}catch(e){}}
-  function askAiConsent(question){
-    var box=$('#assistant-result');box.innerHTML='';
-    var wrap=document.createElement('div');wrap.className='assistant-consent';
-    var p=document.createElement('p');
-    p.textContent='Para responderte con IA usamos una cookie técnica que cuenta tus consultas (hasta 4 cada 12 horas). No la usamos para publicidad ni guardamos tu conversación.';
-    var actions=document.createElement('div');actions.className='assistant-actions';
-    var ok=document.createElement('button');ok.type='button';ok.className='assistant-action';ok.setAttribute('data-consent','accept');ok.textContent='Aceptar y preguntar';
-    var no=document.createElement('button');no.type='button';no.className='assistant-action';no.setAttribute('data-consent','decline');no.textContent='Ahora no';
-    ok.addEventListener('click',function(){setAiConsent(true);sendAssistant(question)});
-    no.addEventListener('click',function(){box.innerHTML='';var t=document.createElement('div');t.className='assistant-answer-text';t.textContent='Listo. Podés seguir usando el buscador de la carta, o preguntarme por horarios, dirección, reservas y formas de pago.';box.appendChild(t)});
-    actions.appendChild(ok);actions.appendChild(no);wrap.appendChild(p);wrap.appendChild(actions);box.appendChild(wrap);box.hidden=false;ok.focus();
-  }
+  (function(){
+    var note=$('#cookie-note'),ok=$('#cookie-ok');if(!note||!ok)return;
+    var seen=false;try{seen=localStorage.getItem('aq_cookie_notice')==='1'}catch(e){}
+    if(seen)return;note.hidden=false;
+    ok.addEventListener('click',function(){note.hidden=true;try{localStorage.setItem('aq_cookie_notice','1')}catch(e){}});
+  })();
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v||assistantSending)return;
-    if(!matchLocalIntent(v)&&!hasAiConsent()){askAiConsent(v);return}
     if(assistantCount>=4){await assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
     var input=$('#assistant-input');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
     var resultBox=$('#assistant-result');if(resultBox){resultBox.hidden=true;resultBox.innerHTML='';}
@@ -1073,10 +1067,9 @@ var TOP = [];
       var local=matchLocalIntent(v);
       if(local){await wait(350);result=local}
       else{
-        var payload={message:v,consent:true};
+        var payload={message:v};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json().catch(function(){return {}});
-        if(res.status===403&&data.code==='consent_required'){setAiConsent(false);stopThinking();askAiConsent(v);return}
         if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
         else if(res.ok&&data.reply){assistantCount=4-(Number(data.remaining)||0);result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
         else throw new Error(data.error||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');

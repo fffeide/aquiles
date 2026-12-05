@@ -6,6 +6,7 @@ const check = (name, ok, info = '') => results.push((ok ? 'PASS ' : 'FAIL ') + n
 
 async function newPage(b, opts = {}) {
   const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, timezoneId: 'America/Argentina/Buenos_Aires', reducedMotion: 'reduce' });
+  if (!opts.cookieNote) await ctx.addInitScript(() => { try { localStorage.setItem('aq_cookie_notice', '1'); } catch (e) {} }); // aviso ya visto (se prueba aparte)
   if (opts.time) await ctx.addInitScript(`(()=>{const T=${opts.time};const D=Date;class FD extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};globalThis.Date=FD})()`);
   const p = await ctx.newPage();
   p.errs = [];
@@ -138,12 +139,9 @@ async function newPage(b, opts = {}) {
   check('Botón reservar por WhatsApp', !!(await p.$('#assistant-result a[href*="wa.me"]')));
   a = await ask('¿Cuál es el horario?');
   check('Intención local "horario"', apiCalls === 0 && /07:00/.test(a), a);
+  check('Aviso de cookies visible al entrar', await p.isVisible('#cookie-note'));
   a = await ask('¿Qué tienen para compartir?');
-  check('Antes de la IA pide aceptar la cookie (sin llamar a la API)', apiCalls === 0 && /cookie técnica/.test(a) && !!(await p.$('[data-consent="accept"]')), a.replace(/\n/g, ' '));
-  await p.click('[data-consent="accept"]');
-  await p.waitForFunction(() => !document.querySelector('#assistant-submit').disabled && /Picada/.test(document.querySelector('#assistant-result').innerText), null, { timeout: 8000 });
-  a = await p.$eval('#assistant-result', e => e.innerText);
-  check('Consulta IA (Gemini simulado) responde tras aceptar', apiCalls === 1 && /Picada/.test(a), a.replace(/\n/g, ' '));
+  check('Consulta IA (Gemini simulado) responde sin pedir aceptar nada', apiCalls === 1 && /Picada/.test(a) && !(await p.$('[data-consent]')), a.replace(/\n/g, ' '));
   const actionBtns = await p.$$eval('#assistant-result .assistant-actions button', bs => bs.map(b => b.textContent));
   check('IDs inventados filtrados por el servidor', actionBtns.length === 2, actionBtns.join(', '));
   a = await ask('zzzzqqq xxxyyy');
@@ -164,25 +162,24 @@ async function newPage(b, opts = {}) {
   check('Asistente sin errores JS', p.errs.length === 0, p.errs.join(' | '));
   await ctx.close();
 
-  // 6b) "Ahora no" no llama a la API
+  // 6b) Aviso de cookies: "Entendido" lo cierra y no vuelve a aparecer
   {
     const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-    const q = await c2.newPage(); let calls = 0; q.on('request', r => { if (r.url().includes('/api/assistant')) calls++; });
+    const q = await c2.newPage();
     await q.goto(base + '/'); await q.waitForTimeout(300);
-    await q.fill('#assistant-input', '¿Qué pizzas tienen?'); await q.press('#assistant-input', 'Enter'); await q.waitForTimeout(200);
-    await q.click('[data-consent="decline"]'); await q.waitForTimeout(150);
-    check('"Ahora no" no consulta la IA', calls === 0 && /buscador/.test(await q.$eval('#assistant-result', e => e.innerText)));
+    await q.click('#cookie-ok'); await q.waitForTimeout(100);
+    const closed = !(await q.isVisible('#cookie-note'));
+    await q.reload(); await q.waitForTimeout(300);
+    check('Aviso de cookies se cierra y no vuelve tras recargar', closed && !(await q.isVisible('#cookie-note')));
     await c2.close();
   }
 
-  // 6c) Servidor: consentimiento, tamaño, CSP, HEAD, límites KV (cookie descartada = bypass)
+  // 6c) Servidor: tamaño, CSP, HEAD, límites KV (cookie descartada = bypass)
   {
     const post = (body, headers = {}) => fetch(base + '/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
-    let r = await post({ message: 'pizza' });
-    check('API sin consent → 403 consent_required', r.status === 403 && (await r.json()).code === 'consent_required');
-    r = await post('{"message":"' + 'a'.repeat(3000) + '","consent":true}');
+    let r = await post('{"message":"' + 'a'.repeat(3000) + '"}');
     check('API body > 2 KB → 413', r.status === 413, String(r.status));
-    r = await post({ message: 'pizza', consent: true }, { origin: 'https://evil.example' });
+    r = await post({ message: 'pizza' }, { origin: 'https://evil.example' });
     check('API con Origin ajeno → 403', r.status === 403);
     r = await fetch(base + '/');
     const csp = r.headers.get('content-security-policy') || '';
@@ -193,9 +190,9 @@ async function newPage(b, opts = {}) {
     check('HEAD / → 200 sin cuerpo', r.status === 200 && (await r.text()) === '');
     if (process.env.KV === '1') {
       let last = 0, ok = 0;
-      for (let i = 0; i < 41; i++) { r = await post({ message: 'pizza', consent: true }, { 'cf-connecting-ip': '203.0.113.9' }); last = r.status; if (r.status === 200) ok++; }
+      for (let i = 0; i < 41; i++) { r = await post({ message: 'pizza' }, { 'cf-connecting-ip': '203.0.113.9' }); last = r.status; if (r.status === 200) ok++; }
       check('Límite por IP: 40 OK sin cookie y la 41 → 429', ok === 40 && last === 429, ok + ' ok, última ' + last);
-      r = await post({ message: 'pizza', consent: true }, { 'cf-connecting-ip': '203.0.113.10' });
+      r = await post({ message: 'pizza' }, { 'cf-connecting-ip': '203.0.113.10' });
       check('Otra IP sigue pudiendo', r.status === 200, String(r.status));
     }
   }
@@ -212,7 +209,9 @@ async function newPage(b, opts = {}) {
     await q.goto(base + '/'); await q.waitForTimeout(300);
     await q.$eval('#interior', e => e.scrollIntoView()); await q.waitForTimeout(600);
     const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
-    check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
+    check('Galería visible con 2 fotos del local', !gal.hidden && gal.ok === 2, JSON.stringify(gal));
+    const hero = await q.$eval('.hero-art img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
+    check('Portada con la foto del frente del local', hero.src === '/fotos/fachada.webp' && hero.ok, JSON.stringify(hero));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
     await q.context().close();
     const z = await newPage(b);

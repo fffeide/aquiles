@@ -45,7 +45,7 @@ GitHub Actions (`.github/workflows/check.yml`) corre en paralelo la verificació
    - `curl -sI https://<dominio>/nope` → 404
    - Abrir el sitio en el celular: aparece la carta, agregar algo, abrir comanda.
    - `curl -sI https://<dominio>/ | grep -i content-security` → aparece la CSP.
-   - Una consulta real al asistente (ver `ai-assistant.md`): primero tiene que aparecer el aviso de cookie.
+   - Una consulta real al asistente (ver `ai-assistant.md`). Al entrar tiene que aparecer el aviso chico de cookies.
 
 ## Rollback
 

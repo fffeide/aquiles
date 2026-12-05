@@ -214,7 +214,6 @@ async function handleAssistant(request, env) {
     body = JSON.parse(raw);
   } catch (e) { return json({ error: "Solicitud inválida." }, 400); }
   if (!body || typeof body !== "object") return json({ error: "Solicitud inválida." }, 400);
-  if (body.consent !== true) return json({ error: "Para usar el asistente con IA tenés que aceptar la cookie técnica.", code: "consent_required" }, 403);
   const message = String(body.message || "").trim().slice(0, 240);
   if (!message) return json({ error: "Escribí qué te gustaría comer." }, 400);
   const secret = env.SESSION_SECRET || env.GEMINI_API_KEY;
