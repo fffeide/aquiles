@@ -851,7 +851,7 @@ var TOP = [];
       }
     });
     $('#menu').innerHTML=html||(q?'<p class="search-empty">No encontramos coincidencias. Probá con otro plato o ingrediente.</p>':'');
-    $('[data-ctl]').forEach(drawCtl);
+    $$('[data-ctl]').forEach(drawCtl);
     $$('[data-pizza-builder]').forEach(syncPizzaBuilder);
   }
   $('#assistant-input').addEventListener('input',function(){
