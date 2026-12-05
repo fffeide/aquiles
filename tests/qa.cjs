@@ -248,6 +248,8 @@ async function newPage(b, opts = {}) {
     const post = (body, headers = {}) => fetch(base + '/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
     let r = await post('{"message":"' + 'a'.repeat(3000) + '"}');
     check('API body > 2 KB → 413', r.status === 413, String(r.status));
+    r = await post({ message: '¿Qué me recomendás para merendar?' });
+    check('Pregunta general ("para merendar") llega a la IA', r.status === 200 && !/No encontré/.test((await r.json()).reply || ''), String(r.status));
     r = await post({ message: 'pizza', cookies: false });
     check('API con cookies:false → responde y borra la cookie', r.status === 200 && /Max-Age=0/.test(r.headers.get('set-cookie') || ''), r.status + ' ' + r.headers.get('set-cookie'));
     r = await post({ message: 'pizza' }, { origin: 'https://evil.example' });
