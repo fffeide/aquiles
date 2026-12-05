@@ -13,8 +13,13 @@ const ASSET_MAP = typeof ASSETS === "undefined" ? {} : ASSETS;
 const assetBytes = new Map();
 function assetBody(path) {
   if (!assetBytes.has(path)) {
-    const bin = atob(ASSET_MAP[path].b64), bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const b64 = ASSET_MAP[path].b64;
+    let bytes;
+    if (typeof Uint8Array.fromBase64 === "function") bytes = Uint8Array.fromBase64(b64);
+    else {
+      const bin = atob(b64); bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    }
     assetBytes.set(path, bytes);
   }
   return assetBytes.get(path);
@@ -353,7 +358,21 @@ async function handle(request, env) {
   if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
   if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   const asset = read && ASSET_MAP[url.pathname];
-  if (asset) return out(assetBody(url.pathname), { headers: { ...SECURITY_HEADERS, "content-type": asset.type, "cache-control": "public, max-age=604800" } });
+  if (asset) {
+    // Range (206): Safari en iPhone no reproduce un <video> si el servidor no responde por partes.
+    const body = assetBody(url.pathname), size = body.length;
+    const headers = { ...SECURITY_HEADERS, "content-type": asset.type, "cache-control": "public, max-age=604800", "accept-ranges": "bytes" };
+    const range = request.headers.get("range");
+    if (range) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      let start = m && m[1] !== "" ? Number(m[1]) : NaN, end = m && m[2] !== "" ? Number(m[2]) : size - 1;
+      if (m && m[1] === "" && m[2] !== "") { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+      if (!m || !(start >= 0) || start >= size || end < start) return new Response(null, { status: 416, headers: { ...headers, "content-range": "bytes */" + size } });
+      end = Math.min(end, size - 1);
+      return out(body.subarray(start, end + 1), { status: 206, headers: { ...headers, "content-range": "bytes " + start + "-" + end + "/" + size, "content-length": String(end - start + 1) } });
+    }
+    return out(body, { headers: { ...headers, "content-length": String(size) } });
+  }
   if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(page, { headers: { ...HTML_HEADERS, "cache-control": "no-cache" } });
   return out(notFoundHtml, { status: 404, headers: { ...HTML_HEADERS, "cache-control": "no-store" } });
 }

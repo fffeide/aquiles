@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 · Portada en video y fotos reales
+
+- Portada: video del local (12 s, mudo, en loop) con su primer cuadro como respaldo. No se reproduce con "reducir movimiento" ni con ahorro de datos, y se pausa cuando la portada no se ve.
+- El Worker sirve fotos y video por partes (HTTP 206 / 416, `Accept-Ranges`), necesario para el video en iPhone. Decodifica con `Uint8Array.fromBase64` cuando está disponible.
+- Galería "El espacio": 6 fotos nuevas del local (salón, terraza, noche de salón, parrilla, arañas, tragos). Se sacaron las 3 viejas de baja resolución.
+- Destacados de la carta con fotos reales: parrillada, Gran Hamburguesa Aquiles, desayuno Continental y tostado de jamón y queso.
+
 ## 2026-12-05 · Comanda fácil de cerrar y tarjetas de mesa nuevas
 
 - Al agregar un producto ya no aparece el fondo que se "fundía" en la fila.
