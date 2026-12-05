@@ -153,10 +153,18 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .cat{margin-top:34px}
 .cat>h3{display:flex;align-items:center;gap:14px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
 .cat>h3::after{content:'';flex:1;height:1px;background:var(--line)}
-.item{display:flex;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .item .t{flex:1;min-width:0}
-.item h4{margin:0;font:500 clamp(21px,2vw,26px)/1.08 var(--serif);letter-spacing:-.025em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.item p{margin-top:5px;font-size:14.5px;color:var(--mut);max-width:34rem}
+.item h4{margin:0;font:500 15px/1.3 var(--sans);letter-spacing:-.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.item p{margin-top:3px;font-size:11.5px;line-height:1.4;color:var(--mut);max-width:34rem}
+.item .chip{font-size:8px;padding:4px 6px}
+.price{font-size:12px}
+.variant-family{padding:10px 0 13px;border-bottom:1px solid var(--line)}
+.variant-family h4{margin:0 0 8px;font:500 14px/1.2 var(--sans);letter-spacing:-.01em;color:var(--fg)}
+.variant-options{display:flex;flex-wrap:wrap;gap:6px}
+.variant-options button{display:inline-flex;align-items:center;gap:8px;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--fg);font:500 11px/1.2 var(--sans);text-align:left}
+.variant-options button:hover{border-color:var(--accent);background:rgba(238,106,56,.07)}
+.variant-options button span{color:var(--mut);font:10px var(--mono);white-space:nowrap}
 .chip{font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid rgba(238,106,56,.55);color:var(--accent)}
 .price{font:500 15px var(--mono);color:var(--fg);white-space:nowrap}
 .step{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--bg3);border:1px solid var(--line)}
@@ -301,12 +309,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .cat.vinos.open>h3:after{content:'−'}
 .cat.vinos .cat-items{display:none}
 .cat.vinos.open .cat-items{display:block}
-.empanadas-family{padding:14px 0 17px;border-bottom:1px solid var(--line)}
-.empanadas-family h4{margin:0 0 11px;font:500 21px/1.1 var(--serif)}
-.empanada-variants{display:flex;flex-wrap:wrap;gap:8px}
-.empanada-variants button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--fg);font:500 11px/1.35 var(--sans);text-align:left}
-.empanada-variants button:hover{border-color:var(--accent)}
-.empanada-variants button span{display:block;color:var(--mut);font:10px var(--mono);margin-top:3px}
+/* Las variantes comparten el mismo patrón compacto en toda la carta. */
 @media(max-width:700px){.assistant{padding:10px}.assistant-hints{gap:6px}.assistant-hints button{font-size:11px;padding:7px 10px}.empanada-variants button{font-size:10.5px}}
 </style>
 <noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}</style></noscript>
@@ -649,30 +652,59 @@ var TOP = [
   var searchTerm='';
   function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
   var DRINK_CATS=['Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos'];
+  function optionFamily(title,items,label){
+    if(!items.length)return '';
+    return '<div class="variant-family"><h4>'+title+'</h4><div class="variant-options">'+items.map(function(i){
+      return '<button type="button" data-add="'+i.id+'">'+label(i)+'<span>'+money(i.price)+'</span></button>';
+    }).join('')+'</div></div>';
+  }
   function renderMenu(){
     var q=norm(searchTerm), groups=[{name:'Comidas',drink:false},{name:'Bebidas',drink:true}], html='';
     groups.forEach(function(group){
       var cats=MENU.filter(function(c){return DRINK_CATS.includes(c.cat)===group.drink});
       var groupHtml='';
       cats.forEach(function(c){
-        var items=c.items.filter(function(i){return !q||norm([i.name,i.desc,i.tag,c.cat].join(' ')).indexOf(q)>-1});
-        var isEmp=c.cat==='Entradas';
-        var emp= isEmp ? c.items.filter(function(i){return i.id.indexOf('emp-')===0 && (!q||norm([i.name,i.desc,'empanadas'].join(' ')).indexOf(q)>-1)}) : [];
-        items=items.filter(function(i){return i.id.indexOf('emp-')!==0});
-        if(!items.length&&!emp.length)return;
-        var rows=items.map(function(i){
-          return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+(i.tag?'<span class="chip">'+i.tag+'</span>':'')+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
-        }).join('');
-        if(emp.length){
-          rows+='<div class="empanadas-family"><h4>Empanadas</h4><div class="empanada-variants">'+emp.map(function(i){
-            return '<button type="button" data-add="'+i.id+'">'+i.name.replace(/^Empanada de /,'')+'<span>'+money(i.price)+'</span></button>';
-          }).join('')+'</div></div>';
+        var filtered=c.items.filter(function(i){return !q||norm([i.name,i.desc,i.tag,c.cat].join(' ')).indexOf(q)>-1});
+        if(!filtered.length)return;
+        var rows='', items=filtered.slice();
+        if(c.cat==='Entradas'){
+          var emp=items.filter(function(i){return i.id.indexOf('emp-')===0});
+          items=items.filter(function(i){return i.id.indexOf('emp-')!==0});
+          rows+=optionFamily('Empanadas',emp,function(i){return i.name.replace(/^Empanada de /,'')});
         }
+        if(c.cat==='Pizzas'){
+          var pizzas=items.filter(function(i){return i.id.indexOf('pizza-')===0}),families={};
+          items=items.filter(function(i){return i.id.indexOf('pizza-')!==0});
+          pizzas.forEach(function(i){
+            var base=i.name.replace(/\\s+(chica|grande)$/i,'');
+            (families[base]||(families[base]=[])).push(i);
+          });
+          Object.keys(families).forEach(function(base){
+            rows+=optionFamily(base,families[base],function(i){return /grande$/i.test(i.name)?'Grande':'Chica'});
+          });
+        }
+        if(c.cat==='Vinos'){
+          var wines={},plain=[];
+          items.forEach(function(i){if(i.tag)(wines[i.tag]||(wines[i.tag]=[])).push(i);else plain.push(i)});
+          items=plain;
+          Object.keys(wines).forEach(function(variety){
+            rows+=optionFamily(variety,wines[variety],function(i){return i.name});
+          });
+        }
+        if(c.cat==='Sandwiches y tostados'||c.cat==='Tortillas y omelettes'||c.cat==='Tentaciones heladas'){
+          var title=c.cat==='Sandwiches y tostados'?'Sándwiches y tostados':c.cat;
+          rows+=optionFamily(title,items,function(i){return i.name});
+          items=[];
+        }
+        rows+=items.map(function(i){
+          return '<div class="item" data-row="'+i.id+'"><div class="t"><h4>'+i.name+'</h4>'+(i.desc?'<p>'+i.desc+'</p>':'')+'</div>'+(i.price!=null?'<span class="price">'+money(i.price)+'</span>':'')+'<div class="ctl" data-ctl="'+i.id+'"></div></div>';
+        }).join('');
+        if(!rows)return;
         var categoryClass=c.cat==='Vinos'?' vinos'+(q?' open':''):'';
         if(c.cat==='Vinos'){
-          groupHtml+='<section class="cat'+categoryClass+'"><h3 role="button" tabindex="0" aria-expanded="false">'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+items.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
+          groupHtml+='<section class="cat'+categoryClass+'"><h3 role="button" tabindex="0" aria-expanded="false">'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
         }else{
-          groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+(items.length+(emp.length?1:0))+')</span></h3><div class="cat-items">'+rows+'</div></section>';
+          groupHtml+='<section class="cat"><h3>'+c.cat+' <span style="font-weight:400;letter-spacing:0;color:var(--faint)">('+filtered.length+')</span></h3><div class="cat-items">'+rows+'</div></section>';
         }
       });
       if(groupHtml)html+='<h2 class="menu-group-title">'+group.name+'</h2>'+groupHtml;
@@ -746,26 +778,25 @@ var TOP = [
     return {reply:'Contame qué tenés ganas de comer: parrilla, pastas, algo para compartir o una opción vegetariana.',ids:[],act:'none'};
   }
   var assistantCount=0,assistantHistory=[];
-  try{assistantCount=Number(sessionStorage.getItem('aq_assistant_count')||0);assistantHistory=JSON.parse(sessionStorage.getItem('aq_assistant_history')||'[]');if(!Array.isArray(assistantHistory))assistantHistory=[]}catch(e){}
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v)return;
     if(assistantCount>=4){assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
     var local=matchLocalIntent(v);
     if(local){assistantSay(local.reply,null,buildAssistantActions(local.ids,local.act));return}
-    assistantCount++;try{sessionStorage.setItem('aq_assistant_count',String(assistantCount))}catch(e){}
+    assistantCount++;
     var send=$('#assistant-submit');send.disabled=true;send.textContent='…';
     var result;
     try{
       var payload={message:v,history:assistantHistory.slice(-4)};
       var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       var data=await res.json();
-      if(res.status===429){assistantCount=4;try{sessionStorage.setItem('aq_assistant_count','4')}catch(e){}result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
+      if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita.',ids:[],act:'none'}}
       else if(res.ok&&data.reply)result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};
       else result=answerAssistant(v);
     }catch(e){result=answerAssistant(v)}
     assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
     assistantHistory.push({role:'user',text:v},{role:'model',text:result.reply});assistantHistory=assistantHistory.slice(-4);
-    try{sessionStorage.setItem('aq_assistant_history',JSON.stringify(assistantHistory))}catch(e){}
+
     send.textContent='→';send.disabled=false;
   }
   $('#assistant-form').addEventListener('submit',function(e){e.preventDefault();sendAssistant($('#assistant-input').value)});
