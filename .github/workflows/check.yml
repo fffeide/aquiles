@@ -1,0 +1,28 @@
+# Verifica cada cambio antes de publicar: si esto falla, NO publicar dist/worker.js.
+name: Verificar sitio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (valida carta y JavaScript)
+        run: node scripts/build-worker.mjs && node --check dist/worker.js
+      - name: dist/worker.js está al día con el código
+        run: git diff --exit-code dist/worker.js || (echo "Correr node scripts/build-worker.mjs y commitear dist/worker.js" && exit 1)
+      - name: Instalar navegador
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: QA completo (Gemini simulado, sin gastar cuota)
+        shell: bash
+        run: |
+          KV=1 FAKE_KEY=ci-no-es-real node tests/serve.mjs "$PWD/dist/worker.js" 8788 &
+          sleep 2
+          node tests/qa.cjs http://localhost:8788 /tmp | tee qa.txt
+          if grep -q "^FAIL" qa.txt; then exit 1; fi

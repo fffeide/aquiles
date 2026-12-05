@@ -16,7 +16,7 @@ Cambios de plato donde no había una foto exacta del producto: Continental → C
 
 Portada: se mantiene la de Unsplash (`photo-1765953502963…`, una picada).
 
-Galería "El espacio": **oculta** (`hidden` en `#interior`) hasta tener fotos reales del salón. Para mostrarla: conseguir las fotos, ponerlas en `fotos/` con los nombres que usa el HTML y quitar `hidden`.
+Galería "El espacio": visible con las 3 fotos del local que estaban en el repo, convertidas a WebP y servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/terraza.webp` (mesas bajo guirnaldas de luces), `/fotos/fachada.webp` (esquina de noche). Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **el restaurante tiene que confirmar los derechos de uso** (ver `venta-y-transferencia.md`). Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
 
 Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
 

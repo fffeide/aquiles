@@ -198,6 +198,31 @@ async function newPage(b, opts = {}) {
     }
   }
 
+  // 6d) Robustez: salud, logs de errores, fotos propias y carta de respaldo si el JS se rompe
+  {
+    let r = await fetch(base + '/api/health'); const h = await r.json();
+    check('/api/health OK con la carta cargada', r.status === 200 && h.ok && h.menuCategories > 0, JSON.stringify(h));
+    r = await fetch(base + '/api/log', { method: 'POST', body: JSON.stringify({ t: 'error', m: 'prueba' }) });
+    check('/api/log acepta reportes (204)', r.status === 204);
+    r = await fetch(base + '/fotos/salon.webp');
+    check('Fotos propias servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 1000);
+    const q = await newPage(b, { w: 1280 });
+    await q.goto(base + '/'); await q.waitForTimeout(300);
+    await q.$eval('#interior', e => e.scrollIntoView()); await q.waitForTimeout(600);
+    const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
+    check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
+    await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
+    await q.context().close();
+    const z = await newPage(b);
+    let beacons = 0; z.on('request', rq => { if (rq.url().endsWith('/api/log')) beacons++; });
+    await z.route(base + '/', async route => { const res = await route.fetch(); const body = (await res.text()).replace('function pulse(', 'function pulse( {'); await route.fulfill({ response: res, body }); });
+    await z.goto(base + '/'); await z.waitForTimeout(2200);
+    const fb = await z.evaluate(() => (document.querySelector('#menu .menu-fallback') || {}).textContent || '');
+    check('JS roto → carta muestra aviso con teléfono (no queda en blanco)', /3430-0731/.test(fb), fb.slice(0, 60));
+    check('JS roto → el error se reporta a /api/log', beacons >= 1, String(beacons));
+    await z.context().close();
+  }
+
   // 7) Desbordes horizontales en anchos móviles y desktop
   for (const w of [320, 375, 390, 430, 768, 1280]) {
     p = await newPage(b, { w });

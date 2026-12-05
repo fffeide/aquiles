@@ -28,7 +28,9 @@ Actualizado 2026-12-05.
 - [ ] **Prueba real de Gemini** (1–3 consultas) después de publicar. Ver `ai-assistant.md`.
 - [ ] **Binding KV `AI_LIMITS`** → `aquiles-ai-sessions` en el panel (ver `deployment.md`).
 - [ ] **Observabilidad**: activar Workers Logs y Traces en Settings → Observability.
-- [ ] **Fotos del salón** (planta baja, primer piso, vereda, terraza) para volver a mostrar la galería.
+- [ ] **Monitor de uptime** sobre `/api/health` (ver `estabilidad.md`).
+- [ ] **Derechos de las 3 fotos del local** (origen sin confirmar, personas reconocibles) y, si se puede, fotos propias en mejor resolución.
+- [ ] Definir modelo de venta, precios y dominio final **antes de imprimir los QR** (ver `venta-y-transferencia.md`).
 
 ## Pendiente
 
@@ -39,6 +41,8 @@ Actualizado 2026-12-05.
 - [ ] `sitemap.xml`/`robots.txt` duplicados en Worker y repo; servirlos desde un solo lugar.
 - [ ] Open Graph sin `og:image` ni `og:url` (al compartir el link no sale foto).
 - [ ] Sacar `'unsafe-inline'` de la CSP (mover `onload`/`onerror` a JS + hashes).
+- [ ] Bloque `<noscript><style>` con "Aquiles refinements" (animación de destacados, ajustes del asistente en mobile) que nunca se aplicó: decidir si se activa (cambia el diseño actual) o se borra.
+- [ ] Panel simple para editar precios sin tocar código (hoy requiere un desarrollador).
 - [ ] Decidir sobre código muerto (`stagedPicker`, `pizzaBuilder`, `answerAssistant`).
 - [ ] Verificar disponibilidad del modelo `gemini-3.5-flash-lite` en la documentación de Google.
 

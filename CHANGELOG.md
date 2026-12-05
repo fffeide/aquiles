@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-05 · Estabilidad, fotos del local y proceso de venta
+
+### Corregido (causas de las caídas, ver `docs/estabilidad.md`)
+- El Worker se caía entero si la carta no se podía leer; ahora solo se deshabilita la IA.
+- Fallos de KV (1 escritura/seg por clave) rompían la IA; ahora no.
+- Estilos de la galería estaban dentro de `<noscript>`: nunca se aplicaban.
+
+### Agregado
+- Build que valida la carta (JSON, IDs únicos) y compila cada `<script>`; se cancela si algo está roto.
+- GitHub Actions: build + QA en cada push.
+- `/api/health` para monitoreo; `/api/log` + reporte de errores de JavaScript de los navegadores.
+- Aviso con teléfono si la carta no carga (en vez de página en blanco).
+- Reintento ante saturación de Gemini; modelo configurable con `GEMINI_MODEL`; dominio configurable con `SITE_URL`.
+- Galería con 3 fotos del local, servidas por el Worker (`/fotos/*.webp`).
+- `docs/venta-y-transferencia.md`, `docs/estabilidad.md`. QA 69/69.
+
 ## 2026-12-05 · Consentimiento de IA, seguridad del Worker y fotos
 
 ### Agregado

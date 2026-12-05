@@ -290,6 +290,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @keyframes thinking-pulse{70%{box-shadow:0 0 0 8px rgba(147,170,95,0)}100%{box-shadow:0 0 0 0 rgba(147,170,95,0)}}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
+.menu-fallback{padding:22px;border:1px solid var(--line);border-radius:16px;color:var(--fg)}.menu-fallback a{color:var(--accent)}
 .assistant-consent p{margin:0 0 10px;color:var(--mut);font-size:13.5px;line-height:1.5}
 .item.in-ticket{background:rgba(147,170,95,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
 .item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#b8cc8b;font:500 10px var(--mono)}
@@ -341,19 +342,12 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 #top3 .pick .ph img{animation:aquiles-food-drift 24s ease-in-out infinite alternate;transform-origin:center}
 @keyframes aquiles-food-drift{0%{transform:scale(1.04) translate3d(-.5%,0,0)}100%{transform:scale(1.13) translate3d(.7%,-.6%,0)}}
 @media(prefers-reduced-motion:reduce){#top3 .pick .ph img{animation:none}}
-.interior-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.interior-photo{position:relative;min-height:210px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(147,170,95,.11),rgba(255,255,255,.025))}
-.interior-photo:before{content:attr(data-ghost);position:absolute;inset:auto 14px 44px auto;font:500 clamp(42px,6vw,76px)/1 var(--mono);letter-spacing:-.08em;color:rgba(147,170,95,.24)}
-.interior-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
-.interior-photo img.ok{opacity:1}
-.interior-photo figcaption{position:absolute;z-index:1;left:14px;bottom:13px;color:var(--fg);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .cards .card{padding:15px 17px;gap:13px;border-radius:18px}
 .cards .card .ci{width:42px;height:42px}
 .variant-options button{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:10px;text-align:left}
 .variant-options button i{font:600 19px/1 var(--sans);font-style:normal;color:var(--accent)}
 .assistant-form{min-width:0}
 .assistant-form input{min-width:0}
-@media(max-width:760px){.interior-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.interior-photo{min-height:165px}}
 @media(max-width:560px){
   .assistant{min-width:0}
   .assistant-form{gap:8px;padding:7px 9px}
@@ -365,10 +359,21 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   .cards .card{padding:12px 13px;gap:10px}
   .cards .card .ci{width:38px;height:38px}
   .cards .card b{font-size:13px}
-  .interior-photo{min-height:140px}
 }
 
 </style></noscript>
+<style id="aquiles-gallery">
+.interior-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.interior-photo{position:relative;min-height:210px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(147,170,95,.11),rgba(255,255,255,.025))}
+.interior-photo:before{content:attr(data-ghost);position:absolute;inset:auto 14px 44px auto;font:500 clamp(42px,6vw,76px)/1 var(--mono);letter-spacing:-.08em;color:rgba(147,170,95,.24)}
+.interior-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.interior-photo img.ok{opacity:1}
+.interior-photo figcaption{position:absolute;z-index:1;left:14px;bottom:13px;color:var(--fg);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.interior-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.interior-photo{min-height:165px}.interior-photo:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+@media(max-width:560px){.interior-photo{min-height:140px}}
+.interior-photo:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(16,11,8,.78));pointer-events:none}
+.interior-photo figcaption{z-index:2}
+</style>
 
 <style id="aquiles-daypart-updates">
 .head{max-width:920px}
@@ -457,7 +462,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
 
 <header class="nav" id="nav">
   <div class="nav-in">
@@ -558,18 +563,16 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 <button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span id="dock-label">Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
 <!-- ============ FOTOS DEL ESPACIO ============ -->
-<!-- Oculta hasta tener fotos reales del salón (ver docs/photos.md). Quitar "hidden" para mostrarla. -->
-<section class="sec" id="interior" style="padding-top:clamp(40px,6vw,80px)" hidden>
+<section class="sec" id="interior" style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap">
     <div class="head rv">
       <span class="kick">El espacio</span>
       <h2>Un vistazo a <em>Aquiles.</em></h2>
     </div>
     <div class="interior-gallery rv">
-      <figure class="interior-photo" data-ghost="01"><img src="https://raw.githubusercontent.com/fffeide/aquiles/main/fotos/planta-baja.jpg" alt="Interior de Aquiles, planta baja" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Planta baja</figcaption></figure>
-      <figure class="interior-photo" data-ghost="02"><img src="https://raw.githubusercontent.com/fffeide/aquiles/main/fotos/primer-piso.jpg" alt="Interior de Aquiles, primer piso" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Primer piso</figcaption></figure>
-      <figure class="interior-photo" data-ghost="03"><img src="https://raw.githubusercontent.com/fffeide/aquiles/main/fotos/vereda.jpg" alt="Mesas exteriores de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Vereda</figcaption></figure>
-      <figure class="interior-photo" data-ghost="04"><img src="https://raw.githubusercontent.com/fffeide/aquiles/main/fotos/terraza.jpg" alt="Terraza de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Terraza</figcaption></figure>
+      <figure class="interior-photo" data-ghost="01"><img src="/fotos/salon.webp" alt="Salón de Aquiles con arañas de cristal y mesas ocupadas" width="447" height="447" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>El salón</figcaption></figure>
+      <figure class="interior-photo" data-ghost="02"><img src="/fotos/terraza.webp" alt="Mesas de Aquiles bajo guirnaldas de luces" width="225" height="225" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>Bajo las luces</figcaption></figure>
+      <figure class="interior-photo" data-ghost="03"><img src="/fotos/fachada.webp" alt="Fachada de Aquiles de noche, en la esquina de Mitre y Laprida" width="554" height="554" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><figcaption>La esquina</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1264,5 +1267,7 @@ var TOP = [];
   renderMomentHighlights();renderMenu();setMode(mode);renderTicket();
 })();
 </script>
+<script>/* Red de seguridad: si el script principal falla y la carta queda vacía, mostramos un aviso en vez de una página en blanco y lo registramos. */
+window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('menu');if(m&&!m.children.length){document.documentElement.classList.remove('js');m.innerHTML='<p class="menu-fallback">No pudimos cargar la carta en este momento. Recargá la página o llamanos al <a href="tel:+541134300731">11 3430-0731</a>.</p>';if(window.aqLog)window.aqLog({t:'menu_empty'})}},1500)})</script>
 </body>
 </html>
