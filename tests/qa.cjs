@@ -300,7 +300,7 @@ async function newPage(b, opts = {}) {
     check('/api/health OK con la carta cargada', r.status === 200 && h.ok && h.menuCategories > 0, JSON.stringify(h));
     r = await fetch(base + '/api/log', { method: 'POST', body: JSON.stringify({ t: 'error', m: 'prueba' }) });
     check('/api/log acepta reportes (204)', r.status === 204);
-    r = await fetch(base + '/fotos/salon.webp');
+    r = await fetch(base + '/fotos/noche.webp');
     check('Fotos propias servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 1000);
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-99' } });
     check('Video de portada responde por partes (206, para Safari)', r.status === 206 && r.headers.get('content-type') === 'video/mp4' && /^bytes 0-99\/\d+$/.test(r.headers.get('content-range') || '') && (await r.arrayBuffer()).byteLength === 100, r.status + ' ' + r.headers.get('content-range'));
@@ -329,7 +329,7 @@ async function newPage(b, opts = {}) {
       check('Portada: video mudo, en loop y dentro de la página (iPhone)', v && v.src === '/fotos/portada.mp4' && v.muted && v.inline && v.loop && v.poster === '/fotos/portada-poster.webp', JSON.stringify(v));
       await cm.close();
     }
-    check('Galería con 6 fotos del local', hero.n === 6, JSON.stringify(hero));
+    check('Galería con las 4 fotos del local', hero.n === 4, JSON.stringify(hero));
     check('Portada sin "Ahora · …" ni "es tu lugar"', !(await q.$('#hero-now')) && !/es tu lugar/.test(await q.$eval('.hero', e => e.textContent)));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
     await q.context().close();
