@@ -17,7 +17,7 @@
 <meta property="og:description" content="Aquiles es tu lugar. Consultá la carta y armá tu pedido por WhatsApp.">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="/fotos/portada.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/fotos/portada-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
@@ -678,6 +678,15 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
   .scrim{touch-action:none}
 }
 </style>
+
+<style id="aquiles-round9">
+/* Portada en video: arriba de la foto (primer cuadro), aparece cuando empieza a reproducirse */
+.hero-bg img{object-position:50% 50%}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
+.hero-vid.on{opacity:1}
+.hero-bg::after{z-index:1}
+@media(prefers-reduced-motion:reduce){.hero-vid{display:none}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
@@ -694,7 +703,8 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
 <!-- ============ HERO ============ -->
 <section class="hero">
   <figure class="hero-bg" aria-hidden="false">
-    <img src="/fotos/portada.webp" alt="Frente de Aquiles, en la esquina de Mitre y Laprida" width="335" height="597" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+    <img src="/fotos/portada-poster.webp" alt="Terraza de Aquiles junto al ventanal" width="720" height="1280" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+    <video class="hero-vid" id="hero-vid" muted loop playsinline preload="metadata" poster="/fotos/portada-poster.webp" aria-hidden="true" tabindex="-1" width="720" height="1280"><source src="/fotos/portada.mp4" type="video/mp4"></video>
   </figure>
   <div class="wrap hero-in">
     <div class="status fade" id="status" style="animation-delay:.05s"><span class="dot"></span><span id="statustxt">Todos los días · 07:00 a 01:00</span></div>
@@ -785,9 +795,12 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
       <h2>Un vistazo a <em>Aquiles.</em></h2>
     </div>
     <div class="top3 interior-gallery rv">
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="S"><img src="/fotos/salon.webp" alt="Salón de Aquiles con arañas de cristal y mesas ocupadas" width="800" height="800" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>El salón</h3><small>Arañas y luces</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="E"><img src="/fotos/fachada.webp" alt="Frente de Aquiles de noche, en Mitre y Laprida" width="880" height="1100" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La esquina</h3><small>Mitre y Laprida</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="L"><img src="/fotos/terraza.webp" alt="Mesas de Aquiles bajo guirnaldas de luces" width="560" height="560" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Bajo las luces</h3><small>De noche</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="S"><img src="/fotos/salon.webp" alt="Salón de Aquiles de noche, con arañas de cristal y techo de estrellas" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>El salón</h3><small>Arañas y cielo de estrellas</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="T"><img src="/fotos/terraza.webp" alt="Mesas de la terraza de Aquiles junto al ventanal, de día" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La terraza</h3><small>Merienda junto al ventanal</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="N"><img src="/fotos/noche.webp" alt="Mozo de Aquiles llevando platos en el salón lleno" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Noches de salón</h3><small>De la cocina a tu mesa</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="P"><img src="/fotos/parrilla.webp" alt="Parrilla de Aquiles con leña y asado al asador" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La parrilla</h3><small>Leña y brasas</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="A"><img src="/fotos/aranas.webp" alt="Araña de cristal bajo el techo de estrellas de Aquiles" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Las arañas</h3><small>El techo de estrellas</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="B"><img src="/fotos/tragos.webp" alt="Gin tonics con frutos rojos y pepino en la terraza" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La barra</h3><small>Tragos para la tarde</small></div></div></article>
     </div>
   </div>
 </section>
@@ -977,47 +990,47 @@ var TOP = [];
     {key:'desayuno',title:'Desayuno',subtitle:'Café, medialunas y algo rico para arrancar',
      tab:'cafeteria',order:{cafeteria:['Desayunos y meriendas','Café e infusiones','Panadería','Tostados y sándwiches','Licuados y batidos','Tortas y porciones'],comidas:['Tortillas, omelettes y tartas','Hamburguesas y lomitos','Ensaladas'],bebidas:['Sin alcohol']},
      highlights:[
-      {id:'cafe-leche',cap:'Para arrancar',name:'Café con leche',img:'https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'/fotos/plato-desayuno.webp'},
+      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'/fotos/plato-tostado.webp'},
       {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'exprimido',cap:'Recién exprimido',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'almuerzo',title:'Almuerzo',subtitle:'Milanesas, pastas y platos de cocina',
      tab:'comidas',order:{comidas:['Milanesas','Carnes y pollo','Pastas','Ensaladas','Hamburguesas y lomitos','Pescados y mariscos','Tortillas, omelettes y tartas','Parrilla','Pizzas','Veggie y sin TACC','Menú infantil','Guarniciones','Entradas','Tablas y picadas'],bebidas:['Sin alcohol','Cervezas','Vinos'],cafeteria:['Café e infusiones','Tostados y sándwiches']},
      highlights:[
+      {id:'hamburguesa-aquiles',cap:'Doble cheddar',name:'Gran Hamburguesa',img:'/fotos/plato-hamburguesa.webp'},
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'spaghetti',cap:'Para el mediodía',name:'Spaghettis',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'ribs',cap:'A las brasas',name:'Ribs a la barbacoa',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'merienda',title:'Merienda',subtitle:'Café, tostados y pastelería',
      tab:'cafeteria',order:{cafeteria:['Café e infusiones','Desayunos y meriendas','Panadería','Tortas y porciones','Tostados y sándwiches','Licuados y batidos'],postres:['Helados','Postres'],bebidas:['Sin alcohol']},
      highlights:[
+      {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'/fotos/plato-desayuno.webp'},
+      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'/fotos/plato-tostado.webp'},
       {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'medialunas',cap:'Para acompañar',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'cafe-leche',cap:'Clásico',name:'Café con leche',img:'https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'exprimido',cap:'Fresco',name:'Exprimido de naranja',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
      tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas','Carnes y pollo','Pescados y mariscos','Hamburguesas y lomitos'],bebidas:['Cervezas','Vinos','Cocktails','Espumantes','Sin alcohol','Whisky'],cafeteria:['Café e infusiones','Tortas y porciones']},
      highlights:[
-      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'/fotos/plato-parrillada.webp'},
+      {id:'hamburguesa-aquiles',cap:'Doble cheddar',name:'Gran Hamburguesa',img:'/fotos/plato-hamburguesa.webp'},
       {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'ribs',cap:'A las brasas',name:'Ribs a la barbacoa',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
+      {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'todo',title:'Toda la carta',subtitle:'De madrugada, tenés todas las opciones disponibles',
      tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas'],bebidas:['Cervezas','Vinos','Cocktails']},
      highlights:[
+      {id:'hamburguesa-aquiles',cap:'Doble cheddar',name:'Gran Hamburguesa',img:'/fotos/plato-hamburguesa.webp'},
+      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'/fotos/plato-parrillada.webp'},
       {id:'picada',cap:'Para compartir',name:'Gran Picada Román',img:'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'bife',cap:'De la parrilla',name:'Bife de chorizo',img:'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]}
   ];
@@ -1674,5 +1687,17 @@ var TOP = [];
 </script>
 <script>/* Red de seguridad: si el script principal falla y la carta queda vacía, mostramos un aviso en vez de una página en blanco y lo registramos. */
 window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('menu');if(m&&!m.children.length){document.documentElement.classList.remove('js');m.innerHTML='<p class="menu-fallback">No pudimos cargar la carta en este momento. Recargá la página o llamanos al <a href="tel:+541134300731">11 3430-0731</a>.</p>';if(window.aqLog)window.aqLog({t:'menu_empty'})}},1500)})</script>
+
+<script>
+(function(){
+  var v=document.getElementById('hero-vid');if(!v)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.remove();return}
+  v.addEventListener('playing',function(){v.classList.add('on')});
+  v.preload='auto';
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  // Pausar cuando la portada no se ve (ahorra batería y datos)
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause()}).observe(v);
+})();
+</script>
 </body>
 </html>

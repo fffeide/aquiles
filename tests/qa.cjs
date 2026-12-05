@@ -302,13 +302,27 @@ async function newPage(b, opts = {}) {
     check('/api/log acepta reportes (204)', r.status === 204);
     r = await fetch(base + '/fotos/salon.webp');
     check('Fotos propias servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 1000);
+    r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-99' } });
+    check('Video de portada responde por partes (206, para Safari)', r.status === 206 && r.headers.get('content-type') === 'video/mp4' && /^bytes 0-99\/\d+$/.test(r.headers.get('content-range') || '') && (await r.arrayBuffer()).byteLength === 100, r.status + ' ' + r.headers.get('content-range'));
+    r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=999999999-' } });
+    check('Rango inválido del video da 416', r.status === 416);
+    r = await fetch(base + '/fotos/portada.mp4');
+    check('Video completo con Accept-Ranges', r.status === 200 && r.headers.get('accept-ranges') === 'bytes' && (await r.arrayBuffer()).byteLength > 500000);
     const q = await newPage(b, { w: 1280 });
     await q.goto(base + '/'); await q.waitForTimeout(300);
     await q.$eval('#interior', e => e.scrollIntoView()); await q.waitForTimeout(600);
     const gal = await q.evaluate(() => ({ hidden: document.querySelector('#interior').hidden, ok: document.querySelectorAll('#interior img.ok').length }));
-    check('Galería visible con 3 fotos del local', !gal.hidden && gal.ok === 3, JSON.stringify(gal));
-    const hero = await q.$eval('.hero-bg img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
-    check('Portada con la foto del frente del local', hero.src === '/fotos/portada.webp' && hero.ok, JSON.stringify(hero));
+    check('Galería visible con fotos del local', !gal.hidden && gal.ok >= 3, JSON.stringify(gal));
+    const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = document.querySelector('.hero-bg video'); return { src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0, video: v && v.querySelector('source').getAttribute('src'), muted: v && v.muted, inline: v && v.playsInline, loop: v && v.loop, n: document.querySelectorAll('#interior .interior-photo').length }; });
+    check('Portada con "menos movimiento": queda la foto, sin video', hero.src === '/fotos/portada-poster.webp' && hero.ok && hero.video === null, JSON.stringify(hero));
+    {
+      const cm = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+      const m = await cm.newPage(); await m.goto(base + '/'); await m.waitForTimeout(300);
+      const v = await m.evaluate(() => { const v = document.querySelector('.hero-bg video'); return v && { src: v.querySelector('source').getAttribute('src'), muted: v.muted, inline: v.playsInline, loop: v.loop, poster: v.getAttribute('poster') }; });
+      check('Portada: video mudo, en loop y dentro de la página (iPhone)', v && v.src === '/fotos/portada.mp4' && v.muted && v.inline && v.loop && v.poster === '/fotos/portada-poster.webp', JSON.stringify(v));
+      await cm.close();
+    }
+    check('Galería con 6 fotos del local', hero.n === 6, JSON.stringify(hero));
     check('Portada sin "Ahora · …" ni "es tu lugar"', !(await q.$('#hero-now')) && !/es tu lugar/.test(await q.$eval('.hero', e => e.textContent)));
     await q.screenshot({ path: out + '/qa-galeria.png', clip: await (await q.$('#interior')).boundingBox() });
     await q.context().close();
