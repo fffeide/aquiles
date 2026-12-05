@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 · Comanda fácil de cerrar y tarjetas de mesa nuevas
+
+- Al agregar un producto ya no aparece el fondo que se "fundía" en la fila.
+- Comanda en el celular: barra fija con "Cerrar ✕" (siempre visible, aunque la comanda sea larga), se cierra arrastrando hacia abajo, y el fondo no se mueve mientras está abierta.
+- Tarjetas de mesa rediseñadas: 97 × 138 mm, 4 por A4, QR vectorial (SVG) de 58 mm.
+- QA: 97 pruebas.
+
 ## 2026-12-05 · Ajustes finales de detalle
 
 - Portada: foto nueva del frente de día (`fotos/portada.webp`, 335×597; conviene reemplazarla por el original en alta). En el celular el cartel queda arriba del título.
