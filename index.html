@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aquiles · Restaurante familiar en Villa Martelli · Carta y pedidos</title>
-<meta name="description" content="Aquiles es tu lugar. Restaurante familiar en Av. Mitre 298, Villa Martelli. Abierto todos los días de 7 a 1. Mirá la carta y armá tu pedido por WhatsApp.">
+<title>Aquiles es tu lugar · Carta y pedidos</title>
+<meta name="description" content="Consultá la carta de Aquiles y armá tu pedido por WhatsApp. Av. Bartolomé Mitre 298, Villa Martelli.">
 <meta name="theme-color" content="#17110d">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="Aquiles es tu lugar · Villa Martelli">
-<meta property="og:description" content="Restaurante familiar. Parrilla, picadas y porciones generosas. Armá tu pedido por WhatsApp.">
+<meta property="og:description" content="Aquiles es tu lugar. Consultá la carta y armá tu pedido por WhatsApp.">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23ee6a38'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"priceRange":"$$","acceptsReservations":true,"telephone":"+541134300731","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.5462728,"longitude":-58.5002215},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Aquiles","slogan":"Aquiles es tu lugar","servesCuisine":["Argentina","Parrilla","Café"],"acceptsReservations":true,"telephone":"+541134300731","address":{"@type":"PostalAddress","streetAddress":"Av. Bartolomé Mitre 298","addressLocality":"Villa Martelli, Vicente López","addressRegion":"Buenos Aires","postalCode":"B1603","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"01:00"}],"sameAs":["https://www.instagram.com/aquilesestulugar/","https://www.facebook.com/aquilesestulugar/"]}
 </script>
 <style>
 html,body{background:#17110d}
@@ -78,10 +78,7 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav .btn{min-height:42px;padding:0 6px 0 18px;font-size:13.5px;white-space:nowrap}
 .nav .btn .arr{width:28px;height:28px}
-.mesa-bar{position:fixed;z-index:49;top:76px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--ink);font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px -10px rgba(238,106,56,.6)}
-.has-mesa .mesa-bar{display:flex;animation:drop .8s var(--ease) .4s both}
 @keyframes drop{from{opacity:0;transform:translateY(-14px)}}
-.has-mesa .mesa-bar{animation-name:dropx}
 @keyframes dropx{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* hero */
@@ -107,11 +104,7 @@ h1 em{font:italic 400 .52em/1 var(--serif);color:var(--mut);letter-spacing:-.035
 .arch{aspect-ratio:4/5;border-radius:999px 999px 30px 30px;animation:settle 1.7s var(--ease) .2s both}
 .arch::before{font-size:clamp(150px,22vw,320px)}
 @keyframes settle{from{opacity:0;transform:translateY(34px) scale(1.04)}to{opacity:1;transform:none}}
-.mini{position:absolute;left:-36px;bottom:42px;z-index:5;width:200px;padding:14px 16px 20px;background:var(--paper);color:var(--paper-ink);font:400 11px/1.55 var(--mono);transform:rotate(-4deg);box-shadow:0 18px 40px -14px rgba(0,0,0,.7);animation:fadeup 1s var(--ease) 1.2s both}
-.mini::after,.tk::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -6px 0,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -6px 0;background-size:12px 12px;background-repeat:repeat-x}
-.mini b{display:block;letter-spacing:.14em;font-weight:500;font-size:10px;border-bottom:1px dashed rgba(29,20,13,.35);padding-bottom:6px;margin-bottom:6px}
-.mini span{display:flex;justify-content:space-between}
-.mini u{display:block;margin-top:8px;text-decoration:none;color:var(--accent);font-weight:500}
+.tk::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -6px 0,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -6px 0;background-size:12px 12px;background-repeat:repeat-x}
 
 /* marquee */
 .marq{overflow:hidden;border-block:1px solid var(--line);padding:19px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -181,7 +174,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .tk-head b{font:500 17px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
 .tk-head span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .tk-meta{display:flex;justify-content:space-between;gap:10px;margin:10px 0 12px;font-size:11px;opacity:.7}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:rgba(29,20,13,.08);margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:rgba(29,20,13,.08);margin-bottom:12px}
 .seg button{min-height:38px;border-radius:9px;font:500 11.5px/1.1 var(--mono);letter-spacing:.04em;color:rgba(29,20,13,.7);transition:all .2s var(--soft)}
 .seg button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
 .tk-empty{padding:22px 4px;text-align:center;font-size:12px;opacity:.65;border:1px dashed rgba(29,20,13,.3);border-radius:10px;margin:6px 0}
@@ -205,21 +198,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .tk-note{margin-top:10px;font-size:10.5px;line-height:1.5;opacity:.6;text-align:center}
 .tk-err{margin-top:8px;font-size:11px;color:#a8331a;min-height:1em}
 .dock{display:none}
-
-/* lugar */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.sp{position:relative;min-height:340px;grid-column:span 6}
-.sp:nth-child(1),.sp:nth-child(4){grid-column:span 7}
-.sp:nth-child(2),.sp:nth-child(3){grid-column:span 5}
-.sp .ph{position:absolute;inset:0;border-radius:28px}
-.sp .ph::before{font-size:clamp(100px,14vw,200px)}
-.sp .in{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 28px}
-.sp .no{font:500 11px/1 var(--mono);letter-spacing:.18em;color:rgba(244,234,216,.7)}
-.sp h3{font:500 clamp(28px,3vw,42px)/1 var(--serif);letter-spacing:-.035em;margin-top:10px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.sp p{margin-top:8px;max-width:26rem;font-size:15px;line-height:1.5;color:rgba(244,234,216,.82);text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.perks span{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
-.perks svg{color:var(--accent)}
 
 /* visitanos */
 .vis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -264,15 +242,13 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
   .top3::-webkit-scrollbar{display:none}
   .top3 .pick{flex:0 0 74%;scroll-snap-align:start}
   .sp:nth-child(n){grid-column:span 12;min-height:300px}
-  .mini{left:-8px;bottom:24px;width:178px}
-}
+  }
 @media (max-width:560px){
   .hero-cta{flex-direction:column;align-items:stretch}
   .hero-cta .btn{justify-content:space-between}
   .hero-cta .btn-ghost{justify-content:center}
   .item{gap:12px}
-  .mesa-bar{top:70px}
-}
+  }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -319,7 +295,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .tk-items .line-extra-selected{display:block;margin-top:4px;font:400 10px/1.3 var(--mono);color:rgba(29,20,13,.62)}
 .menu-collection{margin:16px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.018)}
 .menu-collection-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;text-align:left;background:linear-gradient(110deg,rgba(238,106,56,.12),rgba(255,255,255,.015));cursor:pointer}
-.menu-collection-copy{display:flex;flex-direction:column;gap:6px}
+.menu-collection-copy{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:5px;align-items:baseline}.menu-collection-number{grid-column:1;grid-row:1/3;align-self:center;font:500 clamp(27px,3.5vw,40px)/.9 var(--mono);letter-spacing:-.08em;color:var(--accent)}.menu-collection-copy b,.menu-collection-copy small{grid-column:2}
 .menu-collection-copy b{font:500 clamp(17px,2.4vw,22px)/1.1 var(--serif);color:var(--fg);letter-spacing:-.02em}
 .menu-collection-copy small{font:12px var(--sans);color:var(--mut)}
 .menu-collection-meta{display:flex;align-items:center;gap:16px;font:12px var(--mono);color:var(--faint);white-space:nowrap}
@@ -352,11 +328,10 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#" aria-label="Aquiles, inicio">Aquiles<i></i></a>
-    <nav class="nav-links" aria-label="Principal"><a href="#carta">Carta</a><a href="#lugar">El lugar</a><a href="#visitanos">Visitanos</a></nav>
+    <nav class="nav-links" aria-label="Principal"><a href="#carta">Carta</a><a href="#visitanos">Visitanos</a></nav>
     <a class="btn btn-accent" href="#carta" id="navcta">Pedir ahora <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
   </div>
 </header>
-<div class="mesa-bar" id="mesabar" role="status"><span class="dot"></span><span id="mesatxt">Estás en la mesa</span></div>
 
 <main>
 <!-- ============ HERO ============ -->
@@ -368,26 +343,26 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
         <span class="l"><span>Aquiles</span></span>
         <span class="l"><span><em>es tu lugar.</em></span></span>
       </h1>
-      <p class="lede fade" style="animation-delay:.75s">Restaurante familiar en Villa Martelli. Desayuno, almuerzo, merienda y cena de 7 a 1 de la mañana, con parrilla, picadas y porciones generosas.</p>
+      <p class="lede fade" style="animation-delay:.75s">Consultá la carta y armá tu pedido por WhatsApp.</p>
       <div class="hero-cta fade" style="animation-delay:.87s">
         <a class="btn btn-accent" href="#carta">Armar mi pedido <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=-34.5462728,-58.5002215" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
       <div class="strip fade" style="animation-delay:.99s"><span>Av. Mitre 298 <b>· Villa Martelli</b></span><span>Reservas <b>11 3430-0731</b></span></div>
     </div>
     <div class="hero-art">
       <figure class="ph arch mantel" data-ghost="A">
-        <img src="fotos/hero.jpg" alt="Fachada y salón de Aquiles en Mitre y Laprida, Villa Martelli" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
-        <figcaption>Mitre y Laprida · Villa Martelli</figcaption>
+        <img src="https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100" alt="Picada" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
+        <figcaption>Carta de Aquiles</figcaption>
       </figure>
-      <a class="mini" href="#carta" aria-hidden="true" tabindex="-1"><b>COMANDA</b><span><i style="font-style:normal">2 × Picada</i></span><span><i style="font-style:normal">1 × Bife de chorizo</i></span><u>→ WhatsApp</u></a>
+      
     </div>
   </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div>
-  <span>Desayunos</span><span><i>✦</i></span><span>Almuerzos</span><span><i>✦</i></span><span>Meriendas</span><span><i>✦</i></span><span>Cenas</span><span><i>✦</i></span><span>Parrilla</span><span><i>✦</i></span><span>Picadas</span><span><i>✦</i></span><span>Pastas</span><span><i>✦</i></span><span>Pizzas</span><span><i>✦</i></span><span>Delivery</span><span><i>✦</i></span>
-  <span>Desayunos</span><span><i>✦</i></span><span>Almuerzos</span><span><i>✦</i></span><span>Meriendas</span><span><i>✦</i></span><span>Cenas</span><span><i>✦</i></span><span>Parrilla</span><span><i>✦</i></span><span>Picadas</span><span><i>✦</i></span><span>Pastas</span><span><i>✦</i></span><span>Pizzas</span><span><i>✦</i></span><span>Delivery</span><span><i>✦</i></span>
+  <span>Comidas</span><span><i>✦</i></span><span>Entradas</span><span><i>✦</i></span><span>Bebidas</span><span><i>✦</i></span><span>Postres</span><span><i>✦</i></span>
+  <span>Comidas</span><span><i>✦</i></span><span>Entradas</span><span><i>✦</i></span><span>Bebidas</span><span><i>✦</i></span><span>Postres</span><span><i>✦</i></span>
 </div></div>
 
 <!-- ============ CARTA + COMANDA ============ -->
@@ -411,18 +386,17 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
               <button id="assistant-submit" type="submit" aria-label="Enviar pregunta">→</button>
             </form>
             <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas">
-              <button type="button" data-assistant-prompt="¿Qué podemos compartir entre varios?">Para compartir</button>
-              <button type="button" data-assistant-prompt="¿Qué opciones vegetarianas tienen?">Opciones vegetarianas</button>
-              <button type="button" data-assistant-prompt="¿Qué me recomendás para una cena?">Para cenar</button>
-              <button type="button" data-assistant-prompt="¿Qué hay rico para merendar?">Para merendar</button>
-              <button type="button" data-assistant-prompt="¿Tienen algo sin TACC?">Sin TACC</button>
-              <button type="button" data-assistant-prompt="¿Qué postre vale la pena?">Algo dulce</button>
+              <button type="button" data-assistant-prompt="¿Qué tienen para compartir?">Para compartir</button>
+              <button type="button" data-assistant-prompt="¿Qué opciones tienen a la parrilla?">A la parrilla</button>
+              <button type="button" data-assistant-prompt="¿Qué opciones de pastas tienen?">Pastas</button>
+              <button type="button" data-assistant-prompt="¿Qué bebidas tienen?">Bebidas</button>
+              <button type="button" data-assistant-prompt="¿Qué postres tienen?">Postres</button>
             </div>
             <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
           </section>
         </div>
         <div id="menu" class="rv"></div>
-        <p class="note-p">Granos seleccionados, tostados especialmente para brindarte la mejor experiencia. Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta. Consultá disponibilidad y precios sin indicar en carta.</p>
+        <p class="note-p">Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.</p>
       </div>
 
       <div class="tkwrap" id="tkwrap">
@@ -430,14 +404,12 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
           <div class="tk-head"><b>Aquiles</b><span>Comanda Nº <span id="tkn">0000</span></span></div>
           <div class="tk-meta"><span id="tkdate">—</span><span id="tkwhere">—</span></div>
           <div class="seg" role="group" aria-label="Cómo querés recibirlo" id="seg">
-            <button type="button" data-mode="salon" aria-pressed="false">En mesa</button>
             <button type="button" data-mode="retiro" aria-pressed="false">Retiro</button>
             <button type="button" data-mode="delivery" aria-pressed="false">Delivery</button>
           </div>
           <ul class="tk-items" id="tkitems"></ul>
           <div class="tk-empty" id="tkempty">Tu comanda está vacía.<br>Sumá algo de la carta.</div>
 
-          <label class="fld" id="f-mesa"><span>N° de mesa</span><input id="in-mesa" inputmode="numeric" autocomplete="off" placeholder="Ej: 7"></label>
           <label class="fld" id="f-name"><span>Tu nombre</span><input id="in-name" autocomplete="given-name" placeholder="Ej: Lucía"></label>
           <label class="fld" id="f-addr"><span>Dirección de entrega</span><input id="in-addr" autocomplete="street-address" placeholder="Calle, número, piso/depto"></label>
           <label class="fld"><span>Aclaraciones (opcional)</span><textarea id="in-note" rows="2" placeholder="Sin sal, punto de la carne, alergias…"></textarea></label>
@@ -445,7 +417,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
           <div class="tk-total"><span>Total</span><b id="tktotal">A confirmar</b></div>
           <button class="btn btn-accent" id="send" type="button" disabled><span id="sendtxt">Enviar por WhatsApp</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
           <div class="tk-err" id="tkerr" role="alert"></div>
-          <p class="tk-note">Se abre WhatsApp con tu pedido escrito. El restaurante te confirma el total y el tiempo.</p>
         </aside>
       </div>
     </div>
@@ -454,46 +425,20 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 <div class="scrim" id="scrim"></div>
 <button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span>Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
-<!-- ============ EL LUGAR ============ -->
-<section class="sec" id="lugar" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kick">[ 02 ] El lugar</span>
-      <h2>Un salón para <em>cada ocasión.</em></h2>
-      <p class="sub">Planta baja, primer piso, vereda y terraza. Elegí dónde sentarte, sea un almuerzo de domingo o un festejo.</p>
-    </div>
-    <div class="bento rv">
-      <article class="sp"><figure class="ph mantel" data-ghost="01"><img src="fotos/planta-baja.jpg" alt="Salón de planta baja de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">01 / Planta baja</span><h3>Amplio y luminoso</h3><p>Mesas cómodas para la familia, los amigos o un café a cualquier hora.</p></div></article>
-      <article class="sp"><figure class="ph mantel" data-ghost="02"><img src="fotos/primer-piso.jpg" alt="Salón del primer piso de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">02 / Primer piso</span><h3>Para grupos y festejos</h3><p>Más lugar para cumpleaños y reuniones grandes.</p></div></article>
-      <article class="sp"><figure class="ph mantel" data-ghost="03"><img src="fotos/vereda.jpg" alt="Mesas en la vereda de Aquiles sobre Av. Mitre" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">03 / Vereda</span><h3>Afuera, con calefacción</h3><p>Mesas sobre la avenida, también en invierno.</p></div></article>
-      <article class="sp"><figure class="ph mantel" data-ghost="04"><img src="fotos/terraza.jpg" alt="Terraza de Aquiles" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="in"><span class="no">04 / Terraza</span><h3>Para los días lindos</h3><p>Aire libre arriba de todo, cuando el clima acompaña.</p></div></article>
-    </div>
-    <div class="perks rv">
-      <span><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi gratis</span>
-      <span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Tarjetas</span>
-      <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 20v-8a6 6 0 0 1 12 0v8M4 20h16"/></svg>Sillitas altas</span>
-      <span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservas</span>
-      <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg>Para llevar</span>
-      <span><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-9H8"/></svg>Delivery</span>
-    </div>
-  </div>
-</section>
-
 <!-- ============ VISITANOS ============ -->
 <section class="sec" id="visitanos" style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap vis">
     <div class="rv">
-      <span class="kick">[ 03 ] Visitanos</span>
+      <span class="kick">[ 02 ] Visitanos</span>
       <h2>Mitre y <em>Laprida.</em></h2>
-      <p class="addr">Av. Bartolomé Mitre 298<small>Villa Martelli, Vicente López. A pocas cuadras de la General Paz.</small></p>
+      <p class="addr">Av. Bartolomé Mitre 298<small>Villa Martelli, Vicente López.</small></p>
       <div class="hours" aria-label="Horarios">
         <div><span>Lunes a domingo</span><b>07:00 — 01:00</b></div>
-        <div><span>Desayuno, almuerzo, merienda y cena</span><b>Todo el día</b></div>
         <div><span>Menú ejecutivo de asado</span><b>Viernes</b></div>
       </div>
     </div>
     <div class="cards rv">
-      <a class="card" href="https://www.google.com/maps/dir/?api=1&destination=-34.5462728,-58.5002215" target="_blank" rel="noopener"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Cómo llegar</small><b>Abrir en Google Maps</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="card" href="https://www.google.com/maps/search/?api=1&query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Cómo llegar</small><b>Abrir en Google Maps</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a class="card" href="tel:+541134300731"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Reservas e info</small><b>11 3430-0731</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a class="card" href="tel:+541164464100"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-9H8"/></svg></span><span><small>Delivery</small><b>11 6446-4100</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a class="card" href="https://www.instagram.com/aquilesestulugar/" target="_blank" rel="noopener"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M17 7h.01"/></svg></span><span><small>Instagram</small><b>@aquilesestulugar</b></span><svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -511,226 +456,56 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 <script>
 /* ================= CONFIGURACIÓN (lo único que hay que tocar) ================= */
 var CONFIG = {
-  whatsapp: '5491164464100',      // número que recibe los pedidos (formato internacional, sin + ni espacios)
-  mesaPorDefecto: true            // si el QR trae ?mesa=7, el pedido arranca "En mesa"
+  whatsapp: '5491164464100'
 };
 /* Carta: price en pesos (número) o null si todavía no se cargó. Si todos los platos de un pedido tienen precio, la comanda suma el total. */
 var MENU = [
+  {cat:'Parrilla',items:[
+    {id:'bife',name:'Bife de chorizo',desc:'Con papas rejilla.',price:null},
+    {id:'ribs',name:'Ribs a la barbacoa',desc:'Costillas con salsa barbacoa.',price:null},
+    {id:'bondiola',name:'Bondiola a la pimienta',desc:'',price:null},
+    {id:'matambre',name:'Matambre con mostaza y miel',desc:'Con papas rústicas.',price:null},
+    {id:'asado',name:'Menú ejecutivo de asado',desc:'',price:null,tag:'Viernes'}
+  ]},
+  {cat:'Pescados',items:[
+    {id:'trucha',name:'Trucha a la manteca negra',desc:'Con timbal de arroz.',price:null},
+    {id:'salmon',name:'Salmón rosado',desc:'Con guarnición.',price:null}
+  ]},
+  {cat:'Pastas y pizzas',items:[
+    {id:'sorrentinos',name:'Sorrentinos de bondiola braseada',desc:'',price:null},
+    {id:'noquis',name:'Ñoquis',desc:'',price:null},
+    {id:'pizzas',name:'Pizzas',desc:'',price:null}
+  ]},
+  {cat:'Para picar',items:[
+    {id:'picada',name:'Picada',desc:'Medallones, papas fritas, mozzarella y cebolla.',price:null},
+    {id:'rabas',name:'Rabas',desc:'En canasta, tiernas.',price:null},
+    {id:'empanadas',name:'Empanadas',desc:'Fritas de carne cortada a cuchillo, o de pollo al horno.',price:null}
+  ]},
   {cat:'Cafetería',items:[
-    ['cafe','Café',3000],['cafe-doble','Café doble',4000],['cafe-leche','Café con leche',3500],['lagrima','Lágrima',3500],['lagrima-doble','Lágrima doble',4000],['americano','Americano',3500],['capuccino','Capuccino',4500],['adicional-crema','Adicional de crema',1600],['submarino','Submarino',5000],['te-mate','Té o mate cocido',2500],['te-leche','Té o mate cocido con leche',2500],['chocolatada','Chocolatada',4500],
-    ['cafe-bombon','Café Bombón',6000,'Café, leche condensada y chocolate rallado.'],['cafe-nut','Café Nut',6000,'Base de Nutella, capuccino, crema y chocolate rallado.'],['cafe-irlandes','Café Irlandés',6000,'Café, whisky, crema, canela y azúcar negra.'],['cafe-monaco','Café Mónaco',6000,'Café, Baileys, crema y chocolate rallado.']
+    {id:'cafe',name:'Café',desc:'',price:null},
+    {id:'te',name:'Té con algo dulce',desc:'Para la merienda.',price:null}
   ]},
-  {cat:'Licuados y batidos',items:[
-    ['frappuccino','Frappuccino',6500,'Café, helado, crema y chocolate.'],['milkshake-chocolate','Milkshake de chocolate',6500],['milkshake-ddl','Milkshake de dulce de leche',6500],['milkshake-americana','Milkshake de americana',6500],['milkshake-frutilla','Milkshake de frutilla',6500],['licuado-agua','Licuado al agua',6500,'Sabores: frutilla, banana o durazno.'],['licuado-leche','Licuado con leche',6500,'Sabores: frutilla, banana o durazno.'],['exprimido','Exprimido de naranja',6500],['limonada','Limonada con menta y jengibre',6500,'Opción frozen.']
+  {cat:'Para tomar',items:[
+    {id:'chopp',name:'Chopp',desc:'Choppera bien fría en la mesa.',price:null},
+    {id:'tragos',name:'Tragos',desc:'',price:null}
   ]},
-  {cat:'Pastelería',items:[
-    ['medialunas','Medialunas',2200],['medialunas-jq','Medialunas con jamón y queso',3700],['brownie-cuadrado','Cuadrado de brownie',4500],['canasta-tostadas','Canasta de tostadas',3000,'Con queso untable y mermeladas.'],['huevos-revueltos','Huevos revueltos',4000],['huevos-espinaca','Huevos revueltos con espinaca',5000],['avocado-toast','Avocado Toast',6000],
-    ['torta-patagonica','Torta Patagónica',6500,'Brownie, crema, dulce de leche y frutos rojos.'],['torta-brownie','Torta Brownie',6500,'Brownie, dulce de leche y merengue.'],['cheesecake','Cheesecake',6500,'Variedades: frutos rojos, Oreo o maracuyá.'],['lemon-pie','Lemon pie',6500,'Limón.'],['key-lime','Key Lime',6500,'Lima.'],['chocotorta','Chocotorta',6500],['mousse','Mousse de chocolate',6500],['crumble','Crumble de manzana',6500]
-  ]},
-  {cat:'Desayunos y meriendas',items:[
-    ['desayuno-continental','Continental',11000,'Café con leche o infusión, dos medialunas y copa de exprimido.'],['desayuno-tradicional','Tradicional',10000,'Café con leche o infusión, tostadas con mermeladas y queso crema, copa de exprimido.'],['desayuno-natural','Natural',11000,'Café con leche o infusión, frutas de estación con dip de frutos secos y copa de exprimido.'],['desayuno-roldan','Roldán',10000,'Café con leche o infusión y Avocado Toast.'],['desayuno-americano','Americano',13000,'Café con leche o infusión, huevos revueltos con panceta crocante y tostada, copa de exprimido.'],['desayuno-tentacion','Tentación',13000,'Café con leche o infusión, torta a elección y copa de exprimido.'],['desayuno-aquiles','Aquiles',13000,'Licuado o exprimido con dos medialunas de jamón y queso.']
-  ]},
-  {cat:'Sandwiches y tostados',items:[
-    ['sandwich-jamon','Jamón cocido o queso',7000,'Pan a elección: figaza, árabe, francés o miga.'],['sandwich-jq','Jamón cocido y queso',8000,'Pan a elección: figaza, árabe, francés o miga.'],['sandwich-qt','Queso y tomate',7000,'Pan a elección: figaza, árabe, francés o miga.'],['sandwich-sq','Salame y queso',8000,'Pan a elección: figaza, árabe, francés o miga.'],['sandwich-jcq','Jamón crudo y queso',12000,'Pan a elección: figaza, árabe, francés o miga.'],['sandwich-aquiles','Aquiles',9000,'Jamón, queso y huevo rallado. Pan a elección.']
-  ]},
-  {cat:'Entradas',items:[
-    ['croquetas-osobuco','Croquetas de osobuco braseado',11000,'Con corazón de muzzarella y salsa ranchera.'],['bunuelos','Buñuelos de espinaca',10000,'Con alioli.'],['milanesas-muzzarella','Milanesas de muzzarella',12000],['tequenos','Tequeños',11000,'Con alioli o BBQ.'],['rabas','Rabas',25000],['aros-cebolla','Aros de cebolla rebozados',10000],['langostinos','Langostinos empanados',23000,'Con salsa tártara.'],['gambas','Gambas al ajillo',23000,'Con papas españolas.'],['provoleta','Provoleta',13000],['provoleta-rucula','Provoleta con rúcula',15000,'Tomates secos y cebolla caramelizada.'],['provoleta-peras','Provoleta con rúcula y peras',15000,'Peras grilladas y pimientos asados.'],['mollejitas','Mollejitas a la crema de verdeo',23000],['papas-guerreras','Papas Guerreras',13000,'Muzzarella, cheddar, cebolla morada, bacon y huevos revueltos.'],['papas-cheddar','Papas con cheddar',13000,'Cheddar, bacon y verdeo.'],['papas-aquiles','Papas Aquiles',13000,'Salsa cuatro quesos y panceta.'],
-    ['emp-carne','Empanada de carne cortada a cuchillo',1800],['emp-pollo','Empanada de pollo',1800],['emp-jq','Empanada de jamón y queso',2000],['emp-humita','Empanada de humita',2000],['emp-champignon','Empanada de champignon y muzzarella',2500],['emp-cebolla','Empanada de cebolla caramelizada, panceta y muzzarella',2500],['emp-carne-muzz','Empanada de carne cortada a cuchillo y muzzarella',2500]
-  ]},
-  {cat:'Ensaladas',items:[
-    ['caesar','Ensalada Caesar',16000],['ensalada-atun','Ensalada de atún',16000,'Hojas verdes, atún, olivas, cherrys, cebolla morada y cubos de queso.'],['ensalada-luxury','Ensalada Lo’uxury',24000,'Rúcula, salmón ahumado, queso brie, cebolla caramelizada, palta, sésamo y aderezo de maracuyá.'],['ensalada-aquiles','Ensalada Aquiles',16000,'Hojas verdes, tomate, jamón y queso, pollo rebozado, ananá dorada y aderezo de limón.'],['capresse','Ensalada Capresse',16000],['rucula-parmesano','Ensalada de rúcula y parmesano',13000],['mixta','Ensalada mixta',12000],['adicional-simple','Adicionales simples',4000,'Lechuga, tomate, cebolla, zanahoria, huevo, papa, arroz, remolacha o arvejas.'],['adicional-especial','Adicionales especiales',5000,'Atún, cherrys, jamón, queso, frutos secos, champignon, roquefort, palmitos o palta.']
-  ]},
-  {cat:'Tortillas y omelettes',items:[
-    ['tortilla-papa','Tortilla de papa',11000],['tortilla-acelga','Tortilla de acelga',11000],['tortilla-espanola','Tortilla española',13000],['omelette-jq','Omelette de jamón y queso',12000],['omelette-napolitano','Omelette napolitano',12000],['omelette-4quesos','Omelette cuatro quesos',12000],['omelette-champignon','Omelette de champignon y cebolla caramelizada',12000]
-  ]},
-  {cat:'Tartas',items:[
-    ['tarta-jq','Tarta de jamón y queso',12000],['tarta-verdura','Tarta de verdura',12000],['tarta-calabaza','Tarta de calabaza, puerros, choclo y queso',12000]
-  ]},
-  {cat:'Pizzas',items:[
-    ['pizza-muzzarella-ch','Muzzarella chica',13000],['pizza-napolitana-ch','Napolitana chica',13000],['pizza-fugazzeta-ch','Fugazzeta chica',13000],['pizza-calabresa-ch','Calabresa chica',17000],['pizza-rucula-ch','Rúcula, tomates secos y parmesano chica',17000],['pizza-jamon-ch','Jamón y morrón chica',17000],['pizza-muzzarella-gr','Muzzarella grande',25000],['pizza-napolitana-gr','Napolitana grande',25000],['pizza-fugazzeta-gr','Fugazzeta grande',25000],['pizza-calabresa-gr','Calabresa grande',30000],['pizza-rucula-gr','Rúcula, tomates secos y parmesano grande',30000],['pizza-jamon-gr','Jamón y morrón grande',30000]
-  ]},
-  {cat:'Tablas y picadas',items:[
-    ['tabla-milanesas','Tabla mix de milanesas',40000,'Milanesas premium de peceto: napolitana, capresse, cheddar y cebolla caramelizada, a caballo, fugazzeta y cuatro quesos.'],['picada','Gran Picada Román',35000,'Jamón cocido, jamón crudo, salame, variedad de quesos, aceitunas y snacks.'],['tabla-aquiles','Tabla Aquiles',40000,'Rabas, aros de cebolla, milanesitas de muzzarella, fingers de pollo y papas Aquiles.'],['adicional-tabla-simple','Adicionales simples',5500,'Jamón, queso, salame o aceitunas.'],['adicional-tabla-especial','Adicionales especiales',7500,'Jamón crudo, roquefort, queso brie o salamín.']
-  ]},
-  {cat:'Sandwiches y hamburguesas',items:[
-    ['mila-solo','Milanesa o suprema sola',8500,'Todos los sándwiches van acompañados de papas fritas.'],['mila-completa','Milanesa o suprema completa',13000,'Jamón y queso, lechuga y tomate.'],['mila-aquiles','Milanesa o suprema Aquiles',15000,'Panceta, queso, lechuga, tomate, huevo y aros de cebolla.'],['lomito-solo','Lomito solo',12000,'Acompañado de papas fritas.'],['lomito-completo','Lomito completo',14000,'Jamón y queso, lechuga y tomate.'],['lomito-aquiles','Lomito Aquiles',16000,'Panceta, queso, lechuga, tomate, huevo y aros de cebolla.'],['hamburguesa-aquiles','Gran Hamburguesa Aquiles',17000,'Dos medallones premium, cebolla smaheada, doble cheddar y pan brioche con papas sazonadas.'],['hamburguesa-ranch','Hamburguesa Ranch',17000,'Dos medallones premium, huevo a la plancha, muzzarella, cebolla morada, lechuga, tomate y aderezo ranch en pan brioche con papas sazonadas.'],['hamburguesa-americana','Hamburguesa Americana',17000,'Dos medallones premium, doble cheddar y bacon en pan brioche con papas sazonadas.']
-  ]},
-  {cat:'Milanesas y supremas',items:[
-    ['milanesa-guarnicion','Milanesa con guarnición',13000,'A elección: ternera o suprema.'],['milanesa-napolitana','Napolitana con guarnición',18000,'A elección: ternera o suprema.'],['milanesa-florentina','Florentina con guarnición',19900,'A elección: ternera o suprema.'],['milanesa-suiza','A la suiza',19900,'Con papas noisette, salsa blanca y queso gratinado. Ternera o suprema.'],['milanesa-maryland','A la Maryland',19900,'Con papas fritas a caballo, crema de choclo, banana rebozada, panceta, morrón y arvejas. Ternera o suprema.'],['milanesa-americana','Americana con fritas',19900,'Cheddar, bacon y cebolla caramelizada. Ternera o suprema.']
-  ]},
-  {cat:'Especialidades · Ternera',items:[
-    ['entrana-verdeo','Entraña a la crema de verdeo',29000,'Con arroz pilaf.'],['mila-entrana','Milanesa de entraña',29000,'Con cebolla caramelizada y puré de batatas con ciboulette.'],['lomo-champignon','Lomo al champignon',26000,'Con papas noisette.'],['lomo-pimienta','Lomo a la pimienta',26000,'Con papas a la crema.'],['lomo-strogonoff','Lomo strogonoff',26000,'Con puré mixto.'],['matambre-pizza','Matambre a la pizza',22000,'Con papas españolas.'],['brochette-lomo','Brochette de lomo y vegetales',26000,'Con salsa ranchera y papas o ensalada.']
-  ]},
-  {cat:'Especialidades · Cerdo',items:[
-    ['matambrito','Matambrito de cerdo',26000,'En mostaza y miel con papas rústicas.'],['bondiola-mostaza','Bondiola a la mostaza',26000,'Con papas rejilla.'],['bondiola-verdeo','Bondiola al verdeo',26000,'Con papas rejilla.'],['bondiola-pimienta','Bondiola a la pimienta',26000,'Con papas rejilla.'],['costillitas-riojana','Costillitas de cerdo a la riojana',22000,'Con morrón, arvejas, panceta, papas españolas y huevos fritos.'],['brochette-cerdo','Brochette de cerdo y vegetales',24000,'Con crema de finas hierbas y papas o ensalada.']
-  ]},
-  {cat:'Especialidades · Pollo',items:[
-    ['pollo-provenzal','Pollo grillé a la provenzal',22000,'Con puré mixto.'],['pollo-verdeo','Pollo a la crema de verdeo',22000,'Con papas españolas.'],['pollo-champignon','Pollo al champignon',22000,'Con papas españolas.'],['brochette-pollo','Brochette de pollo y vegetales',22000,'Con crema de ciboulette y papas o ensalada.']
-  ]},
-  {cat:'Pescados y mariscos',items:[
-    ['risotto-salmon','Risotto de rúcula con crema de salmón ahumado',29000],['risotto-mariscos','Risotto de mariscos',29000],['salmon-grille','Salmón rosado grillé',29000,'Con papas a la crema.'],['salmon-4quesos','Salmón rosado a los cuatro quesos',29000,'Con ensalada de rúcula, parmesano y tomates secos.'],['salmon-caesar','Salmón rosado grillé',29000,'Con verdes, crouttons, parmesano y aderezo Caesar.'],['trucha','Trucha a la manteca negra',29000,'Con arroz pilaf.'],['merluza-roquefort','Filet de merluza con salsa roquefort',22000,'Con papas naturales.'],['merluza','Filet de merluza',20000,'Con papas naturales.']
-  ]},
-  {cat:'Pastas',items:[
-    ['spaghetti','Spaghettis',8800],['noquis','Ñoquis',8800],['ravioles','Ravioles',11000,'Variedades: verdura, jamón y ricota o calabaza.'],['canelones','Canelones de verdura',11000],['sorrentinos','Sorrentinos de jamón y queso',11000],
-    ['salsa-4quesos','Salsa cuatro quesos',6000],['salsa-fileto','Salsa fileto',6000],['salsa-crema','Salsa crema',6000],['salsa-finas-hierbas','Salsa crema finas hierbas',6000],['salsa-blanca','Salsa blanca',6000],['salsa-rosa','Salsa rosa',7000],['salsa-bolognesa','Salsa bolognesa',7000],['salsa-parissien','Salsa Parissien',7000,'Jamón, pollo, champignon y salsa blanca.'],['salsa-scarparo','Salsa Scarparo',7000,'Jamón, verdeo, vino blanco, crema y fileto.'],
-    ['ravioles-trucha','Ravioles de trucha ahumada',26000,'Con crema de champagne.'],['tallarines-nero','Tallarines nero di sepia',26000,'Con crema de camarones.'],['ravioles-cordero','Ravioles de cordero',26000,'En crema de ciboulette.'],['ravioles-osobuco','Ravioles de osobuco braseado',26000,'Con crema de hongos y finas hierbas.']
-  ]},
-  {cat:'Brasas · Parrilladas',items:[
-    ['parrillada-completa','Parrillada completa para 4',72000,'Asado, vacío, pollo, chinchulines, riñón, chorizo y morcilla. Con papas fritas o ensalada.'],['media-parrillada','Media parrillada para 2',60000,'Asado, vacío, pollo, chinchulines, riñón, chorizo y morcilla.'],['parrillada-brochette','Parrillada brochette para 2',55000,'Lomo, pollo y cerdo con verduras grilladas.'],['parrillada-criolla','Parrillada criolla para 2',70000,'Entraña, vacío y asado.']
-  ]},
-  {cat:'Brasas · Cortes',items:[
-    ['bife','Bife de chorizo',22000],['medio-bife','Medio bife de chorizo',16000],['corte-lomo','Lomo',22000],['asado-tira','Asado de tira',19000],['vacio','Vacío',29000],['entrana','Entraña',29000],['pollo-cuarto','1/4 pollo',8000],['costillitas-cerdo','Costillitas de cerdo (2 unidades)',9000],['bondiola-corte','Bondiola',13000],['costillar','Costillar de asado al asador',33000],['matambre-entero','Matambre entero a la pizza',60000,'Con papas españolas. Para 4 personas.'],['cochinillo','Cochinillo horneado',null,'Con dos guarniciones. Para 4 personas. Bajo pedido; consultar precio.']
-  ]},
-  {cat:'Brasas · Achuras y guarniciones',items:[
-    ['tabla-achuras','Tabla de achuras',33000,'Chorizo, morcilla, riñón, molleja y chinchulín.'],['chorizo','Chorizo',4500],['morcilla','Morcilla',4500],['rinon','Riñón',7500],['molleja','Molleja',27000],['chinchulin','Chinchulín',7500],['pure','Puré de papas, calabaza o mixto',8500],['papas-fritas','Papas fritas',8500,'Bastón, noisette, españolas o rejilla.'],['papas-natural','Papas al natural',8500],['papas-crema','Papas a la crema',8500],['ensalada-verdes','Ensalada de verdes',8500,'Con cherrys y zanahoria.'],['arroz-salteado','Arroz salteado',8500],['arroz-blanco','Arroz blanco',5500]
-  ]},
-  {cat:'Platos veggies',items:[
-    ['bruschetta-vegetales','Bruschetta de vegetales gratinados',14000,'Con muzzarella.'],['bruschetta-capresse','Bruschetta Capresse',14000],['tarta-veggie','Tarta de calabaza, puerros y choclo',14000,'Con mix de verdes.'],['revuelto-veggie','Revuelto gramajo veggie',14000,'Papas, huevos, queso y arvejas.'],['grillada-veggie','Grillada de vegetales',14000,'Sobre hojas verdes: champignon, berenjena, zapallito, pimientos, calabaza y cebolla.'],['ravioles-veggie','Ravioles de calabaza, puerro y queso',19900,'Con salsa capresse.'],['wok-veggie','Wok de vegetales',18000,'Con spaghettis y salsa de soja.'],['risotto-veggie','Risotto de vegetales o fungi',20000],['milanesa-berenjena','Milanesas de berenjena napolitanas',16000,'Con puré de calabaza y tomillo.']
-  ]},
-  {cat:'Platos celíacos',items:[
-    ['celi-tarta','Tarta apta celíacos',15000,'Variedades: jamón y queso, calabaza o verdura.'],['celi-pizza','Pizza con tomate',15000],['celi-empanadas','Empanadas x 3',10000,'Pollo, carne o jamón y queso.'],['celi-canelones','Canelones de verdura',16000]
-  ]},
-  {cat:'Menú infantil',items:[
-    ['inf-medialunas','Medialunas x 2',5500],['inf-tostadas','Tostadas x 2',5000],['inf-torta','Torta de dulce de leche y chocolate',10000],['inf-hamburguesa','Hamburguesa con cheddar y papas fritas',18000,'Incluye bebida.'],['inf-mac','Mac and Cheese',18000,'Pasta con salsa de queso. Incluye bebida.'],['inf-milanesa','Milanesa con puré',18000,'Incluye bebida.'],['inf-fingers','Fingers de pollo con papas fritas',18000,'Incluye bebida.']
-  ]},
-  {cat:'Tentaciones',items:[
-    ['volcan-nutella','Volcán con corazón de Nutella',15000],['volcan-chocolate','Volcán de chocolate con helado',13000],['volcan-ddl','Volcán de dulce de leche con helado',13000],['tiramisu','Tiramisú',8500],['mousse-postre','Mousse de chocolate',8500],['brownie-helado','Brownie con helado',11000],['frutillas-crema','Frutillas con crema',9500],['ensalada-frutas','Ensalada de frutas',8500],['ensalada-frutas-helado','Ensalada de frutas con helado',9500],['flan','Flan casero',7500],['flan-ddl','Flan casero con dulce de leche o crema',7500],['flan-mixto','Flan casero mixto',8500],['budin-pan','Budín de pan',6500],['panqueque-ddl','Panqueques con dulce de leche',7500],['panqueque-helado','Panqueques con dulce de leche y helado',9500],['panqueque-nutella','Panqueques con Nutella y frutillas',15000],['panqueque-rhum','Panqueques de manzanas al rhum',9500],['panqueque-rhum-helado','Panqueques de manzanas al rhum con helado',12000],['queso-dulce','Queso y dulce',8500,'Batata o membrillo.'],['recargo-ddl','Recargo de dulce de leche o crema',3300]
-  ]},
-  {cat:'Tentaciones heladas',items:[
-    ['copa-aquiles','Copa Aquiles',15000,'Mousse de chocolate, crema, frutillas y merenguitos.'],['copa-oreo','Copa Oreo',15000,'Helado, dulce de leche, Oreos partidas y crema.'],['copa-melba','Copa Melba',15000,'Ensalada de frutas, helado y crema.'],['copa-merengue','Copa Merengue',15000,'Merengue, frutillas, dulce de leche, helado, crema y nueces.'],['copa-sol','Copa del Sol',15000,'Mousse de chocolate, helado, crema, merengue, almendras, nueces y dulce de leche.'],['copa-don-pedro','Copa Don Pedro',15000,'Whisky, americana y nueces.'],['copa-tres','Copa tres gustos',12000,'Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.'],['copa-dos','Copa dos gustos',10000,'Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.'],['bocha','Bocha de helado',7000,'Sabores: chocolate, dulce de leche, frutilla, americana, vainilla o limón.']
-  ]},
-  {cat:'Bebidas sin alcohol',items:[
-    ['gaseosa-chica','Bebida chica',5000,'Pepsi, Pepsi Light, 7up, 7up Light, Paso de los Toros pomelo o tónica, Mirinda, H2O saborizada, agua con o sin gas.'],['gaseosa-grande','Bebida grande',9000,'Pepsi, Pepsi Light, 7up, 7up Light, Paso de los Toros pomelo o tónica, Mirinda, H2O saborizada, agua con o sin gas.']
-  ]},
-  {cat:'Cervezas',items:[
-    ['stella-copa','Copa Stella Artois tirada',7000,'Premium belga, aroma a lúpulo y fino amargor.'],['stella-500','Stella Artois tirada 500 cc',8000],['stella-330','Stella Artois 330 cc',6000],['stella-710','Stella Artois 710 cc',10000],['stella-975','Stella Artois 975 cc',12000],['corona-330','Corona 330 cc',5500],['corona-710','Corona 710 cc',10000],['ipa-247','IPA 24.7 730 cc',10000,'Session IPA de intenso aroma a lúpulo y suave amargor.'],['amber','Amber Lager 730 cc',10000,'Sabor intenso, lúpulo patagónico y cuatro maltas.'],['lager-sur','Lager Sur 730 cc',10000,'Rubia, suave y refrescante, de cuerpo liviano.'],['ipa-vera','IPA Vera 730 cc',10000,'Notas cítricas y de frutas tropicales, amargor suave.']
-  ]},
-  {cat:'Cocktails clásicos',items:[
-    ['caipirinha','Caipirinha',10000],['caipiroska','Caipiroska',10000,'Lima o maracuyá.'],['caipirinha-aquiles','Caipirinha Aquiles',10000,'Frutos rojos.'],['daiquiri','Daiquiri frozen',10000,'Lima, frutilla o durazno.'],['margarita','Margarita clásica o frozen',10000,'Lima o frutilla.'],['gin-tonic','Gin Tonic',10000,'Cinnamon, hibiscus, pomelo, lima, pepino o especiado.'],['fernet','Fernet',10000],['cuba-libre','Cuba Libre',10000,'Ron, Pepsi y limón.'],['pisco-sour','Pisco Sour',10000,'Pisco, sweet & sour y limón.'],['whiskey-sour','Whiskey Sour',10000,'Bourbon, almíbar y lima.'],['mojito','Mojito',10000],['martini','Martini',10000],['cosmopolitan','Cosmopolitan',10000],['baileys-frozen','Baileys Frozen',11000],['jaguerinha','Jaguerinha',11000,'Vodka, menta y ginger ale.'],['manhattan','Manhattan',11000,'Whisky y vermouth rosso.'],['sex-beach','Sex on the Beach',11000,'Licor de durazno, vodka, jugo de naranja y granadina.'],['negroni','Negroni',11000,'Gin, vermouth rosso y Campari.'],['aperol','Aperol Spritz',11000],['long-island','Long Island',11000,'Vodka, ron, gin, tequila, triple sec y Pepsi.'],['old-fashioned','Old Fashioned',11000,'Whisky, angostura, azúcar y soda.'],['tom-collins','Tom Collins',11000,'Gin, sweet & sour y agua con gas.'],['tequila-sunrise','Tequila Sunrise',11000,'Tequila, jugo de naranja y granadina.'],['boulevardier','Boulevardier',11000],['pina-colada','Piña Colada',11000],['penicilin','Penicilin',11000]
-  ]},
-  {cat:'Cocktails de autor',items:[
-    ['sherry-cobler','Sherry Cobler',11000,'Malamado Viognier, piña, frutos rojos y gotas de Angostura.'],['strawberry-margarita','Strawberry Margarita',11000,'Tequila dorado, frutillas y jugo de lima.'],['gold-campari','Gold Campari',11000,'Jack Daniel’s Honey, Campari, sweet & sour y cáscara de naranja flambeada.'],['air-mail','Air Mail',11000,'Ron añejo, jugo fresco de lima, miel y espumante.'],['vaiolet','Va-iolet',11000,'Gancia, almíbar de flores, lima, jugo de blueberry y tónica.'],['viuda-negra','Viuda Negra',11000,'Gin, blueberry macerado, licor de cassis y sweet & sour.'],['rosso-nero','Rosso Nero',11000,'Jägermeister, jarabe de pino, vermouth rosso, gin y lima.'],['mandarin-tonic','Mandarin Tonic',11000,'Absolut de mandarina, almíbar de flores, lima y tónica.'],['tropical','Tropical',11000,'Absolut raspberry, maracuyá, lima y tónica.'],['honolulu','Honolulu',11000,'Ron añejo, almíbar de kiwi, frutilla macerada, lima y Cointreau.'],['mexico-sour','Mexico Sour',11000,'Tequila dorado, Malibu, lima, jarabe simple, clara de huevo y Angostura.']
-  ]},
-  {cat:'Cocktails especiales',items:[
-    ['cocktail-aquiles','Aquiles',11000,'Malamado Viognier, jugo de pomelo, gin, almíbar de jengibre y frutos del bosque.'],['cocktail-helena','Helena',11000,'Baileys, salsa de chocolate, whisky y licor de café.'],['cocktail-luxury','Lo’uxury',11000,'Aperol, frutillas maceradas, vodka, lima y menta.'],['cocktail-lorenzo','Lorenzo',11000,'Gin especiado, mango, licor de flores de saúco, limón, menta y pino limón.']
-  ]},
-  {cat:'Espumantes',items:[
-    ['esp-dante','Dante Robino Extra Brut',24000],['esp-novecento','Novecento Extra Brut',19000],['esp-alamos','Álamos Extra Brut',25000],['esp-fdm','Fin del Mundo Extra Brut',28000],['esp-salentein','Salentein Extra Brut',28000],['esp-lbosca','Luigi Bosca Extra Brut',38000],['esp-chandon','Chandon Extra Brut',33000],['esp-mumm','Mumm Extra Brut',33000],['esp-baron','Baron B Extra Brut',58000],['esp-sf','Saint Felicien Brut Nature',33000],['esp-chandon-bn','Chandon Brut Nature',33000],['esp-alyda','Alyda Van Salentein Brut Nature',33000],['esp-lb-bn','Luigi Bosca Brut Nature',40000],['esp-fdm-bn','Fin del Mundo Brut Nature',52000],['esp-baron-bn','Baron B Brut Nature',70000],['esp-novecento-rose','Novecento Rosado',19000],['esp-novecento-dulce','Novecento Dulce',19000],['esp-chandon-rose','Chandon Rosé',33000],['esp-chandon-delice','Chandon Delice',33000],['esp-baron-rose','Baron B Rosé',68000]
-  ]},
-  {cat:'Whisky',items:[
-    ['jim-beam','Jim Beam',9500],['jameson','Jameson',9000],['chivas','Chivas Regal',13000],['jack-honey','Jack Daniel’s Honey',15000],['jack-daniels','Jack Daniel’s',15000],['johnnie-black','Johnnie Walker Black Label',16000],['johnnie-red','Johnnie Walker Red Label',9500]
-  ]},
-  {cat:'Vinos',type:'Malbec',items:[
-    ['malbec-salentein-375','Salentein Reserva 375',16000],['malbec-salentein','Salentein Reserva',24000],['malbec-numina','Salentein Numina',29000],['malbec-alamos','Álamos',22000],['malbec-alamos-res','Álamos Reserva',24000],['malbec-sf','Saint Felicien',30000],['malbec-dv','D.V. Catena',58000],['malbec-dv-cm','D.V. Catena Cabernet-Malbec',40000],['malbec-angelica','Angélica Zapata Alta',75000],['malbec-lalinda','La Linda',24000],['malbec-lbosca','Luigi Bosca',33000],['malbec-trumpeter','Trumpeter',24000],['malbec-trumpeter-res','Trumpeter Reserva',28000],['malbec-rutini','Rutini',46000],['malbec-rutini-cm','Rutini Cabernet-Malbec',35000],['malbec-postales','Postales Roble',19000],['malbec-poderosa','La Poderosa',22000],['malbec-newen','Newen',18000],['malbec-fdm','Fin del Mundo',18000],['malbec-fdm-res','Reserva Fin del Mundo',23000],['malbec-organic','FDM Organic Vineyard',25000],['malbec-gran','Gran Reserva Fin del Mundo',30000],['malbec-fin','Fin',60000],['malbec-novecento','Novecento',19000],['malbec-dante','Dante Robino',22000],['malbec-legado','Dante R. Legado',24000]
-  ]},
-  {cat:'Vinos',type:'Cabernet Sauvignon',items:[
-    ['cab-salentein','Salentein Reserva',24000],['cab-alamos','Álamos',22000],['cab-dv','D.V. Catena',40000],['cab-lbosca','Luigi Bosca',33000],['cab-novecento','Novecento',19000],['cab-raices','Novecento Raíces',19000],['cab-dante','Dante Robino',22000],['cab-legado','Dante R. Legado',24000],['cab-postales','Postales Roble',18000],['cab-poderosa','La Poderosa',18000],['cab-newen','Newen',19000],['cab-fin','Fin',60000],['cab-terrazas','Terrazas Reserva',30000],['cab-altos','Altos del Plata',20000]
-  ]},
-  {cat:'Vinos',type:'Cabernet Franc',items:[
-    ['franc-numina','Salentein Numina',30000],['franc-angelica','Angélica Zapata Alta',58000],['franc-fin','Fin del Mundo Fin',63000]
-  ]},
-  {cat:'Vinos',type:'Sauvignon Blanc',items:[
-    ['sauv-newen','Newen',18000],['sauv-lbosca','Luigi Bosca',35000],['sauv-salentein','Salentein Reserva',24000],['sauv-alamos','Álamos',22000],['sauv-rutini','Rutini',35000]
-  ]},
-  {cat:'Vinos',type:'Chardonnay',items:[
-    ['chard-novecento','Novecento Raíces',19000],['chard-dante','Dante Robino',19000],['chard-postales','Postales Roble',20000],['chard-lalinda','La Linda',26000],['chard-numina','Salentein Numina',29000],['chard-salentein','Salentein Reserva',24000],['chard-alamos','Álamos',22000],['chard-sf','Saint Felicien',29000],['chard-angelica','Angélica Zapata Alta',57000],['chard-rutini','Rutini',39000],['chard-altos','Altos del Plata',22000]
-  ]},
-  {cat:'Vinos',type:'Pinot Noir',items:[
-    ['pinot-lbosca','Luigi Bosca Pinot Noir',40000],['pinot-fin','Fin del Mundo Pinot Noir',65000]
-  ]},
-  {cat:'Vinos',type:'Blancos dulces',items:[
-    ['dulce-poderosa','La Poderosa Viognier',20000],['dulce-rosado','La Poderosa Dulce Natural Rosado',20000],['dulce-lalinda','La Linda Sweet Viognier',26000],['dulce-cosecha','Cosecha Tardía Norton',null,'Dulce. Precio no indicado en la carta compartida.']
+  {cat:'Postres',items:[
+    {id:'helado',name:'Helado',desc:'En copa.',price:null}
   ]}
-].map(function(c){return {cat:c.cat,items:c.items.map(function(x){return {id:x[0],name:x[1],price:x[2],desc:x[3]||'',tag:c.type||''}})}});
-// Reunir todas las etiquetas de vinos en una sola categoría.
-MENU = MENU.reduce(function(out,cat){
-  var existing=out.find(function(x){return x.cat===cat.cat});
-  if(existing)existing.items=existing.items.concat(cat.items);
-  else out.push({cat:cat.cat,items:cat.items.slice()});
-  return out;
-},[]);
+];
 var TOP = [
   {id:'picada', cap:'Para compartir', img:"https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'P'},
   {id:'bife', cap:'A la parrilla', img:"https://images.unsplash.com/photo-1774921676942-90c6cfe9d541?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'B'},
-  {id:'tabla-aquiles', cap:'Para compartir', img:"https://images.unsplash.com/photo-1761315413349-d303df5723ca?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'R'}
+  {id:'ribs', cap:'Para compartir', img:"https://images.unsplash.com/photo-1761315413349-d303df5723ca?auto=format&fit=crop&fm=jpg&q=82&w=1100", ghost:'R'}
 ];
 /* ============================================================================== */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var ALL={}; MENU.forEach(function(c){c.items.forEach(function(i){i.cat=c.cat;ALL[i.id]=i})});
   var money=function(n){return '$'+n.toLocaleString('es-AR')};
-  var EXTRA_ITEM_IDS=new Set(['adicional-crema','adicional-simple','adicional-especial','adicional-tabla-simple','adicional-tabla-especial','recargo-ddl']);
-  MENU.forEach(function(c){c.items.forEach(function(i){if(i.id.indexOf('salsa-')===0)EXTRA_ITEM_IDS.add(i.id)})});
-  var EXTRA_RULES=[
-    {ids:['spaghetti','noquis','ravioles','canelones','sorrentinos'],label:'Salsa para esta pasta',options:['salsa-4quesos','salsa-fileto','salsa-crema','salsa-finas-hierbas','salsa-blanca','salsa-rosa','salsa-bolognesa','salsa-parissien','salsa-scarparo']},
-    {ids:['caesar','ensalada-atun','ensalada-luxury','ensalada-aquiles','capresse','rucula-parmesano','mixta'],label:'Sumar un adicional',options:['adicional-simple','adicional-especial']},
-    {ids:['tabla-milanesas','picada','tabla-aquiles'],label:'Extra para compartir',options:['adicional-tabla-simple','adicional-tabla-especial']},
-    {ids:['cafe','cafe-doble','cafe-leche','lagrima','lagrima-doble','americano','capuccino','submarino','te-mate','te-leche','chocolatada','cafe-bombon','cafe-nut','cafe-irlandes','cafe-monaco'],label:'Extra',options:['adicional-crema']},
-    {ids:['flan','flan-ddl','flan-mixto','budin-pan','panqueque-ddl','panqueque-helado','panqueque-rhum','panqueque-rhum-helado','brownie-helado'],label:'Extra dulce',options:['recargo-ddl']}
-  ];
+  var EXTRA_ITEM_IDS=new Set();
   var EXTRA_RULE_BY_PRODUCT={};
-  EXTRA_RULES.forEach(function(rule){rule.ids.forEach(function(id){EXTRA_RULE_BY_PRODUCT[id]=rule})});
-  var MANUAL_CHOICES={
-    'papas-fritas':['Bastón','Noisette','Españolas','Rejilla'],
-    'pure':['Papas','Calabaza','Mixto'],
-    'licuado-agua':['Frutilla','Banana','Durazno'],
-    'licuado-leche':['Frutilla','Banana','Durazno'],
-    'cheesecake':['Frutos rojos','Oreo','Maracuyá'],
-    'sandwich-jamon':['Figaza','Árabe','Francés','Miga'],
-    'sandwich-jq':['Figaza','Árabe','Francés','Miga'],
-    'sandwich-qt':['Figaza','Árabe','Francés','Miga'],
-    'sandwich-sq':['Figaza','Árabe','Francés','Miga'],
-    'sandwich-jcq':['Figaza','Árabe','Francés','Miga'],
-    'sandwich-aquiles':['Figaza','Árabe','Francés','Miga'],
-    'tequenos':['Alioli','BBQ'],
-    'desayuno-continental':['Café con leche','Infusión'],
-    'desayuno-tradicional':['Café con leche','Infusión'],
-    'desayuno-natural':['Café con leche','Infusión'],
-    'desayuno-roldan':['Café con leche','Infusión'],
-    'desayuno-americano':['Café con leche','Infusión'],
-    'desayuno-tentacion':['Café con leche','Infusión'],
-    'desayuno-aquiles':['Licuado','Exprimido'],
-    'milanesa-guarnicion':['Ternera','Suprema'],
-    'milanesa-napolitana':['Ternera','Suprema'],
-    'milanesa-florentina':['Ternera','Suprema'],
-    'milanesa-suiza':['Ternera','Suprema'],
-    'milanesa-maryland':['Ternera','Suprema'],
-    'milanesa-americana':['Ternera','Suprema'],
-    'brochette-lomo':['Papas','Ensalada'],
-    'brochette-cerdo':['Papas','Ensalada'],
-    'brochette-pollo':['Papas','Ensalada'],
-    'parrillada-completa':['Papas fritas','Ensalada'],
-    'celi-tarta':['Jamón y queso','Calabaza','Verdura'],
-    'celi-empanadas':['Pollo','Carne','Jamón y queso'],
-    'queso-dulce':['Batata','Membrillo'],
-    'copa-dos':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
-    'copa-tres':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
-    'bocha':['Chocolate','Dulce de leche','Frutilla','Americana','Vainilla','Limón'],
-    'gaseosa-chica':['Pepsi','Pepsi Light','7up','7up Light','Paso de los Toros pomelo','Paso de los Toros tónica','Mirinda','H2O saborizada','Agua sin gas','Agua con gas'],
-    'gaseosa-grande':['Pepsi','Pepsi Light','7up','7up Light','Paso de los Toros pomelo','Paso de los Toros tónica','Mirinda','H2O saborizada','Agua sin gas','Agua con gas'],
-    'caipiroska':['Lima','Maracuyá'],
-    'daiquiri':['Lima','Frutilla','Durazno'],
-    'margarita':['Lima','Frutilla'],
-    'gin-tonic':['Cinnamon','Hibiscus','Pomelo','Lima','Pepino','Especiado'],
-    'limonada':['Clásica','Frozen']
-  };
-  function splitChoiceList(value){
-    var parts=String(value||'').replace(/[.;]+$/,'').split(/\s*,\s*/).filter(Boolean);
-    if(!parts.length)return [];
-    var last=parts.pop();
-    return parts.concat(last.split(/\s+o\s+/i)).map(function(x){return x.trim()}).filter(Boolean);
-  }
   var ITEM_VARIANTS={};
-  MENU.forEach(function(c){c.items.forEach(function(i){
-    var match=(i.desc||'').match(/(?:Variedades|Sabores|Pan a elección|A elección)\s*:\s*([^.]*)/i);
-    var choices=MANUAL_CHOICES[i.id]||(match?splitChoiceList(match[1]):[]);
-    if(!choices||choices.length<2)return;
-    ITEM_VARIANTS[i.id]=choices.map(function(choice,index){
-      var id='option-'+i.id+'-'+index;
-      var variant={id:id,name:i.name+' · '+choice,price:i.price,desc:'',cat:i.cat,tag:i.tag||'',baseId:i.id,choice:choice};
-      ALL[id]=variant;return variant;
-    });
-  })});
 
   /* ---------- estado abierto / cerrado (hora de Buenos Aires) ---------- */
   function baHour(){try{var p=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var h=+p.filter(function(x){return x.type==='hour'})[0].value%24,m=+p.filter(function(x){return x.type==='minute'})[0].value;return h+m/60}catch(e){return null}}
@@ -740,11 +515,8 @@ var TOP = [
   var nav=$('#nav');addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>80)},{passive:true});
 
   /* ---------- mesa (?mesa=7) ---------- */
-  var qs=new URLSearchParams(location.search), mesaQ=(qs.get('mesa')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,4);
-  if(mesaQ){document.body.classList.add('has-mesa');$('#mesatxt').textContent='Estás en la mesa '+mesaQ;$('#navcta').childNodes[0].nodeValue='Pedir a la mesa '}
-
   /* ---------- estado de la comanda ---------- */
-  var cart={},cartExtras={},mode=(mesaQ&&CONFIG.mesaPorDefecto)?'salon':'retiro';
+  var cart={},cartExtras={},mode='retiro';
   try{var savedCart=JSON.parse(sessionStorage.getItem('aq_cart')||'{}');Object.keys(savedCart).forEach(function(k){if(ALL[k]&&!EXTRA_ITEM_IDS.has(k)&&savedCart[k]>0)cart[k]=savedCart[k]})}catch(e){}
   try{var savedExtras=JSON.parse(sessionStorage.getItem('aq_extras')||'{}');Object.keys(savedExtras).forEach(function(k){if(cart[k]&&ALL[savedExtras[k]])cartExtras[k]=savedExtras[k]})}catch(e){}
   var num=(function(){try{var n=sessionStorage.getItem('aq_n');if(!n){n=String(Math.floor(100+Math.random()*900)).padStart(4,'0');sessionStorage.setItem('aq_n',n)}return n}catch(e){return '0427'}})();
@@ -758,7 +530,6 @@ var TOP = [
 
   var searchTerm='';
   function norm(s){return String(s||'').toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
-  var DRINK_CATS=['Cafetería','Licuados y batidos','Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos'];
   function optionFamily(title,items,label){
     if(!items.length)return '';
     return '<div class="variant-family"><button type="button" class="variant-family-head" data-variant-toggle aria-expanded="false"><b>'+title+'</b><i>＋</i></button><div class="variant-options">'+items.map(function(i){
@@ -766,19 +537,12 @@ var TOP = [
     }).join('')+'</div></div>';
   }
   var MENU_GROUPS=[
-    {name:'Para compartir',sub:'Entradas, picadas y platos para el centro',cats:['Entradas','Tablas y picadas','Ensaladas']},
-    {name:'Desayunos y meriendas',sub:'Café, pastelería y opciones para arrancar el día',cats:['Cafetería','Licuados y batidos','Pastelería','Desayunos y meriendas','Sandwiches y tostados']},
-    {name:'Platos principales',sub:'Pastas, milanesas, parrilla y platos de la casa',cats:['Tortillas y omelettes','Tartas','Sandwiches y hamburguesas','Milanesas y supremas','Especialidades · Ternera','Especialidades · Cerdo','Especialidades · Pollo','Pescados y mariscos','Pastas','Brasas · Parrilladas','Brasas · Cortes','Brasas · Achuras y guarniciones','Platos veggies','Platos celíacos','Menú infantil','Pizzas']},
-    {name:'Bebidas',sub:'Algo fresco, una cerveza o una copa',cats:['Bebidas sin alcohol','Cervezas','Cocktails clásicos','Cocktails de autor','Cocktails especiales','Espumantes','Whisky','Vinos']},
-    {name:'Algo dulce',sub:'Postres, tortas y tentaciones heladas',cats:['Tentaciones','Tentaciones heladas']}
+    {number:'01',name:'Comidas',sub:'Platos y principales',cats:['Parrilla','Pescados','Pastas y pizzas']},
+    {number:'02',name:'Entradas',sub:'Para empezar',cats:['Para picar']},
+    {number:'03',name:'Bebidas',sub:'Frías y calientes',cats:['Cafetería','Para tomar']},
+    {number:'04',name:'Postres',sub:'Algo rico',cats:['Postres']}
   ];
-  var MENU_FAMILIES=[
-    {cat:'Cafetería',title:'Café',ids:['cafe','cafe-doble'],label:function(i){return i.id==='cafe-doble'?'Doble':'Simple'}},
-    {cat:'Cafetería',title:'Lágrima',ids:['lagrima','lagrima-doble'],label:function(i){return i.id==='lagrima-doble'?'Doble':'Simple'}},
-    {cat:'Cafetería',title:'Té o mate cocido',ids:['te-mate','te-leche'],label:function(i){return i.id==='te-leche'?'Con leche':'Solo'}},
-    {cat:'Licuados y batidos',title:'Milkshakes',ids:['milkshake-chocolate','milkshake-ddl','milkshake-americana','milkshake-frutilla'],label:function(i){return i.name.replace(/^Milkshake de /,'')}},
-    {cat:'Entradas',title:'Empanadas',ids:['emp-carne','emp-pollo','emp-jq','emp-humita','emp-champignon','emp-cebolla','emp-carne-muzz'],label:function(i){return i.name.replace(/^Empanada de /,'')}}
-  ];
+  var MENU_FAMILIES=[];
   function renderMenu(){
     var q=norm(searchTerm),html='';
     var groups=MENU_GROUPS.slice(),assigned={};
@@ -879,24 +643,20 @@ var TOP = [
   }
   function matchLocalIntent(raw){
     var q=norm(raw);
-    if(/\b(reserv|mesa para|cumple|festej)\b/.test(q))return {reply:'Podés reservar mesa llamando al 11 3430-0731 o escribiéndonos por WhatsApp. También podés consultar disponibilidad para grupos.',ids:[],act:'reserva'};
-    if(/\b(horario|abierto|cerrado|a que hora|abren|cierran)\b/.test(q))return {reply:'Abrimos todos los días de 07:00 a 01:00. Te esperamos para desayuno, almuerzo, merienda o cena.',ids:[],act:'none'};
-    if(/\b(direccion|donde queda|ubicacion|como llegar|mitre|laprida)\b/.test(q))return {reply:'Estamos en Av. Bartolomé Mitre 298, esquina Laprida, Villa Martelli, a pocas cuadras de General Paz.',ids:[],act:'none'};
-    if(/\b(efectivo|descuento|tarjeta|pago|cubierto|servicio de mesa)\b/.test(q))return {reply:'Aceptamos tarjetas y efectivo. Pagando en efectivo tenés 10% de descuento sobre el total. El servicio de mesa es de $3.000.',ids:[],act:'none'};
-    if(/\b(celiac|sin tacc|gluten)\b/.test(q))return {reply:'Tenemos una sección de platos aptos para celíacos. Avisale siempre al equipo para que puedan orientarte sobre la preparación y la contaminación cruzada.',ids:['celi-tarta','celi-pizza','celi-empanadas','celi-canelones'],act:'none'};
+    if(/\\b(reserv|mesa para|cumple|festej)\\b/.test(q))return {reply:'Para reservas, comunicate al 11 3430-0731.',ids:[],act:'reserva'};
+    if(/\\b(horario|abierto|cerrado|a que hora|abren|cierran)\\b/.test(q))return {reply:'El horario publicado es de lunes a domingo, de 07:00 a 01:00.',ids:[],act:'none'};
+    if(/\\b(direccion|donde queda|ubicacion|como llegar|mitre|laprida)\\b/.test(q))return {reply:'Estamos en Av. Bartolomé Mitre 298, esquina Laprida, Villa Martelli.',ids:[],act:'none'};
+    if(/\\b(efectivo|descuento|pago|cubierto|servicio de mesa)\\b/.test(q))return {reply:'Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.',ids:[],act:'none'};
     return null;
   }
   function answerAssistant(raw){
-    var q=norm(raw),vegetarian=/veget|sin carne|vegan/.test(q),share=/compart|picada|tabla|varios/.test(q),sweet=/dulce|postre|helado|chocolate/.test(q),matches=[];
+    var q=norm(raw),matches=[];
     MENU.forEach(function(c){c.items.forEach(function(i){
-      var hay=norm([i.name,i.desc,i.tag,c.cat].join(' '));
-      if((vegetarian&&!/carne|pollo|atun|salmon|jamon|panceta|bacon|langostino|rabas|osobuco|mollej|pescado|anchoa|mariscos/.test(hay))||
-      (sweet&&/postre|helad|copa|brownie|torta|panqueque|queso y dulce|mousse|crumble|cheesecake|lemon pie|chocotorta/.test(hay))||
-      (share&&/picada|tabla|provoleta|papas|rabas|tequenos|empanada|pizza|milanesas|croquetas/.test(hay))||
-      (!vegetarian&&!sweet&&!share&&q&&hay.indexOf(q)>-1))matches.push(i);
+      var hay=norm([i.name,i.desc,c.cat].join(' '));
+      if(q&&hay.indexOf(q)>-1)matches.push(i);
     })});
     if(matches.length)return {reply:'Encontré estas opciones en la carta. Podés sumarlas a tu comanda:',ids:matches.slice(0,4).map(function(i){return i.id}),act:'none'};
-    return {reply:'Contame qué tenés ganas de comer: parrilla, pastas, algo para compartir o una opción vegetariana.',ids:[],act:'none'};
+    return {reply:'No tengo esa información confirmada en la carta disponible. Consultá directamente con Aquiles.',ids:[],act:'none'};
   }
   var assistantCount=0,assistantHistory=[];
   var thinkingMessages=[
@@ -1003,19 +763,23 @@ var TOP = [
     if(select.value)cartExtras[id]=select.value;else delete cartExtras[id];
     save();renderTicket();
   });
-  function setMode(m){mode=m;$$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
-    $('#f-mesa').style.display=m==='salon'?'block':'none';
-    $('#f-name').style.display=m==='salon'?'none':'block';
+  function setMode(m){
+    mode=m;
+    $$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m))});
+    $('#f-name').style.display='block';
     $('#f-addr').style.display=m==='delivery'?'block':'none';
-    var map={salon:mesaQ?'Mesa '+mesaQ:'En el salón',retiro:'Para retirar',delivery:'Delivery'};$('#tkwhere').textContent=map[m];
-    if(mesaQ)$('#in-mesa').value=mesaQ;
-    $('#sendtxt').textContent=m==='salon'?'Pedir a la mesa':'Enviar por WhatsApp';
-    validate()}
-  function validate(){var ok=count()>0,err='';
-    if(ok&&mode==='salon'&&!$('#in-mesa').value.trim()){ok=false;err='Falta el número de mesa.'}
-    if(ok&&mode!=='salon'&&!$('#in-name').value.trim()){ok=false;err='Falta tu nombre.'}
+    var map={retiro:'Para retirar',delivery:'Delivery'};
+    $('#tkwhere').textContent=map[m];
+    $('#sendtxt').textContent='Enviar por WhatsApp';
+    validate()
+  }
+  function validate(){
+    var ok=count()>0,err='';
+    if(ok&&!$('#in-name').value.trim()){ok=false;err='Falta tu nombre.'}
     if(ok&&mode==='delivery'&&!$('#in-addr').value.trim()){ok=false;err='Falta la dirección de entrega.'}
-    $('#send').disabled=!ok;$('#tkerr').textContent=count()>0?err:''}
+    $('#send').disabled=!ok;
+    $('#tkerr').textContent=count()>0?err:''
+  }
   var d=new Date();var DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   $('#tkdate').textContent=DIAS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 
@@ -1027,14 +791,13 @@ var TOP = [
     else if(md){setMode(md.getAttribute('data-mode'))}
   });
   function pulse(){var t=$('#tk');t.animate([{transform:'rotate(.6deg) scale(1)'},{transform:'rotate(-.4deg) scale(1.012)'},{transform:'rotate(.6deg) scale(1)'}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'})}
-  ['#in-mesa','#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',validate)});
+  ['#in-name','#in-addr'].forEach(function(s){$(s).addEventListener('input',validate)});
 
   /* ---------- enviar por WhatsApp ---------- */
   $('#send').addEventListener('click',function(){
     var ids=Object.keys(cart);if(!ids.length)return;
     var L=[];
     L.push('*Pedido para Aquiles* · Comanda Nº '+num);
-    if(mode==='salon')L.push('*En mesa:* '+($('#in-mesa').value.trim()));
     if(mode==='retiro'){L.push('*Para retirar*');L.push('Nombre: '+$('#in-name').value.trim())}
     if(mode==='delivery'){L.push('*Delivery*');L.push('Nombre: '+$('#in-name').value.trim());L.push('Dirección: '+$('#in-addr').value.trim())}
     L.push('');
