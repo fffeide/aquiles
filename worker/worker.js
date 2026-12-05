@@ -66,7 +66,7 @@ const INTENT_RULES = [
   {re:/\b(nin\w*|infantil|menores)\b/,cats:["Menú infantil"]},
   {re:/\b(tart\w*)\b/,cats:["Tartas"]}
 ];
-const STOP_WORDS = new Set(["que","qué","tienen","tenes","hay","con","para","por","una","uno","unos","unas","algo","de","del","la","el","los","las","me","recomendas","recomendás","cual","cuál","opciones","opcion","quiero","saber","en","y","o","un","es","sin","tacc"]);
+const STOP_WORDS = new Set(["mis","tus","sus","nos","familia","primo","primos","amigo","amigos","hijo","hijos","nene","nenes","chico","chicos","novia","novio","pareja","somos","persona","personas","quiero","queria","quisiera","comer","ir","que","qué","tienen","tenes","hay","con","para","por","una","uno","unos","unas","algo","de","del","la","el","los","las","me","recomendas","recomendás","cual","cuál","opciones","opcion","quiero","saber","en","y","o","un","es","sin","tacc"]);
 const TIME_DEFAULT_CATS = [
   [7, 11, ["Desayunos y meriendas", "Cafetería", "Pastelería"]],
   [11, 15, ["Milanesas y supremas", "Pastas", "Especialidades · Ternera"]],
@@ -90,7 +90,9 @@ function findRelevantMenu(message) {
   if(!celiacQuery&&/\bacompan\w*\b.*\bcafe\b/.test(q)){
     preferredList=preferredList.concat(["Pastelería","Desayunos y meriendas","Sandwiches y tostados"]);
   }
-  const terms=q.split(/[^a-z0-9]+/).filter(term=>term.length>2&&!STOP_WORDS.has(term));
+  // Plural → singular ("hamburguesas" → "hamburguesa", "guarniciones" → "guarnicion") para que coincida con el nombre.
+  const singular=t=>t.length>5&&/ones$/.test(t)?t.slice(0,-2):t.length>4&&/[^aeiou]es$/.test(t)&&!/(ses|ces)$/.test(t)?t.slice(0,-2):t.length>3&&/[aeiou]s$/.test(t)?t.slice(0,-1):t;
+  const terms=[...new Set(q.split(/[^a-z0-9]+/).filter(term=>term.length>2&&!STOP_WORDS.has(term)).map(singular))];
   const hits=t=>MENU.some(c=>c.items.some(i=>normalizeText(i.name+" "+(i.desc||"")+" "+c.cat).includes(t)));
   // "¿Qué me recomendás?", "algo rico para comer": sin pistas concretas, lo típico de la hora. Texto sin sentido: nada.
   if(!preferredList.length&&!terms.some(hits)&&(!terms.length||/recomend|suger|comer|hambre|rico|antoj|probar|pedir/.test(q)))preferredList=timeDefaultCats();
@@ -101,18 +103,28 @@ function findRelevantMenu(message) {
       if(EXTRA_ID.test(item.id))return;
       const name=normalizeText(item.name),desc=normalizeText(item.desc||""),cat=normalizeText(category.cat);
       let score=preferred.has(category.cat)?2:0;
+      const nameTerms=[];
       for(const term of terms){
         if(name===term)score+=12;
         else if(name.includes(term))score+=7;
+        if(name.includes(term)||cat.includes(term))nameTerms.push(term);
         if(desc.includes(term))score+=2;
         if(cat.includes(term))score+=2;
       }
-      if(score>0)scored.push({score,pos,rank:preferredList.indexOf(category.cat),category:category.cat,item:{id:item.id,name:item.name,...(detailQuery?{description:item.desc||""}:{}),price:item.price}});
+      if(score>0)scored.push({score,pos,nameTerms,rank:preferredList.indexOf(category.cat),category:category.cat,item:{id:item.id,name:item.name,...(detailQuery?{description:item.desc||""}:{}),price:item.price}});
     });
   }
   // Empates: primero lo que está más arriba en cada categoría, alternando categorías (no alfabético).
   scored.sort((a,b)=>b.score-a.score||a.pos-b.pos||a.rank-b.rank);
-  return scored.slice(0,8).map(x=>({category:x.category,...x.item}));
+  // Si la pregunta nombra varias cosas ("milanesa, rabas y hamburguesas"), cada una tiene lugar:
+  // primero hasta 3 por cosa nombrada, después el resto por puntaje.
+  const picked=[],seen=new Set();
+  for(const term of terms){
+    let n=0;
+    for(const x of scored){if(n>=3)break;if(x.nameTerms.includes(term)&&!seen.has(x.item.id)){picked.push(x);seen.add(x.item.id);n++}}
+  }
+  for(const x of scored){if(picked.length>=12)break;if(!seen.has(x.item.id)){picked.push(x);seen.add(x.item.id)}}
+  return picked.slice(0,12).map(x=>({category:x.category,...x.item}));
 }
 function base64Url(bytes) {
   let binary="";

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-05 · Ajustes finales de detalle
+
+- Portada: foto nueva del frente de día (`fotos/portada.webp`, 335×597; conviene reemplazarla por el original en alta). En el celular el cartel queda arriba del título.
+- "Pedir ahora" de la barra vuelve a dorado.
+- Pestañas de la carta: primero la sección de la franja horaria (Cafetería de mañana y tarde, Comidas al mediodía y a la noche).
+- Sin aviso flotante al agregar productos; el "+" pasa a "− n +" sin que la fila cambie de alto.
+- Galería del espacio con el mismo formato que los destacados de la carta (título y subtítulo, sin "+").
+- Visitanos: sin el teléfono de delivery; "Reservas e info" abre WhatsApp. En la portada, reservas por WhatsApp.
+- Comanda en el celular: más compacta y separada de los bordes; entra entera sin desplazarse.
+- Extra de la comanda (crema, etc.): se dice una sola vez, selector chico en una línea.
+- Enviar por WhatsApp en el celular abre en la misma pestaña (antes quedaba una pestaña about:blank).
+- Sugerencias del asistente: no se vuelven a animar al subir y bajar en el iPhone.
+- Carta: "De la cocina" pasa a "Carnes y pollo"; "Veggie" y "Sin TACC" en una sección; "Hamburguesas y lomitos". A la merienda, desayunos y meriendas más arriba.
+- IA: entiende plurales ("hamburguesas", "guarniciones") y si la pregunta nombra varias cosas le pasa al modelo hasta 3 de cada una (12 en total).
+- QA: 96 pruebas.
+
 ## 2026-12-05 · Mesas con código, portada nueva y asistente con bloques de la carta
 
 - Mesas: el QR lleva un código aleatorio de 4 dígitos por mesa (`CONFIG.mesas`), no el número. `?mesa=7` ya no activa el modo mesa.
