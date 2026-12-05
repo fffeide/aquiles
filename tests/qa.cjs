@@ -229,6 +229,16 @@ async function newPage(b, opts = {}) {
   await p.click('#assistant-result .ai-toggle'); await p.waitForTimeout(100);
   const abierta = await p.evaluate(() => { const b = document.querySelector('#assistant-result'); return { min: b.classList.contains('is-min'), rows: b.querySelector('.assistant-actions').offsetHeight }; });
   check('Respuesta de la IA se achica y se vuelve a abrir', mini.min && mini.rows === 0 && mini.h < 90 && !abierta.min && abierta.rows > 0, JSON.stringify({ mini, abierta }));
+  await p.waitForTimeout(1300);
+  await p.evaluate(() => window.scrollTo(0, document.querySelector('#interior').offsetTop)); await p.waitForTimeout(400);
+  const bajando = await p.$eval('#assistant-result', b => b.classList.contains('is-min'));
+  await p.click('#assistant-result .ai-toggle').catch(() => {});
+  await p.evaluate(() => { const b = document.querySelector('#assistant-result'); if (b.classList.contains('is-min')) b.querySelector('.ai-toggle').click(); }); await p.waitForTimeout(1300);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(400);
+  const subiendo = await p.$eval('#assistant-result', b => b.classList.contains('is-min'));
+  check('Respuesta de la IA se achica sola al bajar y al subir', bajando && subiendo, JSON.stringify({ bajando, subiendo }));
+  const firstX = await p.evaluate(() => { const t = document.querySelector('#interior .interior-gallery'); t.scrollLeft = 0; return Math.round(t.firstElementChild.getBoundingClientRect().left); });
+  check('Primera tarjeta del carrusel separada del borde', firstX >= 12, String(firstX));
   const heroBtn = await p.$eval('.hero-in .btn[href="#carta"]', e => e.className);
   check('"Ver la carta" de la portada en naranja', /btn-accent/.test(heroBtn), heroBtn);
   a = await ask('zzzzqqq xxxyyy');
@@ -342,8 +352,8 @@ async function newPage(b, opts = {}) {
       const vacio = await m.$eval('#assistant-input', i => i.value);
       await m.fill('#assistant-input', '¿Qué pastas tienen?'); await m.press('#assistant-input', 'Enter'); await m.waitForTimeout(1200);
       check('Enter borra la pregunta y la misma pregunta no se manda dos veces', vacio === '' && calls === 1, JSON.stringify({ vacio, calls }));
-      const gv = await m.evaluate(() => { const v = document.querySelector('#interior .gal-vid'); return v && { src: v.querySelector('source').getAttribute('src'), muted: v.muted, inline: v.playsInline, preload: v.getAttribute('preload') }; });
-      check('Galería: video del salón mudo, en loop y que carga solo al verse', gv && gv.src === '/fotos/salon.mp4' && gv.muted && gv.inline && gv.preload === 'none', JSON.stringify(gv));
+      const gv = await m.evaluate(() => { const v = document.querySelector('#interior .gal-vid'); return v && { n: document.querySelectorAll('#interior .gal-vid').length, src: v.querySelector('source').getAttribute('src'), muted: v.muted, inline: v.playsInline, preload: v.getAttribute('preload') }; });
+      check('Galería: video del salón mudo, en loop y que carga solo al verse', gv && gv.src === '/fotos/salon.mp4' && gv.n === 2 && gv.muted && gv.inline && gv.preload === 'none', JSON.stringify(gv));
       check('Portada: video mudo, en loop y dentro de la página (iPhone)', v && v.src === '/fotos/portada.mp4' && v.muted && v.inline && v.loop && v.poster === '/fotos/portada-poster.webp', JSON.stringify(v));
       await cm.close();
     }

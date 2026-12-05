@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 · Espacio con dos videos y carruseles más prolijos
+
+- "El espacio": video del salón, Noches de salón, video de la terraza y La esquina.
+- Carruseles de "El espacio" y de la carta: la vuelta al principio es rápida (0,4 s), la primera tarjeta ya no queda pegada al borde en el celular y hay menos espacio vacío al final de "El espacio".
+- La respuesta de la IA se achica sola, con animación, al bajar o al subir; si quedó arriba, la página no salta.
+
 ## 2026-12-05 · Espacio con video, buscador más grande y respuesta que se achica
 
 - "El espacio": solo el lugar. Noches de salón, video del salón (8 s, mudo, se carga al verse), la esquina y la terraza. Se sacaron las fotos de comida.

@@ -718,6 +718,16 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
 .assistant-result.is-min .assistant-actions{display:none}
 .assistant-result.is-min .assistant-answer-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75;cursor:pointer}
 </style>
+
+<style id="aquiles-round12">
+/* Carruseles: la primera tarjeta no queda pegada al borde (el "snap" respeta el margen) */
+.top3{scroll-padding-inline:var(--pad)}
+@media(min-width:761px){.top3{scroll-padding-inline:0}}
+/* Menos espacio vacío después de "El espacio" */
+#interior{padding-bottom:clamp(20px,3vw,40px)!important}
+/* Respuesta de la IA achicada: el texto aparece de a poco */
+.assistant-result .assistant-answer-text{transition:opacity .3s}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
@@ -826,10 +836,10 @@ body:has(#tkwrap.open) #cart-feedback{bottom:auto;top:calc(16px + env(safe-area-
       <h2>Un vistazo a <em>Aquiles.</em></h2>
     </div>
     <div class="top3 interior-gallery rv">
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="N"><img src="/fotos/noche.webp" alt="Mozo de Aquiles llevando platos en el salón lleno" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Noches de salón</h3><small>De la cocina a tu mesa</small></div></div></article>
       <article class="pick interior-photo interior-video"><figure class="ph mantel" data-ghost="S"><img src="/fotos/salon-poster.webp" alt="Salón de Aquiles con arañas de cristal y techo de estrellas" width="480" height="600" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><video class="gal-vid" muted loop playsinline preload="none" poster="/fotos/salon-poster.webp" aria-hidden="true" tabindex="-1" width="480" height="600"><source src="/fotos/salon.mp4" type="video/mp4"></video></figure><div class="cap"><div><h3>El salón</h3><small>Arañas y cielo de estrellas</small></div></div></article>
+      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="N"><img src="/fotos/noche.webp" alt="Mozo de Aquiles llevando platos en el salón lleno" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Noches de salón</h3><small>De la cocina a tu mesa</small></div></div></article>
+      <article class="pick interior-photo interior-video"><figure class="ph mantel" data-ghost="T"><img src="/fotos/terraza-poster.webp" alt="Terraza de Aquiles junto al ventanal, con guirnaldas de luces" width="480" height="600" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"><video class="gal-vid" muted loop playsinline preload="none" poster="/fotos/terraza-poster.webp" aria-hidden="true" tabindex="-1" width="480" height="600"><source src="/fotos/terraza.mp4" type="video/mp4"></video></figure><div class="cap"><div><h3>La terraza</h3><small>Bajo las luces</small></div></div></article>
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="E"><img src="/fotos/fachada.webp" alt="Frente de Aquiles en la esquina de Mitre y Laprida" width="335" height="418" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La esquina</h3><small>Mitre y Laprida</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="T"><img src="/fotos/terraza.webp" alt="Terraza de Aquiles de día, con guirnaldas de luces y mesas junto al ventanal" width="720" height="900" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La terraza</h3><small>Bajo las luces</small></div></div></article>
     </div>
   </div>
 </section>
@@ -991,6 +1001,17 @@ var TOP = [];
     }).join('');
   }
   // Carrusel: avanza solo cada ~4 s; se pausa al tocar, pasar el mouse o con foco, y fuera de pantalla.
+  // Vuelta al primero: animación corta (con 'smooth' el navegador tarda mucho en recorrer todo el carrusel).
+  function fastScrollTo(track,to,ms){
+    var from=track.scrollLeft,t0=null,snap=track.style.scrollSnapType;
+    track.style.scrollSnapType='none';track.style.scrollBehavior='auto';
+    function step(t){
+      if(t0===null)t0=t;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+      track.scrollLeft=from+(to-from)*e;
+      if(k<1)requestAnimationFrame(step);else{track.style.scrollSnapType=snap;track.style.scrollBehavior=''}
+    }
+    requestAnimationFrame(step);
+  }
   function autoSlide(track,every){
     if(!track||track.getAttribute('data-auto'))return;track.setAttribute('data-auto','1');
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1003,7 +1024,7 @@ var TOP = [];
     setInterval(function(){
       if(paused||!visible||document.hidden)return;
       var max=track.scrollWidth-track.clientWidth;if(max<8)return;
-      if(track.scrollLeft>=max-8){track.scrollTo({left:0,behavior:'smooth'});return}
+      if(track.scrollLeft>=max-8){fastScrollTo(track,0,420);return}
       var base=track.getBoundingClientRect().left+parseFloat(getComputedStyle(track).paddingLeft||0),next=null;
       Array.prototype.some.call(track.children,function(c){if(c.hidden)return false;var d=c.getBoundingClientRect().left-base;if(d>8){next=d;return true}return false});
       if(next!=null)track.scrollBy({left:next,behavior:'smooth'});
@@ -1351,23 +1372,49 @@ var TOP = [];
   }
   $('#assistant-result').addEventListener('click',rowClick);
   // Respuesta de la IA: se puede achicar (queda una línea) y volver a abrir. Si bajás a la carta, se achica sola.
+  var aiAnim=null,aiShownAt=0;
   function setAiMin(min,keepView){
     var box=$('#assistant-result');if(!box||box.hidden||box.classList.contains('is-min')===min)return;
-    var r0=box.getBoundingClientRect(),h0=r0.height;
+    if(aiAnim){cancelAnimationFrame(aiAnim);aiAnim=null;box.style.height='';box.style.overflow=''}
+    var h0=box.offsetHeight;
     box.classList.toggle('is-min',min);
     var t=box.querySelector('.ai-toggle');
     if(t){t.setAttribute('aria-expanded',String(!min));t.innerHTML=min?'<span>Ver respuesta</span><i aria-hidden="true">▾</i>':'<span>Achicar</span><i aria-hidden="true">▴</i>'}
-    // Si la respuesta quedó arriba (fuera de la pantalla), compensar para que la página no salte.
-    if(keepView&&r0.bottom<0)window.scrollBy({top:box.getBoundingClientRect().height-h0,behavior:'instant'});
+    var h1=box.offsetHeight;
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(still){if(keepView&&box.getBoundingClientRect().top<0)window.scrollBy({top:h1-h0,behavior:'instant'});return}
+    // Animación de alto; si la respuesta está arriba de la pantalla se compensa el scroll para que la carta no salte.
+    box.style.overflow='hidden';box.style.height=h0+'px';
+    var t0=null,prev=h0,ms=340;
+    function step(ts){
+      if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/ms),e=1-Math.pow(1-k,3),h=h0+(h1-h0)*e;
+      box.style.height=h+'px';
+      if(keepView&&box.getBoundingClientRect().top<0)window.scrollBy({top:h-prev,behavior:'instant'});
+      prev=h;
+      if(k<1)aiAnim=requestAnimationFrame(step);else{aiAnim=null;box.style.height='';box.style.overflow=''}
+    }
+    aiAnim=requestAnimationFrame(step);
   }
+  // Se achica sola cuando la dejás atrás al bajar (queda casi toda arriba) o al subir (queda abajo de la pantalla).
+  (function(){
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var box=$('#assistant-result');
+        if(!box||box.hidden||box.classList.contains('is-min')||aiAnim||$('#assistant-result .is-typing')||Date.now()-aiShownAt<1200)return;
+        var r=box.getBoundingClientRect();
+        if(r.bottom<innerHeight*0.22||r.top>innerHeight*0.88)setAiMin(true,true);
+      });
+    },{passive:true});
+  })();
   $('#assistant-result').addEventListener('click',function(e){
     var box=$('#assistant-result');
     if(e.target.closest('[data-ai-toggle]')){setAiMin(!box.classList.contains('is-min'));return}
     if(box.classList.contains('is-min')&&e.target.closest('.assistant-answer-text'))setAiMin(false);
   });
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){
-    var e=es[0];if(!e.isIntersecting&&e.boundingClientRect.bottom<0&&!$('#assistant-result .is-typing'))setAiMin(true,true);
-  }).observe($('#assistant-result'));
+
   // Productos que sugiere el asistente: nombre, precio y botón para sumarlo a la comanda ahí mismo.
   // Productos que sugiere el asistente: el mismo bloque que en la carta (nombre, descripción, precio y +).
   function buildAssistantActions(ids, act) {
@@ -1397,6 +1444,7 @@ var TOP = [];
     else{for(var i=0;i<value.length;i++){text.textContent+=value.charAt(i);await wait(value.charAt(i)==='.'||value.charAt(i)===','?24:7)}}
     text.classList.remove('is-typing');
     if(actionsEl){actionsEl.className='assistant-actions';box.appendChild(actionsEl);syncMenuRows()}
+    aiShownAt=Date.now();
   }
   function matchLocalIntent(raw){
     var q=norm(raw);
@@ -1762,12 +1810,14 @@ window.addEventListener('load',function(){setTimeout(function(){var m=document.g
 <script>
 (function(){
   // Video del salón en la galería: se carga y reproduce solo cuando se ve.
-  var v=document.querySelector('.gal-vid');if(!v)return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window)){v.remove();return}
-  v.addEventListener('playing',function(){v.classList.add('on')});
-  new IntersectionObserver(function(e){
-    if(e[0].isIntersecting){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause();
-  },{threshold:.25}).observe(v);
+  var vs=Array.prototype.slice.call(document.querySelectorAll('.gal-vid'));if(!vs.length)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window)){vs.forEach(function(v){v.remove()});return}
+  vs.forEach(function(v){
+    v.addEventListener('playing',function(){v.classList.add('on')});
+    new IntersectionObserver(function(e){
+      if(e[0].isIntersecting){v.preload='auto';var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause();
+    },{threshold:.25}).observe(v);
+  });
 })();
 </script>
 </body>
