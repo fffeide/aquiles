@@ -391,6 +391,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .staged-head{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;text-align:left}
 .staged-head span{display:grid;gap:2px;min-width:0}.staged-head b{font:500 13px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.staged-head small{font:10px var(--mono);color:var(--mut)}
 .staged-head i{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--ink);font:18px var(--sans);font-style:normal;flex:none}
+.picker-steps{display:flex;align-items:stretch;gap:4px;padding:5px;background:var(--bg3);overflow-x:auto}
+.picker-steps .picker-band{flex:1;min-width:max-content;border-radius:6px}
+.picker-done{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;min-width:max-content;font:500 9px var(--mono)}
+.picker-done span{opacity:.7;text-transform:uppercase;letter-spacing:.05em}.picker-done b{font-size:10px}
+.picker-done-orange{background:var(--accent);color:var(--ink)}.picker-done-dark{background:#17110d;color:var(--fg);border:1px solid rgba(147,170,95,.25)}
 .picker-flow{border-top:1px solid var(--line)}.picker-band{display:flex;align-items:center;gap:5px;padding:6px;background:var(--accent);color:var(--ink);overflow-x:auto}
 .picker-band>span{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:0 7px;white-space:nowrap}
 .picker-band button{min-height:29px;padding:4px 9px;border-radius:6px;background:rgba(26,14,8,.12);color:var(--ink);font:500 10px var(--sans);white-space:nowrap}
@@ -715,18 +720,21 @@ var TOP = [];
     return '<article class="staged-picker" data-staged-picker data-kind="'+kind+'" data-items="'+items.map(function(i){return i.id}).join(',')+'"><button type="button" class="staged-head" data-picker-start><span><b>'+escapeMenuText(title)+'</b><small>Elegí cantidad y opción</small></span><i>＋</i></button><div class="staged-flow" data-picker-flow hidden></div></article>';
   }
   function pickerRender(picker,stage){
-    var flow=picker.querySelector('[data-picker-flow]'),items=picker.getAttribute('data-items').split(',').map(function(id){return ALL[id]}).filter(Boolean),kind=picker.getAttribute('data-kind'),html='';
+    var flow=picker.querySelector('[data-picker-flow]'),items=picker.getAttribute('data-items').split(',').map(function(id){return ALL[id]}).filter(Boolean),kind=picker.getAttribute('data-kind'),active='';
     picker.setAttribute('data-stage',stage);flow.hidden=false;
-    if(stage==='qty')html='<div class="picker-band"><span>Cantidad</span>'+[1,2,3,4,5].map(function(n){return '<button type="button" data-picker-qty="'+n+'">'+n+'</button>'}).join('')+'</div>';
+    if(stage==='qty')active='<div class="picker-band"><span>Cantidad</span>'+[1,2,3,4,5].map(function(n){return '<button type="button" data-picker-qty="'+n+'">'+n+'</button>'}).join('')+'</div>';
     else if(stage==='choice'){
       var choices=items;
       if(kind==='pizza'){var seen={};choices=items.filter(function(i){var name=i.name.replace(/\s+(chica|grande)$/i,'');if(seen[name])return false;seen[name]=true;return true})}
-      html='<div class="picker-band picker-dark"><span>Elegí '+(kind==='empanadas'?'sabor':'opción')+'</span>'+choices.map(function(i){var val=kind==='pizza'?i.name.replace(/\s+(chica|grande)$/i,''):i.id;return '<button type="button" data-picker-choice="'+escapeMenuText(val)+'">'+escapeMenuText(kind==='empanadas'?i.name.replace(/^Empanada de /i,''):kind==='pizza'?val:i.name)+'</button>'}).join('')+'</div>';
+      active='<div class="picker-band picker-dark"><span>Elegí '+(['empanadas','pizza'].indexOf(kind)>-1?'sabor':'opción')+'</span>'+choices.map(function(i){var val=kind==='pizza'?i.name.replace(/\s+(chica|grande)$/i,''):i.id;return '<button type="button" data-picker-choice="'+escapeMenuText(val)+'">'+escapeMenuText(kind==='empanadas'?i.name.replace(/^Empanada de /i,''):kind==='pizza'?val:i.name)+'</button>'}).join('')+'</div>';
     }else if(stage==='variant'){
       var selected=ALL[picker.getAttribute('data-selected')],variants=selected&&ITEM_VARIANTS[selected.id]||[];
-      html='<div class="picker-band picker-dark"><span>Elegí sabor</span>'+variants.map(function(v){return '<button type="button" data-picker-variant="'+v.id+'">'+escapeMenuText(v.choice)+'</button>'}).join('')+'</div>';
-    }else if(stage==='size')html='<div class="picker-band"><span>Tamaño</span><button type="button" data-picker-size="chica">Chica</button><button type="button" data-picker-size="grande">Grande</button></div>';
-    flow.innerHTML=html;
+      active='<div class="picker-band picker-dark"><span>Elegí sabor</span>'+variants.map(function(v){return '<button type="button" data-picker-variant="'+v.id+'">'+escapeMenuText(v.choice)+'</button>'}).join('')+'</div>';
+    }else if(stage==='size')active='<div class="picker-band"><span>Tamaño</span><button type="button" data-picker-size="chica">Chica</button><button type="button" data-picker-size="grande">Grande</button></div>';
+    var done='';
+    if(stage!=='qty')done+='<div class="picker-done picker-done-orange"><span>Cantidad</span><b>'+escapeMenuText(picker.getAttribute('data-qty')||'1')+'</b></div>';
+    if(stage==='variant'||stage==='size')done+='<div class="picker-done picker-done-dark"><span>Elegiste</span><b>'+escapeMenuText(picker.getAttribute('data-choice-label')||'')+'</b></div>';
+    flow.innerHTML='<div class="picker-steps">'+done+active+'</div>';
   }
   function pizzaBuilder(items){
     var flavors={};
@@ -928,8 +936,8 @@ var TOP = [];
     if(pickerQty){var picker=pickerQty.closest('[data-staged-picker]');picker.setAttribute('data-qty',pickerQty.getAttribute('data-picker-qty'));pickerRender(picker,'choice');return}
     var pickerChoice=e.target.closest('[data-picker-choice]');
     if(pickerChoice){var picker=pickerChoice.closest('[data-staged-picker]'),kind=picker.getAttribute('data-kind'),choice=pickerChoice.getAttribute('data-picker-choice'),ids=picker.getAttribute('data-items').split(','),items=ids.map(function(id){return ALL[id]}).filter(Boolean),selected=null;
-      if(kind==='pizza'){picker.setAttribute('data-flavor',choice);pickerRender(picker,'size');return}
-      selected=ALL[choice]||items.find(function(i){return i.id===choice});if(!selected)return;picker.setAttribute('data-selected',selected.id);
+      if(kind==='pizza'){picker.setAttribute('data-flavor',choice);picker.setAttribute('data-choice-label',choice);pickerRender(picker,'size');return}
+      selected=ALL[choice]||items.find(function(i){return i.id===choice});if(!selected)return;picker.setAttribute('data-selected',selected.id);picker.setAttribute('data-choice-label',selected.name);
       if(ITEM_VARIANTS[selected.id]&&ITEM_VARIANTS[selected.id].length){pickerRender(picker,'variant');return}
       cart[selected.id]=Math.min(20,(cart[selected.id]||0)+Number(picker.getAttribute('data-qty')||1));save();renderTicket();picker.querySelector('[data-picker-flow]').hidden=true;pickerStart=picker.querySelector('[data-picker-start]');pickerStart.hidden=false;pickerStart.querySelector('small').textContent='Sumado: '+picker.getAttribute('data-qty')+' × '+selected.name;return
     }
