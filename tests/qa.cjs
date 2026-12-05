@@ -98,6 +98,9 @@ async function newPage(b, opts = {}) {
   check('En el inicio no se muestra el botón de la comanda (aparece al llegar a la carta)', !dockTop);
   await openDock(p); await p.waitForTimeout(200);
   check('Abre hoja de comanda en móvil', await p.evaluate(() => document.querySelector('#tkwrap').classList.contains('open')));
+  await p.click('#tk-close'); await p.waitForTimeout(300);
+  check('Botón "Cerrar" de la comanda la cierra', await p.evaluate(() => !document.querySelector('#tkwrap').classList.contains('open')));
+  await openDock(p); await p.waitForTimeout(200);
   await p.click('#tkitems [data-dec]');
   st = await p.evaluate(id => JSON.parse(sessionStorage.getItem('aq_cart'))[id], simpleId);
   check('Restar unidad', st === 1);
