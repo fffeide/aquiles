@@ -14,9 +14,9 @@ A pedido (fotos genéricas pero **específicas del plato**), los destacados ahor
 
 Cambios de plato donde no había una foto exacta del producto: Continental → Café con leche, Huevos revueltos (la foto tenía tostadas) → Exprimido, Tarta de verdura → Ribs, Tradicional → Capuccino, Canasta de tostadas → Medialunas. La foto de milanesa con pasta era la Napolitana vieja (de TheFork, de otro restaurante); se reemplazó.
 
-Portada: se mantiene la de Unsplash (`photo-1765953502963…`, una picada).
+Portada: la foto del frente del local de noche (`/fotos/fachada.webp`, recorte vertical 4:5 centrado en el cartel).
 
-Galería "El espacio": visible con las 3 fotos del local que estaban en el repo, convertidas a WebP y servidas por el Worker: `/fotos/salon.webp` (salón con arañas), `/fotos/terraza.webp` (mesas bajo guirnaldas de luces), `/fotos/fachada.webp` (esquina de noche). Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
+Galería "El espacio": 2 fotos cuadradas (sin recorte) servidas por el Worker: `/fotos/salon.webp` (salón con arañas) y `/fotos/terraza.webp` (mesas bajo guirnaldas de luces). Ancho máximo 820 px porque los originales son chicos. Son de baja resolución (225–554 px) y de origen sin confirmar, con personas reconocibles: **hay que confirmar los derechos de uso**. Para agregar o cambiar una: poner `nombre.webp` en `fotos/`, referenciarla como `/fotos/nombre.webp` y volver a construir.
 
 Para cambiar una foto: editar `img` en `DAYPARTS` (`index.html`), mismo formato de URL `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&fm=webp&q=68&w=640&h=800`.
 

@@ -14,9 +14,9 @@
 
 1. Usuario escribe o toca un chip sugerido (el chip solo completa el input; enviar es explícito).
 2. `matchLocalIntent` (frontend): si es reserva/horario/dirección/pago, responde local. 0 tokens, sin cookie.
-3. Si no y el usuario todavía no aceptó (`localStorage.aq_ai_consent`), se muestra el aviso de cookie técnica con "Aceptar y preguntar" / "Ahora no". Aceptar guarda el consentimiento y manda la pregunta pendiente. "Ahora no" no llama a nada.
-4. `POST /api/assistant {message, consent:true}`.
-5. Worker: método POST, `Origin` igual al propio (si viene), secreto presente, cuerpo ≤ 2 KB, JSON válido, `consent === true` (si no, 403 `consent_required` y el frontend vuelve a mostrar el aviso), `message` recortado a 240 chars, no vacío.
+3. Si no, se consulta a la IA directamente. No se pide aceptar nada: la única cookie (`aq_ai_session`) es técnica y estrictamente necesaria (cuenta consultas, sin datos personales ni seguimiento). Al entrar al sitio se muestra un aviso chico e informativo ("Entendido" lo cierra y se recuerda en `localStorage.aq_cookie_notice`).
+4. `POST /api/assistant {message}`.
+5. Worker: método POST, `Origin` igual al propio (si viene), secreto presente, cuerpo ≤ 2 KB, JSON válido, `message` recortado a 240 chars, no vacío.
 6. Lee la cookie de cuota; si ya hay 4 → 429.
 6. `findRelevantMenu` (l. 49): normaliza, detecta intenciones por regex → categorías preferidas, puntúa productos por términos, devuelve **máx. 8** con `id, name, category, price` (+ `description` solo si la pregunta pide ingredientes/alérgenos).
 7. **Si no hay coincidencias: responde sin llamar a Gemini y sin consumir cuota.**
@@ -38,7 +38,7 @@ Después de publicar el Worker corregido:
 
 1. Abrir `https://<dominio>` en una ventana de incógnito.
 2. Preguntar: "¿Qué tienen para compartir?". Esperado: respuesta breve con productos reales y 1–4 botones de producto.
-3. Aceptar la cookie cuando aparezca el aviso. Si falla, el chat muestra un mensaje genérico con el código (ej. "(404)" suele ser modelo inexistente, "(400)" clave inválida). El detalle completo queda en los logs como `aquiles_gemini_error`.
+3. Si falla, el chat muestra un mensaje genérico con el código (ej. "(404)" suele ser modelo inexistente, "(400)" clave inválida). El detalle completo queda en los logs como `aquiles_gemini_error`.
 4. Revisar en Cloudflare → Workers → aquiles → Logs la línea `aquiles_gemini_usage` (tokens reales).
 5. Preguntar "¿Tienen algo sin TACC?" y verificar que no garantice aptitud.
 
