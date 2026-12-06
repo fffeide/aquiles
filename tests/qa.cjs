@@ -267,6 +267,21 @@ async function newPage(b, opts = {}) {
   check('Asistente sin errores JS', p.errs.length === 0, p.errs.join(' | '));
   await ctx.close();
 
+  // 6b) Preguntas de ejemplo en la barra: se ven en blanco y la flecha manda la que se está viendo
+  {
+    const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const q4 = await c4.newPage(); let sent = null;
+    q4.on('request', r => { if (r.url().includes('/api/assistant')) sent = r.postDataJSON(); });
+    await q4.goto(base + '/'); await q4.waitForTimeout(400);
+    const ej = await q4.$eval('#ask-rot', e => ({ txt: e.textContent, color: getComputedStyle(e).color, vis: getComputedStyle(e).visibility }));
+    await q4.click('#assistant-submit');
+    await q4.waitForFunction(() => !document.querySelector('#assistant-submit').disabled, null, { timeout: 8000 }); await q4.waitForTimeout(200);
+    check('Pregunta de ejemplo visible en blanco y la flecha la manda', !!ej.txt && ej.vis === 'visible' && /rgb\(24[0-9], 2[23][0-9], 2[01][0-9]\)/.test(ej.color) && sent && sent.message === ej.txt, JSON.stringify({ ej, sent }));
+    await q4.click('#assistant-input'); await q4.waitForTimeout(100);
+    check('Al tocar la barra se oculta el ejemplo para escribir', await q4.$eval('#ask-rot', e => getComputedStyle(e).visibility) === 'hidden');
+    await c4.close();
+  }
+
   // 6c) Servidor: tamaño, CSP, HEAD, límites KV (cookie descartada = bypass)
   {
     const post = (body, headers = {}) => fetch(base + '/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });

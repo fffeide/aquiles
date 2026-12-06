@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06 · Preguntas de ejemplo y foto del tostado
+
+- La barra del asistente muestra preguntas de ejemplo en blanco, como las haría el cliente ("Una parrillada para dos", "¿Qué tortas tienen?"). Cambian cada 3,6 s con una animación y la flecha manda la que se está viendo. Al tocar la barra se oculta y aparece "Escribí tu pregunta…".
+- Se sacan las frases "¿Qué te pinta…?".
+- Nueva foto del tostado de jamón y queso (desayuno y merienda), sin fondo blanco.
+
 ## 2026-12-06 · Tope diario de la IA
 
 - Tope total de consultas a Gemini: 2.000 por día (antes 400).
