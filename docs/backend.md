@@ -41,7 +41,7 @@ Cookie `aq_ai_session=<count>.<expires>.<hmac>`; `Path=/api/assistant; Max-Age=4
 
 ## Límites del servidor (`checkServerLimits`)
 
-Solo si está el binding `AI_LIMITS`. Antes de llamar a Gemini: máx. **150 consultas por IP por día** (alto a propósito: el Wi-Fi del local comparte IP) y **400 por día en total**. La IP se guarda como hash SHA-256 con el secreto, nunca en claro. Claves `ip:<fecha>:<hash>` y `day:<fecha>`, con fecha de Buenos Aires y vencimiento a 2 días. KV es eventualmente consistente: con ráfagas muy rápidas se pueden colar unas pocas consultas de más, pero acota el gasto.
+Solo si está el binding `AI_LIMITS`. Antes de llamar a Gemini: máx. **150 consultas por IP por día** (alto a propósito: el Wi-Fi del local comparte IP) y **2.000 por día en total**. La IP se guarda como hash SHA-256 con el secreto, nunca en claro. Claves `ip:<fecha>:<hash>` y `day:<fecha>`, con fecha de Buenos Aires y vencimiento a 2 días. KV es eventualmente consistente: con ráfagas muy rápidas se pueden colar unas pocas consultas de más, pero acota el gasto.
 
 ## Riesgos
 

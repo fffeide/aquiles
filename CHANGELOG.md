@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 · Tope diario de la IA
+
+- Tope total de consultas a Gemini: 2.000 por día (antes 400).
+
 ## 2026-12-06 · Más consultas a la IA
 
 - 5 consultas a la IA por visita (antes 4).

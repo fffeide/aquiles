@@ -186,7 +186,7 @@ const SYSTEM_BASE = [
 // Requieren el binding KV "AI_LIMITS" (namespace aquiles-ai-sessions). Sin binding, el Worker
 // funciona igual pero solo con el límite de la cookie (y lo avisa en los logs).
 const IP_DAILY_LIMIT = 150;      // consultas a Gemini por IP por día (alto: el Wi-Fi del local comparte IP)
-const GLOBAL_DAILY_LIMIT = 400; // tope total de consultas a Gemini por día, para acotar el costo
+const GLOBAL_DAILY_LIMIT = 2000; // tope total de consultas a Gemini por día, para acotar el costo
 const MAX_BODY_BYTES = 2048;
 const DAY_TTL = 2 * 24 * 60 * 60;
 
