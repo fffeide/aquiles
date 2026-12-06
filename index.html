@@ -737,6 +737,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .addr a.maplink small{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 
+<style id="aquiles-round15"></style>
 <style id="aquiles-round14">
 .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
 .hero .status{text-shadow:0 1px 10px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.6)}
@@ -1063,7 +1064,7 @@ var TOP = [];
   // Franjas: destacados con foto (carrusel) y qué sección y categorías de la carta aparecen primero.
   var DAYPARTS=[
     {key:'desayuno',title:'Desayuno',subtitle:'Café, medialunas y algo rico para arrancar',
-     tab:'cafeteria',order:{cafeteria:['Desayunos y meriendas','Café e infusiones','Panadería','Tostados y sándwiches','Licuados y batidos','Tortas y porciones'],comidas:['Tortillas, omelettes y tartas','Hamburguesas y lomitos','Ensaladas'],bebidas:['Sin alcohol']},
+     tab:'cafeteria',order:{cafeteria:['Desayunos y meriendas','Café','Panadería y huevos','Sándwiches','Batidos','Tortas'],comidas:['Tortillas y tartas','Hamburguesas y lomitos','Ensaladas'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'https://images.unsplash.com/photo-1793904485821-48988323a2cb?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1647505794572-0a6d945d664d?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
@@ -1072,7 +1073,7 @@ var TOP = [];
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'almuerzo',title:'Almuerzo',subtitle:'Milanesas, pastas y platos de cocina',
-     tab:'comidas',order:{comidas:['Milanesas','Carnes y pollo','Pastas','Ensaladas','Hamburguesas y lomitos','Pescados y mariscos','Tortillas, omelettes y tartas','Parrilla','Pizzas','Veggie y sin TACC','Menú infantil','Entradas','Tablas y picadas'],bebidas:['Sin alcohol','Cervezas','Vinos'],cafeteria:['Café e infusiones','Tostados y sándwiches']},
+     tab:'comidas',order:{comidas:['Milanesas','Carnes y pescados','Pastas','Ensaladas','Hamburguesas y lomitos','Tortillas y tartas','Parrilla','Pizzas','Veggie y sin TACC','Menú infantil','Entradas','Tablas y picadas'],bebidas:['Sin alcohol','Cervezas','Vinos'],cafeteria:['Café','Sándwiches']},
      highlights:[
       {id:'hamburguesa-aquiles',cap:'Doble cheddar',name:'Gran Hamburguesa',img:'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'milanesa-napolitana',cap:'Un clásico',name:'Napolitana',img:'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
@@ -1081,7 +1082,7 @@ var TOP = [];
       {id:'pizza-muzzarella-gr',cap:'Para compartir',name:'Pizza muzzarella',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'merienda',title:'Merienda',subtitle:'Café, tostados y pastelería',
-     tab:'cafeteria',order:{cafeteria:['Café e infusiones','Desayunos y meriendas','Panadería','Tortas y porciones','Tostados y sándwiches','Licuados y batidos'],postres:['Helados','Postres'],bebidas:['Sin alcohol']},
+     tab:'cafeteria',order:{cafeteria:['Café','Desayunos y meriendas','Panadería y huevos','Tortas','Sándwiches','Batidos'],postres:['Helados','Postres','Tortas'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'https://images.unsplash.com/photo-1793904485821-48988323a2cb?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1647505794572-0a6d945d664d?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
@@ -1090,7 +1091,7 @@ var TOP = [];
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
      ]},
     {key:'cena',title:'Cena',subtitle:'Entradas, parrilla, pizzas y platos para compartir',
-     tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas','Carnes y pollo','Pescados y mariscos','Hamburguesas y lomitos'],bebidas:['Cervezas','Vinos','Cocktails','Espumantes','Sin alcohol','Whisky'],cafeteria:['Café e infusiones','Tortas y porciones']},
+     tab:'comidas',order:{comidas:['Entradas','Tablas y picadas','Parrilla','Pizzas','Milanesas','Pastas','Carnes y pescados','Hamburguesas y lomitos'],bebidas:['Cervezas','Vinos','Cocktails','Espumantes','Sin alcohol','Whisky'],cafeteria:['Café','Tortas']},
      highlights:[
       {id:'parrillada-completa',cap:'A las brasas',name:'Parrillada',img:'https://images.unsplash.com/photo-1694192708459-c74170c34c56?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'hamburguesa-aquiles',cap:'Doble cheddar',name:'Gran Hamburguesa',img:'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
@@ -1136,16 +1137,14 @@ var TOP = [];
   var SALSA_IDS=[];MENU.forEach(function(c){c.items.forEach(function(i){if(i.id.indexOf('salsa-')===0)SALSA_IDS.push(i.id)})});
   var MENU_LAYOUT=[
     {key:'cafeteria',name:'Cafetería',cats:[
-      {title:'Desayunos y meriendas',subs:[{t:'',ids:['desayuno-tradicional','desayuno-continental','desayuno-natural','desayuno-roldan','desayuno-americano','desayuno-tentacion','desayuno-aquiles']},{t:'Merienda infantil',ids:['inf-medialunas','inf-tostadas']}]},
-      {title:'Café e infusiones',note:{label:'Adicional',ids:['adicional-crema']},subs:[
+      {title:'Café',note:{label:'Adicional',ids:['adicional-crema']},subs:[
         {t:'Clásicos',ids:[sizes('Café',[['cafe','Simple'],['cafe-doble','Doble']]),'cafe-leche',sizes('Lágrima',[['lagrima','Simple'],['lagrima-doble','Doble']]),'americano','capuccino','submarino','chocolatada',sizes('Té o mate cocido',[['te-mate','Solo'],['te-leche','Con leche']])]},
         {t:'Especiales',ids:['cafe-bombon','cafe-nut','cafe-irlandes','cafe-monaco']}]},
-      {title:'Licuados y batidos',subs:[
-        {t:'Jugos y licuados',ids:['exprimido','limonada','licuado-agua','licuado-leche']},
-        {t:'Batidos',strip:/^Milkshake de /,ids:['milkshake-chocolate','milkshake-ddl','milkshake-americana','milkshake-frutilla','frappuccino']}]},
-      {title:'Panadería',subs:[{t:'',ids:['medialunas','medialunas-jq','canasta-tostadas','huevos-revueltos','huevos-espinaca','avocado-toast']}]},
-      {title:'Tostados y sándwiches',subs:[{t:'Pan a elección: figaza, árabe, francés o miga',ids:['sandwich-jamon','sandwich-qt','sandwich-jq','sandwich-sq','sandwich-aquiles','sandwich-jcq']}]},
-      {title:'Tortas y porciones',subs:[{t:'',ids:['torta-patagonica','torta-brownie','chocotorta','cheesecake','lemon-pie','key-lime','mousse','crumble','brownie-cuadrado']}]}
+      {title:'Desayunos y meriendas',subs:[{t:'',ids:['desayuno-tradicional','desayuno-continental','desayuno-natural','desayuno-roldan','desayuno-americano','desayuno-tentacion','desayuno-aquiles']},{t:'Merienda infantil',ids:['inf-medialunas','inf-tostadas']}]},
+      {title:'Panadería y huevos',subs:[{t:'',ids:['medialunas','medialunas-jq','canasta-tostadas','huevos-revueltos','huevos-espinaca','avocado-toast']}]},
+      {title:'Sándwiches',subs:[{t:'Pan a elección: figaza, árabe, francés o miga',ids:['sandwich-jamon','sandwich-qt','sandwich-jq','sandwich-sq','sandwich-aquiles','sandwich-jcq']}]},
+      {title:'Tortas',subs:[{t:'',ids:['torta-patagonica','torta-brownie','chocotorta','cheesecake','lemon-pie','key-lime','mousse','crumble','brownie-cuadrado']}]},
+      {title:'Batidos',subs:[{t:'',strip:/^Milkshake de /,ids:['milkshake-chocolate','milkshake-ddl','milkshake-americana','milkshake-frutilla','frappuccino']}]}
     ]},
     {key:'comidas',name:'Comidas',cats:[
       {title:'Entradas',subs:[
@@ -1154,8 +1153,16 @@ var TOP = [];
         {t:'Papas',ids:['papas-fritas','papas-cheddar','papas-aquiles','papas-guerreras']},
         {t:'Guarniciones',ids:['papas-natural','papas-crema','pure','ensalada-verdes','arroz-salteado','arroz-blanco']},
         {t:'Empanadas · por unidad',strip:/^Empanada de /,ids:['emp-carne','emp-carne-muzz','emp-pollo','emp-jq','emp-humita','emp-champignon','emp-cebolla']}]},
-      {title:'Ensaladas',note:{label:'Adicionales',ids:['adicional-simple','adicional-especial']},subs:[{t:'',ids:['caesar','capresse','ensalada-aquiles','ensalada-atun','ensalada-luxury','rucula-parmesano','mixta']}]},
       {title:'Tablas y picadas',note:{label:'Adicionales',ids:['adicional-tabla-simple','adicional-tabla-especial']},subs:[{t:'',ids:['picada','tabla-aquiles','tabla-milanesas']}]},
+      {title:'Parrilla',subs:[
+        {t:'Parrilladas',ids:['parrillada-completa','media-parrillada','parrillada-criolla','parrillada-brochette']},
+        {t:'Cortes',ids:['bife','medio-bife','corte-lomo','entrana','vacio','asado-tira','costillar','pollo-cuarto','bondiola-corte','costillitas-cerdo','ribs','matambre-entero','cochinillo']},
+        {t:'Achuras',ids:['tabla-achuras','chorizo','morcilla','chinchulin','rinon','molleja']}]},
+      {title:'Carnes y pescados',subs:[
+        {t:'Ternera',ids:['lomo-champignon','lomo-pimienta','lomo-strogonoff','entrana-verdeo','brochette-lomo','matambre-pizza']},
+        {t:'Cerdo',ids:['bondiola-mostaza','bondiola-verdeo','bondiola-pimienta','matambrito','costillitas-riojana','brochette-cerdo']},
+        {t:'Pollo',ids:['pollo-provenzal','pollo-verdeo','pollo-champignon','brochette-pollo']},
+        {t:'Pescados y mariscos',ids:['salmon-grille','salmon-caesar','salmon-4quesos','trucha','merluza','merluza-roquefort','risotto-salmon','risotto-mariscos']}]},
       {title:'Milanesas',subs:[
         {t:'Al plato · ternera o suprema',ids:['milanesa-guarnicion','milanesa-napolitana','milanesa-florentina','milanesa-suiza','milanesa-maryland','milanesa-americana']},
         {t:'Especiales',ids:['mila-entrana','milanesa-berenjena']},
@@ -1167,16 +1174,8 @@ var TOP = [];
       {title:'Pastas',note:{label:'Salsas para las pastas',ids:SALSA_IDS,strip:/^Salsa /},subs:[
         {t:'Clásicas',ids:['spaghetti','noquis','ravioles','sorrentinos','canelones']},
         {t:'De autor',ids:['ravioles-trucha','ravioles-cordero','ravioles-osobuco','tallarines-nero']}]},
-      {title:'Parrilla',subs:[
-        {t:'Parrilladas',ids:['parrillada-completa','media-parrillada','parrillada-criolla','parrillada-brochette']},
-        {t:'Cortes',ids:['bife','medio-bife','corte-lomo','entrana','vacio','asado-tira','costillar','pollo-cuarto','bondiola-corte','costillitas-cerdo','ribs','matambre-entero','cochinillo']},
-        {t:'Achuras',ids:['tabla-achuras','chorizo','morcilla','chinchulin','rinon','molleja']}]},
-      {title:'Carnes y pollo',subs:[
-        {t:'Ternera',ids:['lomo-champignon','lomo-pimienta','lomo-strogonoff','entrana-verdeo','brochette-lomo','matambre-pizza']},
-        {t:'Cerdo',ids:['bondiola-mostaza','bondiola-verdeo','bondiola-pimienta','matambrito','costillitas-riojana','brochette-cerdo']},
-        {t:'Pollo',ids:['pollo-provenzal','pollo-verdeo','pollo-champignon','brochette-pollo']}]},
-      {title:'Pescados y mariscos',subs:[{t:'',ids:['salmon-grille','salmon-caesar','salmon-4quesos','trucha','merluza','merluza-roquefort','risotto-salmon','risotto-mariscos']}]},
-      {title:'Tortillas, omelettes y tartas',subs:[
+      {title:'Ensaladas',note:{label:'Adicionales',ids:['adicional-simple','adicional-especial']},subs:[{t:'',ids:['caesar','capresse','ensalada-aquiles','ensalada-atun','ensalada-luxury','rucula-parmesano','mixta']}]},
+      {title:'Tortillas y tartas',subs:[
         {t:'Tortillas',ids:['tortilla-papa','tortilla-acelga','tortilla-espanola']},
         {t:'Omelettes',ids:['omelette-jq','omelette-napolitano','omelette-4quesos','omelette-champignon']},
         {t:'Tartas',ids:['tarta-jq','tarta-verdura','tarta-calabaza']}]},
@@ -1185,16 +1184,18 @@ var TOP = [];
         {t:'Platos · incluyen bebida',ids:['inf-milanesa','inf-hamburguesa','inf-fingers','inf-mac']}]}
     ]},
     {key:'bebidas',name:'Bebidas',cats:[
-      {title:'Sin alcohol',subs:[{t:'',ids:['gaseosa-chica','gaseosa-grande']}]},
+      {title:'Sin alcohol',subs:[
+        {t:'Gaseosas',ids:['gaseosa-chica','gaseosa-grande']},
+        {t:'Jugos y licuados',ids:['exprimido','limonada','licuado-agua','licuado-leche']}]},
       {title:'Cervezas',subs:[
         {t:'Tiradas',ids:['stella-copa','stella-500']},
-        {t:'Stella Artois',ids:['stella-330','stella-710','stella-975']},
-        {t:'Corona',ids:['corona-330','corona-710']},
+        {t:'Botellas',ids:['stella-330','corona-330','stella-710','corona-710','stella-975']},
         {t:'730 cc',ids:['lager-sur','amber','ipa-247','ipa-vera']}]},
       {title:'Cocktails',subs:[
-        {t:'Clásicos',ids:['caipirinha','caipiroska','caipirinha-aquiles','mojito','daiquiri','margarita','gin-tonic','fernet','cuba-libre','pisco-sour','whiskey-sour','martini','cosmopolitan','baileys-frozen','jaguerinha','manhattan','sex-beach','negroni','aperol','long-island','old-fashioned','tom-collins','tequila-sunrise','boulevardier','pina-colada','penicilin']},
+        {t:'De la casa',ids:['cocktail-aquiles','cocktail-helena','cocktail-luxury','cocktail-lorenzo']},
         {t:'De autor',ids:['sherry-cobler','strawberry-margarita','gold-campari','air-mail','vaiolet','viuda-negra','rosso-nero','mandarin-tonic','tropical','honolulu','mexico-sour']},
-        {t:'De la casa',ids:['cocktail-aquiles','cocktail-helena','cocktail-luxury','cocktail-lorenzo']}]},
+        {t:'Tragos largos y aperitivos',ids:['gin-tonic','fernet','cuba-libre','aperol','negroni','boulevardier','tom-collins','long-island','tequila-sunrise']},
+        {t:'Clásicos',ids:['caipirinha','caipiroska','caipirinha-aquiles','mojito','daiquiri','margarita','pisco-sour','whiskey-sour','martini','cosmopolitan','baileys-frozen','jaguerinha','manhattan','sex-beach','old-fashioned','pina-colada','penicilin']}]},
       {title:'Vinos',subs:'byTag'},
       {title:'Espumantes',subs:[
         {t:'Extra Brut',ids:['esp-novecento','esp-dante','esp-alamos','esp-fdm','esp-salentein','esp-chandon','esp-mumm','esp-lbosca','esp-baron']},
@@ -1207,10 +1208,12 @@ var TOP = [];
         {t:'Volcanes',ids:['volcan-chocolate','volcan-ddl','volcan-nutella']},
         {t:'Panqueques',ids:['panqueque-ddl','panqueque-helado','panqueque-rhum','panqueque-rhum-helado','panqueque-nutella']},
         {t:'Flanes y budín',ids:['flan','flan-ddl','flan-mixto','budin-pan']},
-        {t:'Clásicos',ids:['tiramisu','mousse-postre','brownie-helado','inf-torta','frutillas-crema','ensalada-frutas','ensalada-frutas-helado','queso-dulce']}]},
+        {t:'Clásicos',ids:['tiramisu','mousse-postre','brownie-helado','inf-torta','queso-dulce']},
+        {t:'Frutales',ids:['frutillas-crema','ensalada-frutas','ensalada-frutas-helado']}]},
       {title:'Helados',subs:[
         {t:'Por gustos',ids:['bocha','copa-dos','copa-tres']},
-        {t:'Copas',ids:['copa-aquiles','copa-oreo','copa-melba','copa-merengue','copa-sol','copa-don-pedro']}]}
+        {t:'Copas',ids:['copa-aquiles','copa-oreo','copa-melba','copa-merengue','copa-sol','copa-don-pedro']}]},
+      {title:'Tortas',subs:[{t:'',ids:['torta-patagonica','torta-brownie','chocotorta','cheesecake','lemon-pie','key-lime','mousse','crumble','brownie-cuadrado']}]}
     ]}
   ];
   (function(){

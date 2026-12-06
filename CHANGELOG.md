@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 · Carta reordenada con nombres directos
+
+- Comidas: Entradas, Tablas y picadas, Parrilla, Carnes y pescados (ternera, cerdo, pollo, pescados y mariscos), Milanesas, Hamburguesas y lomitos, Pizzas, Pastas, Ensaladas, Tortillas y tartas, Veggie y sin TACC, Menú infantil.
+- Cafetería: Café, Desayunos y meriendas, Panadería y huevos, Sándwiches, Tortas, Batidos.
+- Bebidas: Sin alcohol suma jugos y licuados; Cervezas en tiradas, botellas y 730 cc; Cocktails con De la casa primero y tragos largos separados de los clásicos.
+- Postres: frutales separados de los clásicos; las tortas también aparecen en Postres.
+
 ## 2026-12-06 · Buscador debajo de las fotos y modo buscador
 
 - Carta: título de la franja con subtítulo (ej. "Cena · Entradas, parrilla, pizzas…"), después las fotos, después el asistente y abajo la carta.
