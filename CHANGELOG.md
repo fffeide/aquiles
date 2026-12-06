@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 · Más consultas a la IA
+
+- 5 consultas a la IA por visita (antes 4).
+- Tope por conexión: 150 por día (antes 40), para no cortar a clientes que comparten el Wi-Fi del local o la red del celular. El tope total sigue en 400 por día.
+
 ## 2026-12-06 · Texto de madrugada
 
 - De 1 a 7 (local cerrado) la carta dice "Ahora estamos cerrados, abrimos a las 7. Mientras, mirá toda la carta" en lugar de "tenés todas las opciones disponibles".
