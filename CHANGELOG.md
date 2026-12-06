@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 · Estadísticas de visitas
+
+- Cloudflare Web Analytics en la home y en la página de error: cuenta visitas sin cookies.
+- El aviso de cookies lo aclara: "Contamos visitas de forma anónima, sin cookies."
+
 ## 2026-12-06 · Carta reordenada con nombres directos
 
 - Comidas: Entradas, Tablas y picadas, Parrilla, Carnes y pescados (ternera, cerdo, pollo, pescados y mariscos), Milanesas, Hamburguesas y lomitos, Pizzas, Pastas, Ensaladas, Tortillas y tartas, Veggie y sin TACC, Menú infantil.
