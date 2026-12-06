@@ -723,7 +723,17 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .addr a.maplink small{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 
-<style id="aquiles-round15"></style>
+<style id="aquiles-round15">
+.ask-field{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.ask-field input{width:100%}
+.ask-rot{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);color:var(--fg);font:400 17px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .26s var(--soft),transform .26s var(--soft)}
+.ask-rot.out{opacity:0;transform:translateY(calc(-50% - 7px))}
+.ask-rot.in{opacity:0;transform:translateY(calc(-50% + 7px));transition:none}
+.ask-field:focus-within .ask-rot,.ask-field.has-text .ask-rot{opacity:0;visibility:hidden}
+.ask-field:not(:focus-within):not(.has-text) input::placeholder{color:transparent}
+@media(max-width:760px){.ask-rot{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.ask-rot{transition:none}}
+</style>
 <style id="aquiles-round14">
 .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
 .hero .status{text-shadow:0 1px 10px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.6)}
@@ -790,7 +800,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
         <div class="carta-tools">          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
             <form class="assistant-form" id="assistant-form">
               <svg class="ic" id="assistant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-              <input id="assistant-input" type="text" placeholder="Preguntale a Aquiles…" autocomplete="off" aria-label="Preguntale al asistente de la carta">
+              <span class="ask-field"><input id="assistant-input" type="text" placeholder="Escribí tu pregunta…" autocomplete="off" aria-label="Preguntale al asistente de la carta"><span class="ask-rot" id="ask-rot" aria-hidden="true"></span></span>
               <button id="assistant-submit" type="submit" aria-label="Enviar pregunta">→</button>
             </form>
             <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas">
@@ -1052,7 +1062,7 @@ var TOP = [];
      tab:'cafeteria',order:{cafeteria:['Desayunos y meriendas','Café','Panadería y huevos','Sándwiches','Batidos','Tortas'],comidas:['Tortillas y tartas','Hamburguesas y lomitos','Ensaladas'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'https://images.unsplash.com/photo-1793904485821-48988323a2cb?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1647505794572-0a6d945d664d?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1641848421637-713a3eb9c6cc?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
@@ -1070,7 +1080,7 @@ var TOP = [];
      tab:'cafeteria',order:{cafeteria:['Café','Desayunos y meriendas','Panadería y huevos','Tortas','Sándwiches','Batidos'],postres:['Helados','Postres','Tortas'],bebidas:['Sin alcohol']},
      highlights:[
       {id:'desayuno-continental',cap:'El desayuno de la casa',name:'Continental',img:'https://images.unsplash.com/photo-1793904485821-48988323a2cb?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
-      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1647505794572-0a6d945d664d?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
+      {id:'sandwich-jq',cap:'Tostado',name:'Jamón y queso',img:'https://images.unsplash.com/photo-1641848421637-713a3eb9c6cc?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'capuccino',cap:'Una pausa',name:'Capuccino',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'medialunas',cap:'De cafetería',name:'Medialunas',img:'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'},
       {id:'cheesecake',cap:'Algo dulce',name:'Cheesecake',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&fm=webp&q=68&w=640&h=800'}
@@ -1525,7 +1535,7 @@ var TOP = [];
   function enterSearchMode(q){
     if(searchMode)return;searchMode=true;
     var input=$('#assistant-input'),form=$('#assistant-form'),sug=$('#assistant-suggestions');
-    form.classList.add('is-search');
+    form.classList.add('is-search');syncAskField();
     input.placeholder='Buscá en la carta…';input.setAttribute('aria-label','Buscá un plato o ingrediente en la carta');
     var ic=$('#assistant-icon');if(ic)ic.innerHTML='<circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>';
     $('#assistant-submit').setAttribute('aria-label','Buscar');
@@ -1570,6 +1580,7 @@ var TOP = [];
   $('#assistant-form').addEventListener('submit',function(e){
     e.preventDefault();
     var input=$('#assistant-input'),question=input.value;
+    if(!searchMode&&!question.trim()&&askCurrent){question=askCurrent;askIndex++;setTimeout(function(){setAsk(true)},900)}
     if(searchMode){input.blur();searchTerm=question.trim();renderMenu();var m=$('#menu');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});return}
     // Cerrar el teclado primero: en iPhone, si la palabra sigue "en edición" del autocorrector, vuelve a aparecer.
     input.blur();
@@ -1597,11 +1608,41 @@ var TOP = [];
     cena:[{label:'Para compartir',prompt:'¿Qué opciones tienen para compartir?'},{label:'Parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},{label:'Pizzas',prompt:'¿Qué sabores de pizza tienen?'},{label:'Lomos',prompt:'¿Qué lomos tienen?'},{label:'Postres',prompt:'¿Qué postres tienen?'}],
     todo:[{label:'Compartir',prompt:'¿Qué opciones tienen para compartir?'},{label:'Parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},{label:'Pastas',prompt:'¿Qué pastas tienen?'},{label:'Pizzas',prompt:'¿Qué sabores de pizza tienen?'},{label:'Postres',prompt:'¿Qué postres tienen?'}]
   };
-  var ASK_PLACEHOLDER={desayuno:'¿Qué te pinta para desayunar?',almuerzo:'¿Qué tenés ganas de comer?',merienda:'¿Qué te pinta para merendar?',cena:'¿Qué tenés ganas de comer?',todo:'¿Qué tenés ganas de comer?'};
+  // Preguntas de ejemplo, como las haría el cliente: se ven en blanco dentro de la barra, van rotando y la flecha manda la que se está viendo.
+  var ASK_EXAMPLES={
+    desayuno:['¿Qué desayunos tienen?','Un café con algo dulce','¿Tienen medialunas?','Quiero un tostado','Algo liviano para desayunar'],
+    almuerzo:['¿Cuál es la mejor milanesa?','¿Qué pastas tienen?','Algo liviano para almorzar','Quiero carne a la parrilla','¿Qué opciones veggie hay?'],
+    merienda:['¿Qué tortas tienen?','Un café con algo dulce','Quiero un tostado','¿Qué licuados tienen?','¿Tienen medialunas?'],
+    cena:['Algo para compartir entre 4','Una parrillada para dos','¿Qué pizzas tienen?','¿Qué postre me recomendás?','Un trago para la cena'],
+    todo:['Algo para compartir entre 4','Una parrillada para dos','¿Qué pizzas tienen?','¿Qué postre me recomendás?','Un trago para la cena']
+  };
+  var askIndex=0,askCurrent='';
+  function askPool(){return ASK_EXAMPLES[currentDaypart().key]||ASK_EXAMPLES.todo}
+  function setAsk(animate){
+    var el=$('#ask-rot');if(!el)return;
+    var pool=askPool(),next=pool[askIndex%pool.length];
+    if(next===askCurrent&&el.textContent)return;
+    askCurrent=next;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!animate||reduce||!el.textContent){el.textContent=next;el.classList.remove('out');return}
+    el.classList.add('out');
+    setTimeout(function(){el.textContent=next;el.classList.remove('out');el.classList.add('in');void el.offsetWidth;el.classList.remove('in')},260);
+  }
+  function syncAskField(){
+    var input=$('#assistant-input'),field=input&&input.parentNode;if(!field)return;
+    field.classList.toggle('has-text',!!input.value||searchMode);
+  }
+  setAsk(false);
+  setInterval(function(){
+    var input=$('#assistant-input');
+    if(document.hidden||searchMode||!input||input.value||document.activeElement===input)return;
+    askIndex++;setAsk(true);
+  },3600);
+  (function(){var input=$('#assistant-input');if(input){input.addEventListener('input',syncAskField);syncAskField()}})();
   var assistantPromptOffset=0,assistantPromptsRendered=false,assistantPromptTimeout=null,assistantPromptToken=0;
   function renderAssistantPrompts(animate){
     var input=$('#assistant-input'),host=$('#assistant-suggestions');
-    if(input&&!input.value&&!searchMode)input.placeholder=ASK_PLACEHOLDER[currentDaypart().key]||ASK_PLACEHOLDER.todo;
+    if(!searchMode)setAsk(false);
     if(!host)return;
     var pool=assistantPromptPools[currentDaypart().key]||assistantPromptPools.todo;
     var mobile=window.matchMedia('(max-width:560px)').matches,count=mobile?3:5,visible=[];
