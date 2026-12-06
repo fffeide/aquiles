@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 · Sin aviso de cookies
+
+- Se saca el aviso de cookies y el enlace "Cookies" del pie: la única cookie es técnica (cupo del asistente) y las estadísticas de Cloudflare no usan cookies.
+- El asistente siempre usa la cookie de cupo; antes "Rechazar" la desactivaba y el único límite quedaba por IP.
+
 ## 2026-12-06 · Estadísticas de visitas
 
 - Cloudflare Web Analytics en la home y en la página de error: cuenta visitas sin cookies.

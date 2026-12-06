@@ -210,7 +210,7 @@ async function newPage(b, opts = {}) {
   a = await ask('¿Cuál es el horario?');
   check('Intención local "horario"', apiCalls === 0 && /07:00/.test(a), a);
   await p.waitForTimeout(500);
-  check('Aviso de cookies visible al entrar', await p.isVisible('#cookie-note'));
+  check('Sin aviso de cookies', !(await p.$('#cookie-note')));
   a = await ask('¿Qué tienen para compartir?');
   check('Consulta IA (Gemini simulado) responde sin pedir aceptar nada', apiCalls === 1 && /Picada/.test(a) && !(await p.$('[data-consent]')), a.replace(/\n/g, ' '));
   const picks = await p.$$eval('#assistant-result .ai-rows .m-row h4', bs => bs.map(b => b.textContent));
@@ -266,31 +266,6 @@ async function newPage(b, opts = {}) {
   check('Buscador sin acentos encuentra "Café con leche"', found.length > 0, found.join(', '));
   check('Asistente sin errores JS', p.errs.length === 0, p.errs.join(' | '));
   await ctx.close();
-
-  // 6b) Aviso de cookies: "Aceptar" lo cierra y no vuelve; "Rechazar" hace que la IA funcione sin cookie
-  {
-    const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-    const q = await c2.newPage();
-    await q.goto(base + '/'); await q.waitForTimeout(400);
-    await q.click('[data-cookie="accept"]'); await q.waitForTimeout(350);
-    const closed = !(await q.isVisible('#cookie-note'));
-    await q.reload(); await q.waitForTimeout(400);
-    check('Aceptar cierra el aviso y no vuelve tras recargar', closed && !(await q.isVisible('#cookie-note')) && await q.evaluate(() => localStorage.getItem('aq_cookie_choice')) === 'accepted');
-    await q.click('#cookie-settings'); await q.waitForTimeout(150);
-    check('"Cookies" en el pie vuelve a mostrar el aviso', await q.isVisible('#cookie-note'));
-    await c2.close();
-
-    const c3 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-    const r3 = await c3.newPage(); let sent = null;
-    r3.on('request', r => { if (r.url().includes('/api/assistant')) sent = r.postDataJSON(); });
-    await r3.goto(base + '/'); await r3.waitForTimeout(400);
-    await r3.click('[data-cookie="reject"]'); await r3.waitForTimeout(350);
-    await r3.fill('#assistant-input', '¿Qué tienen para compartir?'); await r3.press('#assistant-input', 'Enter');
-    await r3.waitForFunction(() => !document.querySelector('#assistant-submit').disabled && /Picada/.test(document.querySelector('#assistant-result').innerText), null, { timeout: 8000 });
-    const ck = (await c3.cookies()).find(x => x.name === 'aq_ai_session');
-    check('Rechazar: la IA responde y no se guarda la cookie', !(await r3.isVisible('#cookie-note')) && sent && sent.cookies === false && !ck, JSON.stringify({ sent, cookie: !!ck }));
-    await c3.close();
-  }
 
   // 6c) Servidor: tamaño, CSP, HEAD, límites KV (cookie descartada = bypass)
   {
