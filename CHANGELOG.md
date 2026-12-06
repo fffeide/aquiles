@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-06 · Buscador debajo de las fotos y modo buscador
+
+- Carta: título de la franja con subtítulo (ej. "Cena · Entradas, parrilla, pizzas…"), después las fotos, después el asistente y abajo la carta.
+- Asistente con ícono de destellos y frases que invitan a conversar ("¿Qué tenés ganas de comer?", "¿Qué te pinta para desayunar?").
+- Palabras sueltas que son productos ("hamburguesas", "ravioles") se responden con la carta, sin IA: no gastan consultas ni tokens.
+- Sin consultas a la IA: el mismo campo pasa a ser un buscador que filtra la carta mientras escribís.
+- Sin "desde $…" en las secciones de la carta.
+- Sombra en "Aquiles" y "Abierto ahora" de la portada para que se lean sobre el video.
+- La IA ya no menciona el 11 3430-0731: deriva reservas y consultas al WhatsApp 11 6446-4100.
+
 ## 2026-12-05 · Dirección con link a Maps en todos lados
 
 - La dirección (portada, Visitanos y pie) es un link a Google Maps con subrayado de puntitos en cualquier equipo, no solo en iPhone. El iPhone ya no agrega su propio link encima (`format-detection`).

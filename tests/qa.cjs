@@ -32,7 +32,7 @@ async function newPage(b, opts = {}) {
     const t = Date.UTC(2026, 11, 5, h + 3, m); // BA -> UTC
     const p = await newPage(b, { time: t });
     await p.goto(base + '/'); await p.waitForTimeout(300);
-    const r = await p.evaluate(() => ({ label: document.querySelector('#moment-label').textContent, groups: [...document.querySelectorAll('.menu-collection b')].map(x => x.textContent), status: document.querySelector('#statustxt').textContent }));
+    const r = await p.evaluate(() => ({ label: document.querySelector('#moment-label b').textContent, groups: [...document.querySelectorAll('.menu-collection b')].map(x => x.textContent), status: document.querySelector('#statustxt').textContent }));
     check('Franja ' + hhmm + ' → ' + want, r.label === want, r.label + ' | grupos: ' + r.groups.join(',') + ' | ' + r.status);
     await p.context().close();
   }
@@ -243,14 +243,20 @@ async function newPage(b, opts = {}) {
   check('Dirección con link a Google Maps en todos los equipos (3 lugares, subrayado de puntitos)', maps.length === 3 && maps.every(x => x === 'dotted'), JSON.stringify(maps));
   const heroBtn = await p.$eval('.hero-in .btn[href="#carta"]', e => e.className);
   check('"Ver la carta" de la portada en naranja', /btn-accent/.test(heroBtn), heroBtn);
+  { const antes = apiCalls; a = await ask('hamburguesas');
+    const ids = await p.$$eval('#assistant-result [data-row]', rs => rs.map(r => r.getAttribute('data-row')));
+    check('Palabra suelta ("hamburguesas") responde con la carta sin usar la IA', apiCalls === antes && ids.some(x => /hamburguesa-aquiles/.test(x)), JSON.stringify({ calls: apiCalls - antes, ids })); }
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
   for (const q of ['¿Qué pizzas tienen?', '¿Qué milanesas tienen?', '¿Qué postres tienen?']) a = await ask(q);
-  a = await ask('¿Qué pastas tienen?');
-  check('Quinta consulta IA bloqueada (cuota 4)', /límite/.test(a), a);
+  const callsAntes = apiCalls;
+  await p.fill('#assistant-input', 'ravioles'); await p.press('#assistant-input', 'Enter'); await p.waitForTimeout(600);
+  const busca = await p.evaluate(() => ({ modo: document.querySelector('#assistant-form').classList.contains('is-search'), ph: document.querySelector('#assistant-input').placeholder, filas: document.querySelectorAll('#menu [data-row]').length, tip: !!document.querySelector('.search-tip') }));
+  check('Sin consultas: el campo pasa a buscador de la carta (no llama a la IA)', busca.modo && /Buscá/.test(busca.ph) && busca.filas > 0 && busca.filas < 20 && busca.tip && apiCalls === callsAntes, JSON.stringify(busca));
   await p.reload(); await p.waitForTimeout(300);
-  a = await ask('¿Qué vinos tienen?');
-  check('Cuota persiste tras recargar', /límite/.test(a), a);
+  await p.fill('#assistant-input', '¿Qué vinos tienen para acompañar la carne?'); await p.press('#assistant-input', 'Enter'); await p.waitForTimeout(1500);
+  const tras = await p.evaluate(() => document.querySelector('#assistant-form').classList.contains('is-search'));
+  check('Cuota persiste tras recargar (pasa a buscador)', tras, String(tras));
   const cookies = await ctx.cookies();
   const c = cookies.find(x => x.name === 'aq_ai_session');
   check('Cookie HttpOnly/Secure/SameSite=Lax', !!c && c.httpOnly && c.secure && c.sameSite === 'Lax', c ? JSON.stringify({ path: c.path, httpOnly: c.httpOnly, secure: c.secure, sameSite: c.sameSite }) : 'sin cookie');

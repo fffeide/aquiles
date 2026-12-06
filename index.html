@@ -736,6 +736,19 @@ a.maplink{color:inherit;text-decoration:underline dotted;text-decoration-thickne
 a.maplink:hover{text-decoration-color:var(--accent)}
 .addr a.maplink small{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
+
+<style id="aquiles-round14">
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
+.hero .status{text-shadow:0 1px 10px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.6)}
+.hero .status .dot{box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+/* Buscador debajo de las fotos de la franja */
+.carta-grid .carta-tools{margin:6px 0 22px}
+.moment-label small{font-size:12.5px}
+/* Modo buscador (sin consultas a la IA) */
+.search-tip{margin:8px 2px 0;font-size:12px;line-height:1.45;color:var(--mut)}
+.assistant-form.is-search button{font-size:0}
+.assistant-form.is-search button::after{content:'';width:15px;height:15px;border:2px solid var(--ink);border-radius:50%;box-sizing:border-box;display:block}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
@@ -782,10 +795,15 @@ a.maplink:hover{text-decoration-color:var(--accent)}
     <div class="head rv">
       <span class="kick">La carta</span>
       <h2>Elegí lo que <em>se te antoje.</em></h2>
-      <div class="carta-tools">          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
+    </div>
+
+    <div class="carta-grid">
+      <div>
+        <div class="moment-label" id="moment-label"></div><div class="top3 rv" id="top3"></div>
+        <div class="carta-tools">          <section class="assistant" aria-label="Buscador y recomendaciones de la carta">
             <form class="assistant-form" id="assistant-form">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-              <input id="assistant-input" type="text" placeholder="Preguntale a Aquiles…" autocomplete="off" aria-label="Buscá un plato o hacé una pregunta">
+              <svg class="ic" id="assistant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+              <input id="assistant-input" type="text" placeholder="Preguntale a Aquiles…" autocomplete="off" aria-label="Preguntale al asistente de la carta">
               <button id="assistant-submit" type="submit" aria-label="Enviar pregunta">→</button>
             </form>
             <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas">
@@ -797,11 +815,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
             </div>
             <div class="assistant-result" id="assistant-result" aria-live="polite" hidden></div>
           </section></div>
-    </div>
 
-    <div class="carta-grid">
-      <div>
-        <div class="moment-label" id="moment-label"></div><div class="top3 rv" id="top3"></div>
         
         <div id="menu" class="rv"></div>
         <p class="note-p">Servicio de mesa: $3.000. Abonando en efectivo tenés 10% de descuento sobre el total de la cuenta.</p>
@@ -1002,7 +1016,7 @@ var TOP = [];
     var moment=currentDaypart(),host=$('#top3'),label=$('#moment-label');
     if(!host)return;
     activeMomentKey=moment.key;
-    if(label)label.innerHTML='<b>'+moment.title+'</b>';
+    if(label)label.innerHTML='<b>'+moment.title+'</b>'+(moment.subtitle?'<small>'+escapeMenuText(moment.subtitle)+'</small>':'');
     host.innerHTML=moment.highlights.map(function(t,index){
       var item=ALL[t.id];if(!item)return '';
       return '<article class="pick" style="--photo-index:'+index+'"><figure class="ph mantel" data-ghost="'+escapeMenuText(item.name.slice(0,1))+'"><img src="'+t.img+'" alt="Foto ilustrativa de '+escapeMenuText(t.name||item.name)+'" loading="'+(index===0?'eager':'lazy')+'" decoding="async" width="640" height="800" fetchpriority="'+(index===0?'high':'auto')+'" onload="this.classList.add(\'ok\')" onerror="this.remove()"></figure><div class="cap"><div><h3>'+escapeMenuText(t.name||item.name)+'</h3><small>'+escapeMenuText(t.cap)+'</small></div><button class="round" type="button" data-add="'+item.id+'" aria-label="Agregar '+escapeMenuText(item.name)+'">'+plus+'</button></div></article>';
@@ -1270,7 +1284,7 @@ var TOP = [];
         if(!q)body+='<button type="button" class="m-close" data-close-cat>Cerrar '+escapeMenuText(c.title.toLowerCase())+' <i aria-hidden="true">↑</i></button>';
         total+=n;
         var open=!!q||openCat===key;
-        cats+='<section class="m-cat'+(open?' open':'')+'" data-cat="'+key+'"'+(c.other?' data-cat-other':'')+'><h3><button type="button" class="m-cat-head" aria-expanded="'+open+'" aria-controls="mc-'+key+'"><span><b>'+escapeMenuText(c.title)+'</b><small>'+n+(n===1?' opción':' opciones')+(min!=null?' · desde '+money(min):'')+'</small></span><i aria-hidden="true"></i></button></h3><div class="m-cat-body" id="mc-'+key+'"><div class="m-cat-inner">'+body+'</div></div></section>';
+        cats+='<section class="m-cat'+(open?' open':'')+'" data-cat="'+key+'"'+(c.other?' data-cat-other':'')+'><h3><button type="button" class="m-cat-head" aria-expanded="'+open+'" aria-controls="mc-'+key+'"><span><b>'+escapeMenuText(c.title)+'</b><small>'+n+(n===1?' opción':' opciones')+'</small></span><i aria-hidden="true"></i></button></h3><div class="m-cat-body" id="mc-'+key+'"><div class="m-cat-inner">'+body+'</div></div></section>';
       });
       if(!total)return;
       hits+=total;
@@ -1453,7 +1467,23 @@ var TOP = [];
     if(actionsEl){actionsEl.className='assistant-actions';box.appendChild(actionsEl);syncMenuRows()}
     aiShownAt=Date.now();
   }
+  var LOCAL_STOP=new Set(['algo','que','hay','tienen','tenes','tenés','para','de','con','sin','el','la','los','las','un','una','me','recomendas','recomendás','quiero','comer','tomar','rico','menu','carta','opciones','y','o']);
+  function stem(w){return w.length>4&&/es$/.test(w)&&!/(tes|des)$/.test(w)?w.slice(0,-2):w.length>3&&/s$/.test(w)?w.slice(0,-1):w}
+  function matchShortQuery(raw){
+    var words=norm(raw).replace(/[^a-zñ0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+    if(!words.length||words.length>2||words.some(function(w){return LOCAL_STOP.has(w)||w.length<3}))return null;
+    var stems=words.map(stem),hits=[];
+    MENU.forEach(function(c){c.items.forEach(function(i){
+      if(EXTRA_ITEM_IDS.has(i.id)||/^(salsa-|adicional-|recargo-)/.test(i.id)||i.baseId)return;
+      var name=norm(i.name);
+      if(stems.every(function(st){return name.indexOf(st)>-1}))hits.push(i);
+    })});
+    if(!hits.length)return null;
+    hits.sort(function(a,b){return norm(a.name).indexOf(stems[0])-norm(b.name).indexOf(stems[0])});
+    return {reply:hits.length===1?'Esto es lo que tenemos en la carta:':'Esto es lo que tenemos en la carta ('+hits.length+(hits.length>6?', te muestro 6':'')+'):',ids:hits.slice(0,6).map(function(i){return i.id}),act:'none'};
+  }
   function matchLocalIntent(raw){
+    var short=matchShortQuery(raw);if(short)return short;
     var q=norm(raw);
     if(/\b(reserv\w*|mesa para|cumple\w*|festej\w*)\b/.test(q))return {reply:'Para reservas, escribinos por WhatsApp.',ids:[],act:'reserva'};
     if(/\b(horario\w*|abierto|cerrado|a que hora|abren|cierran)\b/.test(q))return {reply:'El horario publicado es de lunes a domingo, de 07:00 a 01:00.',ids:[],act:'none'};
@@ -1503,7 +1533,20 @@ var TOP = [];
   }
   function stopThinking(){clearInterval(thinkingTimer);thinkingTimer=null}
   function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
-  var assistantSending=false;
+  var assistantSending=false,searchMode=false;
+  function enterSearchMode(q){
+    if(searchMode)return;searchMode=true;
+    var input=$('#assistant-input'),form=$('#assistant-form'),sug=$('#assistant-suggestions');
+    form.classList.add('is-search');
+    input.placeholder='Buscá en la carta…';input.setAttribute('aria-label','Buscá un plato o ingrediente en la carta');
+    var ic=$('#assistant-icon');if(ic)ic.innerHTML='<circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>';
+    $('#assistant-submit').setAttribute('aria-label','Buscar');
+    if(sug)sug.hidden=true;
+    var tip=document.createElement('p');tip.className='search-tip';tip.textContent='Se terminaron las consultas al asistente de esta visita. Ahora escribí y te mostramos lo que hay en la carta.';
+    form.parentNode.insertBefore(tip,form.nextSibling);
+    input.addEventListener('input',function(){searchTerm=input.value.trim().length>1?input.value.trim():'';renderMenu()});
+    if(q){input.value=q;searchTerm=q;renderMenu()}
+  }
   /* ---------- aviso de cookies ----------
      'accepted': el asistente usa la cookie técnica (cupo de 4 consultas por visita, del lado del servidor).
      'rejected': el asistente funciona sin cookie (el servidor no la guarda y borra la que hubiera);
@@ -1525,7 +1568,7 @@ var TOP = [];
   })();
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v||assistantSending)return;
-    if(assistantCount>=4){await assistantSay('Por ahora llegaste al límite de consultas de esta visita. Podés seguir usando el buscador de la carta.');return}
+    if(assistantCount>=4){enterSearchMode(v);return}
     var input=$('#assistant-input');if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
     var resultBox=$('#assistant-result');if(resultBox){resultBox.hidden=true;resultBox.innerHTML='';}
     assistantSending=true;
@@ -1538,12 +1581,13 @@ var TOP = [];
         var payload={message:v,cookies:cookieChoice()!=='rejected'};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json().catch(function(){return {}});
-        if(res.status===429){assistantCount=4;result={reply:data.error||'Llegaste al límite de consultas de esta visita. Podés seguir recorriendo la carta.',ids:[],act:'none'}}
+        if(res.status===429){assistantCount=4;stopThinking();var rb=$('#assistant-result');rb.hidden=true;rb.innerHTML='';enterSearchMode(v);return}
         else if(res.ok&&data.reply){assistantCount=4-(Number(data.remaining)||0);result={reply:data.reply,ids:Array.isArray(data.ids)?data.ids:[],act:data.act||'none'};}
         else throw new Error(data.error||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.');
       }
       stopThinking();
       await assistantSay(result.reply,null,buildAssistantActions(result.ids,result.act));
+      if(assistantCount>=4)enterSearchMode();
 
     }catch(error){
       result={reply:String(error&&error.message||'Ahora no pude conectar con el asistente. Probá de nuevo en un ratito.').slice(0,240),ids:[],act:'none'};
@@ -1557,6 +1601,7 @@ var TOP = [];
   $('#assistant-form').addEventListener('submit',function(e){
     e.preventDefault();
     var input=$('#assistant-input'),question=input.value;
+    if(searchMode){input.blur();searchTerm=question.trim();renderMenu();var m=$('#menu');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});return}
     // Cerrar el teclado primero: en iPhone, si la palabra sigue "en edición" del autocorrector, vuelve a aparecer.
     input.blur();
     setTimeout(function(){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))},0);
@@ -1583,10 +1628,11 @@ var TOP = [];
     cena:[{label:'Para compartir',prompt:'¿Qué opciones tienen para compartir?'},{label:'Parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},{label:'Pizzas',prompt:'¿Qué sabores de pizza tienen?'},{label:'Lomos',prompt:'¿Qué lomos tienen?'},{label:'Postres',prompt:'¿Qué postres tienen?'}],
     todo:[{label:'Compartir',prompt:'¿Qué opciones tienen para compartir?'},{label:'Parrilla',prompt:'¿Qué cortes tienen a la parrilla?'},{label:'Pastas',prompt:'¿Qué pastas tienen?'},{label:'Pizzas',prompt:'¿Qué sabores de pizza tienen?'},{label:'Postres',prompt:'¿Qué postres tienen?'}]
   };
+  var ASK_PLACEHOLDER={desayuno:'¿Qué te pinta para desayunar?',almuerzo:'¿Qué tenés ganas de comer?',merienda:'¿Qué te pinta para merendar?',cena:'¿Qué tenés ganas de comer?',todo:'¿Qué tenés ganas de comer?'};
   var assistantPromptOffset=0,assistantPromptsRendered=false,assistantPromptTimeout=null,assistantPromptToken=0;
   function renderAssistantPrompts(animate){
     var input=$('#assistant-input'),host=$('#assistant-suggestions');
-    if(input&&!input.value)input.placeholder='Preguntá por la carta…';
+    if(input&&!input.value&&!searchMode)input.placeholder=ASK_PLACEHOLDER[currentDaypart().key]||ASK_PLACEHOLDER.todo;
     if(!host)return;
     var pool=assistantPromptPools[currentDaypart().key]||assistantPromptPools.todo;
     var mobile=window.matchMedia('(max-width:560px)').matches,count=mobile?3:5,visible=[];
