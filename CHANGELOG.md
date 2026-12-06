@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 · Texto de madrugada
+
+- De 1 a 7 (local cerrado) la carta dice "Ahora estamos cerrados, abrimos a las 7. Mientras, mirá toda la carta" en lugar de "tenés todas las opciones disponibles".
+
 ## 2026-12-06 · Sin aviso de cookies
 
 - Se saca el aviso de cookies y el enlace "Cookies" del pie: la única cookie es técnica (cupo del asistente) y las estadísticas de Cloudflare no usan cookies.
