@@ -14,7 +14,7 @@
 
 1. Usuario escribe o toca un chip sugerido (el chip solo completa el input; enviar es explícito).
 2. `matchLocalIntent` (frontend): si es reserva/horario/dirección/pago, responde local. 0 tokens, sin cookie.
-3. Si no, se consulta a la IA directamente. No hay aviso de cookies: `aq_ai_session` es una cookie técnica (cupo de consultas) y no requiere consentimiento. El cupo es de 4 por visita (cookie) más el límite diario por IP (40, KV).
+3. Si no, se consulta a la IA directamente. No hay aviso de cookies: `aq_ai_session` es una cookie técnica (cupo de consultas) y no requiere consentimiento. El cupo es de 5 por visita (cookie) más el límite diario por IP (150, KV).
 4. `POST /api/assistant {message, cookies:true}`. El Worker todavía acepta `cookies:false` (no guarda la cookie y borra la que hubiera), pero la web ya no lo manda.
    - Prompt (`SYSTEM_BASE` en `worker/worker.js`): sin saludos, una o dos oraciones (≤180 caracteres), sin repetir precios ni explicar la web, con dos ejemplos de tono. Como respaldo, `stripGreeting` saca un "Hola"/"Buenas" inicial si el modelo lo agrega igual.
    - La web muestra debajo cada producto sugerido con precio y "+ Agregar" (o una opción por variante); se suma a la comanda sin moverse de lugar.

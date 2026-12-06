@@ -35,7 +35,7 @@ const RESPONSE_SCHEMA = {
   required: ["r", "ids", "act"]
 };
 const DEFAULT_MODEL = "gemini-3.5-flash-lite"; // se puede cambiar sin tocar código con la variable GEMINI_MODEL
-const SESSION_LIMIT = 4;
+const SESSION_LIMIT = 5;
 const SESSION_MS = 12 * 60 * 60 * 1000;
 
 const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()"};
@@ -178,10 +178,10 @@ const SYSTEM_BASE = [
   "Devolvé únicamente JSON con r, ids y act."
 ].join(String.fromCharCode(10));
 
-// ---------- Límites del lado del servidor (además de la cookie de 4 consultas) ----------
+// ---------- Límites del lado del servidor (además de la cookie de 5 consultas) ----------
 // Requieren el binding KV "AI_LIMITS" (namespace aquiles-ai-sessions). Sin binding, el Worker
 // funciona igual pero solo con el límite de la cookie (y lo avisa en los logs).
-const IP_DAILY_LIMIT = 40;      // consultas a Gemini por IP por día (alto: el Wi-Fi del local comparte IP)
+const IP_DAILY_LIMIT = 150;      // consultas a Gemini por IP por día (alto: el Wi-Fi del local comparte IP)
 const GLOBAL_DAILY_LIMIT = 400; // tope total de consultas a Gemini por día, para acotar el costo
 const MAX_BODY_BYTES = 2048;
 const DAY_TTL = 2 * 24 * 60 * 60;
@@ -278,7 +278,7 @@ async function handleAssistant(request, env) {
   if (useCookie) {
     try { session = await readSession(request, secret); } catch (e) { return json({ error: "No pudimos validar la sesión del asistente." }, 500); }
   } else session = { count: 0, expires: Date.now() + SESSION_MS };
-  if (session.count >= SESSION_LIMIT) return json({ error: "Llegaste al límite de 4 consultas de IA de esta visita.", remaining: 0 }, 429);
+  if (session.count >= SESSION_LIMIT) return json({ error: "Llegaste al límite de " + SESSION_LIMIT + " consultas de IA de esta visita.", remaining: 0 }, 429);
   const menuContext = findRelevantMenu(message);
   if (!menuContext.length) {
     return json({ reply: "No encontré una coincidencia clara en la carta. ¿Me decís qué plato, ingrediente o tipo de comida estás buscando?", ids: [], act: "none", remaining: SESSION_LIMIT - session.count });

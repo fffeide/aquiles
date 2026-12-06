@@ -248,7 +248,7 @@ async function newPage(b, opts = {}) {
     check('Palabra suelta ("hamburguesas") responde con la carta sin usar la IA', apiCalls === antes && ids.some(x => /hamburguesa-aquiles/.test(x)), JSON.stringify({ calls: apiCalls - antes, ids })); }
   a = await ask('zzzzqqq xxxyyy');
   check('Sin coincidencias no llama a Gemini (no gasta cuota)', /No encontré/.test(a), a);
-  for (const q of ['¿Qué pizzas tienen?', '¿Qué milanesas tienen?', '¿Qué postres tienen?']) a = await ask(q);
+  for (const q of ['¿Qué pizzas tienen?', '¿Qué milanesas tienen?', '¿Qué postres tienen?', '¿Qué ensaladas tienen?']) a = await ask(q);
   const callsAntes = apiCalls;
   await p.fill('#assistant-input', 'ravioles'); await p.press('#assistant-input', 'Enter'); await p.waitForTimeout(600);
   const busca = await p.evaluate(() => ({ modo: document.querySelector('#assistant-form').classList.contains('is-search'), ph: document.querySelector('#assistant-input').placeholder, filas: document.querySelectorAll('#menu [data-row]').length, tip: !!document.querySelector('.search-tip') }));
@@ -287,8 +287,8 @@ async function newPage(b, opts = {}) {
     check('HEAD / → 200 sin cuerpo', r.status === 200 && (await r.text()) === '');
     if (process.env.KV === '1') {
       let last = 0, ok = 0;
-      for (let i = 0; i < 41; i++) { r = await post({ message: 'pizza' }, { 'cf-connecting-ip': '203.0.113.9' }); last = r.status; if (r.status === 200) ok++; }
-      check('Límite por IP: 40 OK sin cookie y la 41 → 429', ok === 40 && last === 429, ok + ' ok, última ' + last);
+      for (let i = 0; i < 151; i++) { r = await post({ message: 'pizza' }, { 'cf-connecting-ip': '203.0.113.9' }); last = r.status; if (r.status === 200) ok++; }
+      check('Límite por IP: 150 OK sin cookie y la 151 → 429', ok === 150 && last === 429, ok + ' ok, última ' + last);
       r = await post({ message: 'pizza' }, { 'cf-connecting-ip': '203.0.113.10' });
       check('Otra IP sigue pudiendo', r.status === 200, String(r.status));
     }
