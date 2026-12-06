@@ -292,21 +292,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 @keyframes thinking-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .assistant-result[hidden]{display:none}
 .menu-fallback{padding:22px;border:1px solid var(--line);border-radius:16px;color:var(--fg)}.menu-fallback a{color:var(--accent)}
-.cookie-note{position:fixed;z-index:70;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:380px;display:grid;gap:10px;padding:13px 13px 12px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(22,16,12,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--mut);font:400 12.5px/1.45 var(--sans);box-shadow:0 18px 40px -16px rgba(0,0,0,.85);opacity:0;transform:translateY(18px) scale(.98);transition:opacity .35s var(--ease),transform .45s var(--ease)}
-.cookie-note.in{opacity:1;transform:none}
-.cookie-note[hidden]{display:none}
-.cookie-note p{margin:0}
-.cookie-note div{display:flex;justify-content:flex-end;gap:8px}
-.cookie-note button{min-height:34px;padding:0 15px;border-radius:99px;font:500 12.5px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
-.cookie-note [data-cookie="accept"]{border:0;background:var(--accent);color:var(--ink)}
-.cookie-note [data-cookie="reject"]{border:1px solid var(--line);background:transparent;color:var(--fg)}
-.cookie-note [data-cookie="reject"]:hover{border-color:var(--mut)}
-.cookie-note button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.foot-cookies{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.foot-cookies:hover{color:var(--fg)}
-@media(max-width:760px){.cookie-note{right:14px;max-width:none}body:has(.dock.show) .cookie-note{bottom:calc(84px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.cookie-note{transform:none;transition:opacity .2s}}
-.item.in-ticket{background:rgba(201,153,90,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
+@media(max-width:760px){@media(prefers-reduced-motion:reduce){.item.in-ticket{background:rgba(201,153,90,.055);border-radius:10px;padding:8px 10px;margin-inline:-10px}
 .item-added{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:#e3c08d;font:500 10px var(--mono)}
 #cart-feedback{position:fixed;z-index:120;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9eddf;color:#1a2413;border-radius:99px;padding:10px 16px;box-shadow:0 8px 28px #0005;font:600 12px var(--sans);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cart-feedback.show{opacity:1;transform:translate(-50%,0)}
@@ -848,7 +834,6 @@ a.maplink:hover{text-decoration-color:var(--accent)}
   </div>
 </section>
 <div class="scrim" id="scrim"></div>
-<div class="cookie-note" id="cookie-note" role="region" aria-label="Aviso de cookies" hidden><p>Usamos una sola cookie técnica, para limitar las consultas al asistente. Contamos visitas de forma anónima, sin cookies. Sin publicidad ni seguimiento.</p><div><button type="button" data-cookie="reject">Rechazar</button><button type="button" data-cookie="accept">Aceptar</button></div></div>
 <button class="dock" id="dock" type="button" aria-label="Ver mi comanda"><span id="dock-label">Ver mi comanda</span><span class="n" id="dockn">0</span></button>
 
 <!-- ============ FOTOS DEL ESPACIO ============ -->
@@ -889,7 +874,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 
 <footer class="foot"><div class="wrap foot-in">
   <span class="logo">Aquiles</span>
-  <span>© 2026 Aquiles · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir la dirección en Google Maps">Av. Mitre 298, Villa Martelli</a> · <button type="button" class="foot-cookies" id="cookie-settings">Cookies</button></span>
+  <span>© 2026 Aquiles · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Aquiles%2C%20Av.%20Bartolom%C3%A9%20Mitre%20298%2C%20Villa%20Martelli%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir la dirección en Google Maps">Av. Mitre 298, Villa Martelli</a></span>
   <span>Sitio por <a href="https://tabora.ar" target="_blank" rel="noopener">Tábora</a></span>
 </div></footer>
 
@@ -1550,25 +1535,6 @@ var TOP = [];
     input.addEventListener('input',function(){searchTerm=input.value.trim().length>1?input.value.trim():'';renderMenu()});
     if(q){input.value=q;searchTerm=q;renderMenu()}
   }
-  /* ---------- aviso de cookies ----------
-     'accepted': el asistente usa la cookie técnica (cupo de 4 consultas por visita, del lado del servidor).
-     'rejected': el asistente funciona sin cookie (el servidor no la guarda y borra la que hubiera);
-     el cupo se controla en esta pestaña y con el límite diario por IP del servidor. */
-  function cookieChoice(){try{var v=localStorage.getItem('aq_cookie_choice');if(v)return v;if(localStorage.getItem('aq_cookie_notice')==='1')return 'accepted'}catch(e){}return ''}
-  (function(){
-    var note=$('#cookie-note');if(!note)return;
-    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,hideTimer;
-    function show(){clearTimeout(hideTimer);note.hidden=false;void note.offsetWidth;note.classList.add('in')}
-    function hide(){note.classList.remove('in');hideTimer=setTimeout(function(){note.hidden=true},reduce?200:450)}
-    note.addEventListener('click',function(e){
-      var b=e.target.closest('[data-cookie]');if(!b)return;
-      var v=b.getAttribute('data-cookie')==='accept'?'accepted':'rejected';
-      try{localStorage.setItem('aq_cookie_choice',v);localStorage.removeItem('aq_cookie_notice')}catch(e){}
-      hide();
-    });
-    var settings=$('#cookie-settings');if(settings)settings.addEventListener('click',show);
-    if(!cookieChoice())setTimeout(show,reduce?0:700);
-  })();
   async function sendAssistant(raw){
     var v=String(raw||'').trim();if(!v||assistantSending)return;
     if(assistantCount>=4){enterSearchMode(v);return}
@@ -1581,7 +1547,7 @@ var TOP = [];
       var local=matchLocalIntent(v);
       if(local){await wait(350);result=local}
       else{
-        var payload={message:v,cookies:cookieChoice()!=='rejected'};
+        var payload={message:v,cookies:true};
         var res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         var data=await res.json().catch(function(){return {}});
         if(res.status===429){assistantCount=4;stopThinking();var rb=$('#assistant-result');rb.hidden=true;rb.innerHTML='';enterSearchMode(v);return}
