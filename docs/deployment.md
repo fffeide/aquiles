@@ -13,6 +13,7 @@
 | `GEMINI_API_KEY` | Secret | Sí (ya existe) |
 | `AI_LIMITS` → namespace KV `aquiles-ai-sessions` | KV namespace | Recomendado. Sin él la IA funciona pero sin límite por IP/día (riesgo de costo) |
 | `SESSION_SECRET` | Secret | Opcional (cualquier texto largo aleatorio). Si se crea, las cookies de cuota actuales se invalidan, sin problema |
+| `CLARITY_ID` | Variable (texto) | Opcional. ID del proyecto de Microsoft Clarity. Si existe, el Worker agrega el script de Clarity, sus dominios a la CSP, un aviso de privacidad en el pie y el evento `pedido_whatsapp`. Si no existe o no es válido (6–20 letras/números), el sitio queda igual. Para apagarlo, borrar la variable. |
 
 Agregar KV en el panel: Workers & Pages → aquiles → Settings → Bindings → Add → KV namespace → nombre de variable `AI_LIMITS`, namespace `aquiles-ai-sessions` → Deploy.
 
