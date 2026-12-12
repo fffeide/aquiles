@@ -1760,6 +1760,7 @@ var TOP = [];
     var note=$('#in-note').value.trim();if(note){L.push('');L.push('Aclaraciones: '+note)}
     L.push('');L.push('Total: '+$('#tktotal').textContent);
     var waUrl='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+    try{if(window.clarity)clarity('event','pedido_whatsapp')}catch(e){}
     // En el celular se abre en la misma pestaña: WhatsApp toma el link y al volver estás en la web (con window.open quedaba una pestaña about:blank).
     if(window.matchMedia('(pointer:coarse)').matches)location.href=waUrl;else window.open(waUrl,'_blank','noopener');
   });
