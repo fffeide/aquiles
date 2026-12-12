@@ -264,7 +264,9 @@ function withClarity(page, id) {
   if (!id) return page;
   const tag = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
     + 't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
-    + 'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + id + '");</script>\n';
+    + 'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + id + '");'
+    // Sin cookies: Clarity mide igual pero no guarda cookies en el navegador del cliente (sesión por página).
+    + 'clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});</script>\n';
   const note = '  <span class="foot-privacy" style="flex-basis:100%;font-size:12px;opacity:.7">Usamos Microsoft Clarity para ver cómo se usa este sitio y mejorarlo. '
     + '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Privacidad de Microsoft</a>.</span>\n';
   return page.replace("</head>", tag + "</head>").replace("\n</div></footer>", "\n" + note + "</div></footer>");
