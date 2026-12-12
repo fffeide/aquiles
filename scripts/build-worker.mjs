@@ -40,8 +40,8 @@ if (errors.length) {
 // Fotos (y el video de portada) servidos por el Worker en /fotos/<nombre>.webp (mismo dominio, sin depender de GitHub).
 const assets = {};
 const fotosDir = resolve(root, 'fotos');
-const TYPES = { webp: 'image/webp', mp4: 'video/mp4' };
-for (const f of readdirSync(fotosDir).filter(f => /^[a-z0-9-]+\.(webp|mp4)$/.test(f)).sort()) {
+const TYPES = { webp: 'image/webp', mp4: 'video/mp4', jpg: 'image/jpeg', png: 'image/png' };
+for (const f of readdirSync(fotosDir).filter(f => /^[a-z0-9-]+\.(webp|mp4|jpg|png)$/.test(f)).sort()) {
   assets['/fotos/' + f] = { type: TYPES[f.split('.').pop()], b64: readFileSync(resolve(fotosDir, f)).toString('base64') };
 }
 

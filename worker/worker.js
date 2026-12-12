@@ -384,6 +384,8 @@ async function handle(request, env) {
   const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
   if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
   if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  // Ícono para los navegadores que piden /favicon.ico directo.
+  if (read && url.pathname === "/favicon.ico" && ASSET_MAP["/fotos/icono-32.png"]) url.pathname = "/fotos/icono-32.png";
   const asset = read && ASSET_MAP[url.pathname];
   if (asset) {
     // Range (206): Safari en iPhone no reproduce un <video> si el servidor no responde por partes.
