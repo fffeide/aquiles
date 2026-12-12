@@ -3,21 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aquiles es tu lugar · Carta y pedidos</title>
+<title>Aquiles</title>
 <meta name="format-detection" content="address=no">
 <meta name="description" content="Consultá la carta de Aquiles y armá tu pedido por WhatsApp. Av. Bartolomé Mitre 298, Villa Martelli.">
 <link rel="canonical" href="__SITE_URL__/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="googlebot" content="index,follow,max-image-preview:large">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Aquiles es tu lugar · Villa Martelli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aquiles · Villa Martelli">
 <meta name="twitter:description" content="Consultá la carta de Aquiles y armá tu pedido por WhatsApp.">
 <meta name="theme-color" content="#17110d">
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="Aquiles es tu lugar · Villa Martelli">
-<meta property="og:description" content="Aquiles es tu lugar. Consultá la carta y armá tu pedido por WhatsApp.">
+<meta property="og:title" content="Aquiles · Villa Martelli">
+<meta property="og:description" content="Café, cocina y parrilla. Mirá la carta y pedí por WhatsApp.">
+<meta property="og:site_name" content="Aquiles">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/fotos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aquiles, café, cocina y parrilla en Villa Martelli">
+<meta name="twitter:image" content="__SITE_URL__/fotos/og.jpg">
 <meta property="og:locale" content="es_AR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317110d'/%3E%3Cpath d='M32 12 46 52h-8l-3-9H29l-3 9h-8z M31 36h6l-3-10z' fill='%23f4ead8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/fotos/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/fotos/icono-192.png">
+<link rel="apple-touch-icon" href="/fotos/icono-180.png">
 <link rel="preload" as="image" href="/fotos/portada-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -745,6 +755,33 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .search-tip{margin:8px 2px 0;font-size:12px;line-height:1.45;color:var(--mut)}
 .assistant-form.is-search button{font-size:0}
 .assistant-form.is-search button::after{content:'';width:15px;height:15px;border:2px solid var(--ink);border-radius:50%;box-sizing:border-box;display:block}
+</style>
+<style id="aquiles-round16">
+/* Comanda más simple: extras como chips, precio por línea, aviso de nombre sin alarma */
+.tk-items .line-extra{display:flex!important;flex-wrap:wrap;gap:6px;margin:6px 0 0 44px!important;flex:1 0 calc(100% - 44px)}
+.tk-items .xchip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:1px dashed rgba(29,20,13,.35);border-radius:99px;background:transparent;color:var(--paper-ink);font:500 11.5px var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+.tk-items .xchip b{font:500 10.5px var(--mono);opacity:.7}
+.tk-items .xchip.on{border-style:solid;border-color:var(--paper-ink);background:var(--paper-ink);color:#f4ead8}
+.tk-items .xchip.on b{opacity:.85}
+.tk-items .xsel{appearance:none;-webkit-appearance:none;min-height:28px!important;width:auto!important;max-width:100%;padding:0 12px!important;border:1px dashed rgba(29,20,13,.35)!important;border-radius:99px!important;background:transparent!important;color:var(--paper-ink);font:500 11.5px var(--sans)!important;cursor:pointer}
+.tk-items .xsel.on{border-style:solid!important;border-color:var(--paper-ink)!important;background:var(--paper-ink)!important;color:#f4ead8}
+.tk-items .n .lp{display:block;margin-top:2px;font:400 11px var(--mono);color:rgba(29,20,13,.6)}
+.tk-items .m{flex:none}
+.tk-err{color:rgba(29,20,13,.62)!important}
+/* Compu: carta prolija */
+@media(min-width:1021px){
+  .top3{gap:14px!important;scroll-padding-inline:0}
+  .top3 .pick{flex:0 0 calc((100% - 28px)/3)!important}
+  .pick .cap{left:14px;right:14px;bottom:14px;gap:8px}
+  .pick .cap>div{min-width:0;flex:1}
+  .pick h3{font-size:clamp(18px,1.5vw,22px)!important;line-height:1.08;overflow-wrap:break-word}
+}
+/* Filas con opciones (Simple / Doble): el nombre arriba y las opciones abajo, en todas las pantallas */
+.m-row.m-sizes{display:grid;grid-template-columns:minmax(0,1fr)!important;row-gap:4px}
+.m-row.m-sizes .t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;min-width:0}
+.m-row.m-sizes .item-added{margin-top:0}
+.m-row.m-sizes .m-size{grid-column:1/-1;justify-self:start;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.m-row .t{min-width:0}
 </style>
 </head>
 <body>
@@ -1670,12 +1707,22 @@ var TOP = [];
 
   /* ---------- render: ticket ---------- */
   var lastKeys='';
+  // Extras en la comanda: chips chicos que se tocan para sumar o sacar (antes era un desplegable).
+  var EXTRA_LABELS={'adicional-crema':'Crema','adicional-simple':'Adicional simple','adicional-especial':'Adicional especial','adicional-tabla-simple':'Adicional simple','adicional-tabla-especial':'Adicional especial','recargo-ddl':'Dulce de leche o crema'};
   function ticketExtraMarkup(id){
     var rule=EXTRA_RULE_BY_PRODUCT[id]||(ALL[id]&&ALL[id].baseId&&EXTRA_RULE_BY_PRODUCT[ALL[id].baseId]);if(!rule)return '';
     var selected=cartExtras[id]||'';
-    return '<label class="line-extra"><span>'+rule.label+'</span><select data-extra-for="'+id+'"><option value="">Sin extra</option>'+rule.options.map(function(optionId){
-      var option=ALL[optionId];return '<option value="'+optionId+'"'+(selected===optionId?' selected':'')+'>'+option.name+' · '+money(option.price)+'</option>';
-    }).join('')+'</select></label>';
+    // Muchas opciones (salsas): un solo chip desplegable. Pocas: chips que se tocan.
+    if(rule.options.length>2){
+      var short=/^Salsa/i.test(rule.label)?'salsa':'extra';
+      return '<div class="line-extra"><select class="xsel'+(selected?' on':'')+'" data-extra-for="'+id+'" aria-label="'+escapeMenuText(rule.label)+'"><option value="">+ Sumar '+short+'</option>'+rule.options.map(function(optionId){
+        var option=ALL[optionId];if(!option)return '';return '<option value="'+optionId+'"'+(selected===optionId?' selected':'')+'>'+escapeMenuText(option.name)+' · '+money(option.price)+'</option>';
+      }).join('')+'</select></div>';
+    }
+    return '<div class="line-extra" role="group" aria-label="Extras">'+rule.options.map(function(optionId){
+      var option=ALL[optionId];if(!option)return '';var on=selected===optionId;
+      return '<button type="button" class="xchip'+(on?' on':'')+'" data-extra-for="'+id+'" data-extra-id="'+optionId+'" aria-pressed="'+on+'">'+(on?'✓ ':'+ ')+escapeMenuText(EXTRA_LABELS[optionId]||option.name)+' <b>'+money(option.price)+'</b></button>';
+    }).join('')+'</div>';
   }
   // El botón "Ver mi comanda" aparece cuando llegás a la carta (y hay algo cargado); en el inicio no.
   function syncDock(){
@@ -1687,7 +1734,8 @@ var TOP = [];
     var ids=Object.keys(cart),n=count(),li=$('#tkitems'),keys=ids.join(',');
     li.innerHTML=ids.map(function(id){
       var item=ALL[id],extraId=cartExtras[id],extra=extraId&&ALL[extraId];
-      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span>'+ticketExtraMarkup(id)+'</li>';
+      var lineTotal=item.price!=null?(item.price+(extra&&extra.price||0))*cart[id]:null;
+      return '<li data-line="'+id+'"'+(lastKeys.indexOf(id)>-1?' style="animation:none"':'')+'><span class="q">'+cart[id]+' ×</span><span class="n">'+item.name+(lineTotal!=null?'<small class="lp">'+money(lineTotal)+'</small>':'')+'</span><span class="m"><button type="button" data-dec="'+id+'" aria-label="Quitar uno">−</button><button type="button" data-add="'+id+'" aria-label="Agregar uno">+</button></span>'+ticketExtraMarkup(id)+'</li>';
     }).join('');
     lastKeys=keys;
     var empty=$('#tkempty');if(empty)empty.style.display=n?'none':'block';
@@ -1700,9 +1748,15 @@ var TOP = [];
     validate();
   }
   $('#tkitems').addEventListener('change',function(e){
-    var select=e.target.closest('[data-extra-for]');if(!select)return;
+    var select=e.target.closest('select[data-extra-for]');if(!select)return;
     var id=select.getAttribute('data-extra-for');
     if(select.value)cartExtras[id]=select.value;else delete cartExtras[id];
+    save();renderTicket();
+  });
+  $('#tkitems').addEventListener('click',function(e){
+    var chip=e.target.closest('[data-extra-id]');if(!chip)return;
+    var id=chip.getAttribute('data-extra-for'),x=chip.getAttribute('data-extra-id');
+    if(cartExtras[id]===x)delete cartExtras[id];else cartExtras[id]=x;
     save();renderTicket();
   });
   function setMode(m){
@@ -1726,8 +1780,8 @@ var TOP = [];
   function validate(){
     if(mode==='mesa'){ $('#send').disabled=true;$('#tkerr').textContent='';return; }
     var ok=count()>0,err='';
-    if(ok&&!$('#in-name').value.trim()){ok=false;err='Falta tu nombre.'}
-    if(ok&&mode==='delivery'&&!$('#in-addr').value.trim()){ok=false;err='Falta la dirección de entrega.'}
+    if(ok&&!$('#in-name').value.trim()){ok=false;err='Poné tu nombre para enviar.'}
+    if(ok&&mode==='delivery'&&!$('#in-addr').value.trim()){ok=false;err='Poné la dirección para el envío.'}
     $('#send').disabled=!ok;
     $('#tkerr').textContent=count()>0?err:''
   }
