@@ -92,7 +92,7 @@ async function newPage(b, opts = {}) {
   check('Agregar 2 unidades', st.q === 2 && st.lines === 1, JSON.stringify(st));
   check('Dock visible con contador', st.dock && st.dockn === '2');
   check('Total calculado', /^\$/.test(st.total), st.total);
-  check('Envío bloqueado sin nombre', st.send && st.err === 'Falta tu nombre.', st.err);
+  check('Envío bloqueado sin nombre', st.send && st.err === 'Poné tu nombre para enviar.', st.err);
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(150);
   const dockTop = await p.$eval('#dock', e => e.classList.contains('show'));
   check('En el inicio no se muestra el botón de la comanda (aparece al llegar a la carta)', !dockTop);

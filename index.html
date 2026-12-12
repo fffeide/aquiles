@@ -763,6 +763,8 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .tk-items .xchip b{font:500 10.5px var(--mono);opacity:.7}
 .tk-items .xchip.on{border-style:solid;border-color:var(--paper-ink);background:var(--paper-ink);color:#f4ead8}
 .tk-items .xchip.on b{opacity:.85}
+.tk-items .xsel{appearance:none;-webkit-appearance:none;min-height:28px!important;width:auto!important;max-width:100%;padding:0 12px!important;border:1px dashed rgba(29,20,13,.35)!important;border-radius:99px!important;background:transparent!important;color:var(--paper-ink);font:500 11.5px var(--sans)!important;cursor:pointer}
+.tk-items .xsel.on{border-style:solid!important;border-color:var(--paper-ink)!important;background:var(--paper-ink)!important;color:#f4ead8}
 .tk-items .n .lp{display:block;margin-top:2px;font:400 11px var(--mono);color:rgba(29,20,13,.6)}
 .tk-items .m{flex:none}
 .tk-err{color:rgba(29,20,13,.62)!important}
@@ -1710,6 +1712,13 @@ var TOP = [];
   function ticketExtraMarkup(id){
     var rule=EXTRA_RULE_BY_PRODUCT[id]||(ALL[id]&&ALL[id].baseId&&EXTRA_RULE_BY_PRODUCT[ALL[id].baseId]);if(!rule)return '';
     var selected=cartExtras[id]||'';
+    // Muchas opciones (salsas): un solo chip desplegable. Pocas: chips que se tocan.
+    if(rule.options.length>2){
+      var short=/^Salsa/i.test(rule.label)?'salsa':'extra';
+      return '<div class="line-extra"><select class="xsel'+(selected?' on':'')+'" data-extra-for="'+id+'" aria-label="'+escapeMenuText(rule.label)+'"><option value="">+ Sumar '+short+'</option>'+rule.options.map(function(optionId){
+        var option=ALL[optionId];if(!option)return '';return '<option value="'+optionId+'"'+(selected===optionId?' selected':'')+'>'+escapeMenuText(option.name)+' · '+money(option.price)+'</option>';
+      }).join('')+'</select></div>';
+    }
     return '<div class="line-extra" role="group" aria-label="Extras">'+rule.options.map(function(optionId){
       var option=ALL[optionId];if(!option)return '';var on=selected===optionId;
       return '<button type="button" class="xchip'+(on?' on':'')+'" data-extra-for="'+id+'" data-extra-id="'+optionId+'" aria-pressed="'+on+'">'+(on?'✓ ':'+ ')+escapeMenuText(EXTRA_LABELS[optionId]||option.name)+' <b>'+money(option.price)+'</b></button>';
@@ -1738,6 +1747,12 @@ var TOP = [];
     var dockCount=$('#dockn');if(dockCount)dockCount.textContent=n;syncDock();
     validate();
   }
+  $('#tkitems').addEventListener('change',function(e){
+    var select=e.target.closest('select[data-extra-for]');if(!select)return;
+    var id=select.getAttribute('data-extra-for');
+    if(select.value)cartExtras[id]=select.value;else delete cartExtras[id];
+    save();renderTicket();
+  });
   $('#tkitems').addEventListener('click',function(e){
     var chip=e.target.closest('[data-extra-id]');if(!chip)return;
     var id=chip.getAttribute('data-extra-for'),x=chip.getAttribute('data-extra-id');
