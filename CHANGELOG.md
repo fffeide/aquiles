@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-13 · Logo y nombre de Aquiles en Google
+
+- Google mostraba el resultado con un globo genérico y "tabora.ar" como nombre del sitio.
+- Íconos nuevos de 48 y 96 px (Google pide un múltiplo de 48). El primero que se declara es el de 48 y `/favicon.ico` ahora sirve ese (antes el de 32).
+- Datos estructurados `WebSite` con nombre "Aquiles" (y "Aquiles es tu lugar" / "Aquiles Villa Martelli" como alternativos), para que Google use ese nombre y no el del dominio.
+- `lastmod` del sitemap al 2026-12-13.
+- QA: chequea el `WebSite` y que el ícono y `/favicon.ico` sean PNG cuadrados múltiplo de 48.
+
 ## 2026-12-06 · Preguntas de ejemplo y foto del tostado
 
 - La barra del asistente muestra preguntas de ejemplo en blanco, como las haría el cliente ("Una parrillada para dos", "¿Qué tortas tienen?"). Cambian cada 3,6 s con una animación y la flecha manda la que se está viendo. Al tocar la barra se oculta y aparece "Escribí tu pregunta…".

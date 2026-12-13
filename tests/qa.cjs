@@ -369,6 +369,20 @@ async function newPage(b, opts = {}) {
     await z.context().close();
   }
 
+  // 6b) Lo que usa Google para el resultado: ícono (múltiplo de 48 px) y nombre del sitio
+  {
+    const home = await (await fetch(base + '/')).text();
+    const site = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'WebSite');
+    check('Nombre del sitio para Google: WebSite "Aquiles"', !!site && site.name === 'Aquiles' && /\/$/.test(site.url), JSON.stringify(site));
+    const ico = (home.match(/<link rel="icon"[^>]*>/) || [''])[0];
+    check('Primer ícono es de 48x48', /sizes="48x48"/.test(ico), ico);
+    for (const path of ['/fotos/icono-48.png', '/favicon.ico']) {
+      const r = await fetch(base + path); const buf = Buffer.from(await r.arrayBuffer());
+      const wpx = buf.length > 24 ? buf.readUInt32BE(16) : 0, hpx = buf.length > 24 ? buf.readUInt32BE(20) : 0;
+      check(path + ' sirve PNG cuadrado múltiplo de 48', r.status === 200 && r.headers.get('content-type') === 'image/png' && wpx === hpx && wpx % 48 === 0, r.status + ' ' + wpx + 'x' + hpx);
+    }
+  }
+
   // 7) Desbordes horizontales en anchos móviles y desktop
   for (const w of [320, 375, 390, 430, 768, 1280]) {
     p = await newPage(b, { w });
