@@ -298,6 +298,8 @@ async function newPage(b, opts = {}) {
     check('HTML con CSP y frame-ancestors none', /frame-ancestors 'none'/.test(csp) && /connect-src 'self'/.test(csp), csp.slice(0, 80));
     const page = await (await fetch(base + '/')).text();
     check('Sin placeholder ni dominio ajeno en la página servida', !page.includes('__SITE_URL__') && page.includes('<link rel="canonical" href="' + base + '/">'));
+    { const h = await fetch(base + '/'); const v = await fetch(base + '/fotos/portada-poster.webp'); const rb = await (await fetch(base + '/robots.txt')).text(); const sm = await fetch(base + '/sitemap.xml');
+      check('Fuera de Google: noindex en página y fotos, robots.txt deja leerlo y sin sitemap', /noindex/.test(h.headers.get('x-robots-tag') || '') && /noindex/.test(v.headers.get('x-robots-tag') || '') && page.includes('<meta name="robots" content="noindex,nofollow,noimageindex">') && /Allow: \//.test(rb) && !/Disallow: \/\n/.test(rb) && !/Sitemap/.test(rb) && sm.status === 404, JSON.stringify({ h: h.headers.get('x-robots-tag'), rb, sm: sm.status })); }
     r = await fetch(base + '/', { method: 'HEAD' });
     check('HEAD / → 200 sin cuerpo', r.status === 200 && (await r.text()) === '');
     if (process.env.KV === '1') {

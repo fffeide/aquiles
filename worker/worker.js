@@ -38,7 +38,11 @@ const DEFAULT_MODEL = "gemini-3.5-flash-lite"; // se puede cambiar sin tocar có
 const SESSION_LIMIT = 5;
 const SESSION_MS = 12 * 60 * 60 * 1000;
 
-const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()"};
+// Indexación en buscadores. false = la web funciona normal con el link, pero Google no la muestra
+// (encabezado X-Robots-Tag en todo, meta robots noindex y robots.txt sin sitemap).
+// Pasar a true cuando la web se entregue al restaurante.
+const INDEXABLE = false;
+const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()",...(INDEXABLE?{}:{"x-robots-tag":"noindex, nofollow, noimageindex"})};
 function json(data,status=200,headers={}) {
   return new Response(JSON.stringify(data),{status,headers:{...SECURITY_HEADERS,"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
 }
@@ -352,11 +356,15 @@ async function handle(request, env) {
   // Dominio público: el que se configure en SITE_URL (ej. https://www.aquiles.com.ar) o, si no hay, el dominio desde
   // el que se pide la página. index.html usa __SITE_URL__ en canonical y datos estructurados.
   const site = (env.SITE_URL || url.origin).replace(/\/+$/, "");
-  if (!pageBySite.has(site)) pageBySite.set(site, html.split("__SITE_URL__").join(site));
+  if (!pageBySite.has(site)) {
+    let p = html.split("__SITE_URL__").join(site);
+    if (!INDEXABLE) p = p.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,nofollow,noimageindex">');
+    pageBySite.set(site, p);
+  }
   const page = pageBySite.get(site);
   const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
-  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
-  if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n" + (INDEXABLE ? "\nSitemap: " + site + "/sitemap.xml\n" : ""), { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && INDEXABLE && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   const asset = read && ASSET_MAP[url.pathname];
   if (asset) {
     // Range (206): Safari en iPhone no reproduce un <video> si el servidor no responde por partes.

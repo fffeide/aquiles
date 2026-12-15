@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 · Fuera de Google hasta la entrega
+
+- `INDEXABLE = false` en `worker/worker.js`: encabezado `X-Robots-Tag: noindex, nofollow, noimageindex` en todas las respuestas, meta robots noindex en la página, robots.txt sin sitemap y `/sitemap.xml` en 404. La web sigue funcionando con el link.
+- robots.txt sigue permitiendo el rastreo a propósito: si se bloqueara, Google no leería el noindex.
+- Para volver a Google: `INDEXABLE = true`, construir y publicar, y pedir la indexación en Search Console.
+
 ## 2026-12-06 · Preguntas de ejemplo y foto del tostado
 
 - La barra del asistente muestra preguntas de ejemplo en blanco, como las haría el cliente ("Una parrillada para dos", "¿Qué tortas tienen?"). Cambian cada 3,6 s con una animación y la flecha manda la que se está viendo. Al tocar la barra se oculta y aparece "Escribí tu pregunta…".
