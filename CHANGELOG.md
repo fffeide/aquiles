@@ -1,12 +1,10 @@
 # Changelog
 
-## 2026-12-13 · Logo y nombre de Aquiles en Google
+## 2026-12-15 · Fuera de Google hasta la entrega
 
-- Google mostraba el resultado con un globo genérico y "tabora.ar" como nombre del sitio.
-- Íconos nuevos de 48 y 96 px (Google pide un múltiplo de 48). El primero que se declara es el de 48 y `/favicon.ico` ahora sirve ese (antes el de 32).
-- Datos estructurados `WebSite` con nombre "Aquiles" (y "Aquiles es tu lugar" / "Aquiles Villa Martelli" como alternativos), para que Google use ese nombre y no el del dominio.
-- `lastmod` del sitemap al 2026-12-13.
-- QA: chequea el `WebSite` y que el ícono y `/favicon.ico` sean PNG cuadrados múltiplo de 48.
+- `INDEXABLE = false` en `worker/worker.js`: encabezado `X-Robots-Tag: noindex, nofollow, noimageindex` en todas las respuestas, meta robots noindex en la página, robots.txt sin sitemap y `/sitemap.xml` en 404. La web sigue funcionando con el link.
+- robots.txt sigue permitiendo el rastreo a propósito: si se bloqueara, Google no leería el noindex.
+- Para volver a Google: `INDEXABLE = true`, construir y publicar, y pedir la indexación en Search Console.
 
 ## 2026-12-06 · Preguntas de ejemplo y foto del tostado
 

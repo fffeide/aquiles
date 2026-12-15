@@ -92,7 +92,7 @@ async function newPage(b, opts = {}) {
   check('Agregar 2 unidades', st.q === 2 && st.lines === 1, JSON.stringify(st));
   check('Dock visible con contador', st.dock && st.dockn === '2');
   check('Total calculado', /^\$/.test(st.total), st.total);
-  check('Envío bloqueado sin nombre', st.send && st.err === 'Poné tu nombre para enviar.', st.err);
+  check('Envío bloqueado sin nombre', st.send && st.err === 'Falta tu nombre.', st.err);
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(150);
   const dockTop = await p.$eval('#dock', e => e.classList.contains('show'));
   check('En el inicio no se muestra el botón de la comanda (aparece al llegar a la carta)', !dockTop);
@@ -298,6 +298,8 @@ async function newPage(b, opts = {}) {
     check('HTML con CSP y frame-ancestors none', /frame-ancestors 'none'/.test(csp) && /connect-src 'self'/.test(csp), csp.slice(0, 80));
     const page = await (await fetch(base + '/')).text();
     check('Sin placeholder ni dominio ajeno en la página servida', !page.includes('__SITE_URL__') && page.includes('<link rel="canonical" href="' + base + '/">'));
+    { const h = await fetch(base + '/'); const v = await fetch(base + '/fotos/portada-poster.webp'); const rb = await (await fetch(base + '/robots.txt')).text(); const sm = await fetch(base + '/sitemap.xml');
+      check('Fuera de Google: noindex en página y fotos, robots.txt deja leerlo y sin sitemap', /noindex/.test(h.headers.get('x-robots-tag') || '') && /noindex/.test(v.headers.get('x-robots-tag') || '') && page.includes('<meta name="robots" content="noindex,nofollow,noimageindex">') && /Allow: \//.test(rb) && !/Disallow: \/\n/.test(rb) && !/Sitemap/.test(rb) && sm.status === 404, JSON.stringify({ h: h.headers.get('x-robots-tag'), rb, sm: sm.status })); }
     r = await fetch(base + '/', { method: 'HEAD' });
     check('HEAD / → 200 sin cuerpo', r.status === 200 && (await r.text()) === '');
     if (process.env.KV === '1') {
@@ -367,20 +369,6 @@ async function newPage(b, opts = {}) {
     check('JS roto → carta muestra aviso con WhatsApp (no queda en blanco)', /6446-4100/.test(fb), fb.slice(0, 60));
     check('JS roto → el error se reporta a /api/log', beacons >= 1, String(beacons));
     await z.context().close();
-  }
-
-  // 6b) Lo que usa Google para el resultado: ícono (múltiplo de 48 px) y nombre del sitio
-  {
-    const home = await (await fetch(base + '/')).text();
-    const site = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'WebSite');
-    check('Nombre del sitio para Google: WebSite "Aquiles"', !!site && site.name === 'Aquiles' && /\/$/.test(site.url), JSON.stringify(site));
-    const ico = (home.match(/<link rel="icon"[^>]*>/) || [''])[0];
-    check('Primer ícono es de 48x48', /sizes="48x48"/.test(ico), ico);
-    for (const path of ['/fotos/icono-48.png', '/favicon.ico']) {
-      const r = await fetch(base + path); const buf = Buffer.from(await r.arrayBuffer());
-      const wpx = buf.length > 24 ? buf.readUInt32BE(16) : 0, hpx = buf.length > 24 ? buf.readUInt32BE(20) : 0;
-      check(path + ' sirve PNG cuadrado múltiplo de 48', r.status === 200 && r.headers.get('content-type') === 'image/png' && wpx === hpx && wpx % 48 === 0, r.status + ' ' + wpx + 'x' + hpx);
-    }
   }
 
   // 7) Desbordes horizontales en anchos móviles y desktop

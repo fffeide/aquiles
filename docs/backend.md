@@ -22,7 +22,6 @@ No borrar bindings que aparezcan en el panel sin revisar.
 | otro método en `/api/assistant` | 405 `{"error":"Método no permitido."}` |
 | `GET`/`HEAD /robots.txt` | texto inline (igual al `robots.txt` del repo) |
 | `GET`/`HEAD /sitemap.xml` | XML inline (**lastmod hardcodeado en el Worker**, no en el repo) |
-| `GET`/`HEAD /favicon.ico` | `fotos/icono-48.png` (Google pide un ícono cuadrado múltiplo de 48 px) |
 | `GET`/`HEAD /` y `/index.html` | `html`, `cache-control: no-cache`, con CSP |
 | cualquier otra cosa | `404.html`, **status 404**, `cache-control: no-store` |
 

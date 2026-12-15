@@ -38,7 +38,11 @@ const DEFAULT_MODEL = "gemini-3.5-flash-lite"; // se puede cambiar sin tocar có
 const SESSION_LIMIT = 5;
 const SESSION_MS = 12 * 60 * 60 * 1000;
 
-const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()"};
+// Indexación en buscadores. false = la web funciona normal con el link, pero Google no la muestra
+// (encabezado X-Robots-Tag en todo, meta robots noindex y robots.txt sin sitemap).
+// Pasar a true cuando la web se entregue al restaurante.
+const INDEXABLE = false;
+const SECURITY_HEADERS = {"strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"DENY","permissions-policy":"camera=(), microphone=(), geolocation=()",...(INDEXABLE?{}:{"x-robots-tag":"noindex, nofollow, noimageindex"})};
 function json(data,status=200,headers={}) {
   return new Response(JSON.stringify(data),{status,headers:{...SECURITY_HEADERS,"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
 }
@@ -228,45 +232,20 @@ async function checkServerLimits(request, env, secret) {
 }
 
 // CSP: el sitio usa scripts/estilos inline y onload/onerror en <img>, por eso 'unsafe-inline'.
-// Microsoft Clarity (mapas de calor y grabaciones de sesión) solo se habilita si existe la variable CLARITY_ID.
-const CLARITY_HOSTS = "https://*.clarity.ms https://c.bing.com";
-const cspFor = (clarity) => {
-  const extra = clarity ? " " + CLARITY_HOSTS : "";
-  return [
-    "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com" + extra, // Web Analytics de Cloudflare (lo inyecta el panel)
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com",
-    "img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com" + extra,
-    "connect-src 'self' https://cloudflareinsights.com" + extra,
-    "frame-ancestors 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "object-src 'none'",
-    "upgrade-insecure-requests"
-  ].join("; ");
-};
-const CSP = cspFor(false);
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com", // Web Analytics de Cloudflare (lo inyecta el panel)
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data: https://images.unsplash.com https://api.qrserver.com https://raw.githubusercontent.com",
+  "connect-src 'self' https://cloudflareinsights.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests"
+].join("; ");
 const HTML_HEADERS = { ...SECURITY_HEADERS, "content-security-policy": CSP, "content-type": "text/html; charset=utf-8" };
-const HTML_HEADERS_CLARITY = { ...SECURITY_HEADERS, "content-security-policy": cspFor(true), "content-type": "text/html; charset=utf-8" };
-
-// Clarity se activa cargando la variable CLARITY_ID (el ID del proyecto, ej. "abc123xyz0") en Cloudflare:
-// Workers & Pages → este Worker → Settings → Variables and Secrets. Sin la variable, el sitio queda igual que antes.
-function clarityId(env) {
-  const id = String(env.CLARITY_ID || "").trim();
-  return /^[a-z0-9]{6,20}$/i.test(id) ? id : "";
-}
-function withClarity(page, id) {
-  if (!id) return page;
-  const tag = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
-    + 't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
-    + 'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + id + '");'
-    // Sin cookies: Clarity mide igual pero no guarda cookies en el navegador del cliente (sesión por página).
-    + 'clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});</script>\n';
-  const note = '  <span class="foot-privacy" style="flex-basis:100%;font-size:12px;opacity:.7">Usamos Microsoft Clarity para ver cómo se usa este sitio y mejorarlo. '
-    + '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Privacidad de Microsoft</a>.</span>\n';
-  return page.replace("</head>", tag + "</head>").replace("\n</div></footer>", "\n" + note + "</div></footer>");
-}
 
 // Saca un saludo inicial ("Hola", "¡Hola!", "Buenas", "Hola, ¿cómo estás?") si el modelo lo agrega igual.
 function stripGreeting(text) {
@@ -377,15 +356,15 @@ async function handle(request, env) {
   // Dominio público: el que se configure en SITE_URL (ej. https://www.aquiles.com.ar) o, si no hay, el dominio desde
   // el que se pide la página. index.html usa __SITE_URL__ en canonical y datos estructurados.
   const site = (env.SITE_URL || url.origin).replace(/\/+$/, "");
-  const clarity = clarityId(env);
-  const pageKey = site + "|" + clarity;
-  if (!pageBySite.has(pageKey)) pageBySite.set(pageKey, withClarity(html.split("__SITE_URL__").join(site), clarity));
-  const page = pageBySite.get(pageKey);
+  if (!pageBySite.has(site)) {
+    let p = html.split("__SITE_URL__").join(site);
+    if (!INDEXABLE) p = p.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,nofollow,noimageindex">');
+    pageBySite.set(site, p);
+  }
+  const page = pageBySite.get(site);
   const out = (body, init) => new Response(request.method === "HEAD" ? null : body, init);
-  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + site + "/sitemap.xml\n", { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
-  if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
-  // Ícono para los navegadores que piden /favicon.ico directo.
-  if (read && url.pathname === "/favicon.ico" && ASSET_MAP["/fotos/icono-48.png"]) url.pathname = "/fotos/icono-48.png";
+  if (read && url.pathname === "/robots.txt") return out("User-agent: *\nAllow: /\nDisallow: /api/\n" + (INDEXABLE ? "\nSitemap: " + site + "/sitemap.xml\n" : ""), { headers: { ...SECURITY_HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  if (read && INDEXABLE && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   const asset = read && ASSET_MAP[url.pathname];
   if (asset) {
     // Range (206): Safari en iPhone no reproduce un <video> si el servidor no responde por partes.
@@ -402,7 +381,7 @@ async function handle(request, env) {
     }
     return out(body, { headers: { ...headers, "content-length": String(size) } });
   }
-  if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(page, { headers: { ...(clarity ? HTML_HEADERS_CLARITY : HTML_HEADERS), "cache-control": "no-cache" } });
+  if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(page, { headers: { ...HTML_HEADERS, "cache-control": "no-cache" } });
   return out(notFoundHtml, { status: 404, headers: { ...HTML_HEADERS, "cache-control": "no-store" } });
 }
 
